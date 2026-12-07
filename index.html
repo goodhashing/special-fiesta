@@ -6,11 +6,12 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Work Toolkit</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style id="shared-styles">
     body {
       font-family: 'Inter', sans-serif;
-      background-color: #1c1613;
+      background-color: #2f2621;
       color: #f5f0eb;
     }
     .font-mono-num {
@@ -141,6 +142,46 @@
       color: var(--w-text-muted);
     }
 
+    /* Full-Page Site Dashboard Grid Mode */
+    #widget-root.site-dashboard-mode {
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      resize: none !important;
+      background-color: transparent !important;
+      border-color: transparent !important;
+      box-shadow: none !important;
+    }
+    #widget-root.site-dashboard-mode #widget-modules-wrapper {
+      display: grid !important;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 1.15rem !important;
+      padding: 0 !important;
+      align-items: start;
+    }
+    @media (min-width: 768px) {
+      #widget-root.site-dashboard-mode #widget-modules-wrapper {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 1200px) {
+      #widget-root.site-dashboard-mode #widget-modules-wrapper {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    #widget-root.site-dashboard-mode #widget-modules-wrapper > div {
+      padding: 0.95rem !important;
+      border-radius: 1rem !important;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.35);
+    }
+    #widget-root.site-dashboard-mode #textarea-popup-notes {
+      height: 185px !important;
+    }
+    #widget-root.site-dashboard-mode #popup-templates-list,
+    #widget-root.site-dashboard-mode #popup-hourly-list {
+      max-height: 14rem !important;
+    }
+
     /* Auto-sizing resizable floating widget container — zero extra bottom space */
     .resizable-widget {
       resize: horizontal;
@@ -166,14 +207,14 @@
       height: 5px;
     }
     ::-webkit-scrollbar-track {
-      background: #0c0a09;
+      background: #2f2621;
     }
     ::-webkit-scrollbar-thumb {
-      background: #2b221e;
+      background: #4a3c35;
       border-radius: 3px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #44362f;
+      background: #614f46;
     }
 
     /* Popup themed scrollbars */
@@ -250,20 +291,110 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-amber-600 selection:text-white overflow-x-hidden bg-[#1c1613] text-[#f5f0eb]">
+<body class="min-h-screen flex flex-col selection:bg-amber-600 selection:text-white overflow-x-hidden bg-[#2f2621] text-[#f5f0eb]">
 
   <!-- =====================================================================
-       TOP DASHBOARD HEADER
+       ENTRY CHOOSER SCREEN (Shown on entry — pick SITE DASHBOARD or POPUP)
        ===================================================================== -->
-  <header class="border-b border-[#2b221e] bg-[#0c0a09]/95 backdrop-blur-md sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[4rem] py-2 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3 shrink-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-600 to-amber-600 flex items-center justify-center shadow-lg shadow-black/40 shrink-0">
-          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+  <div id="entry-chooser-screen" class="min-h-screen flex flex-col items-center justify-center px-4 py-10">
+    <div class="max-w-3xl w-full space-y-8">
+      <!-- Brand & Teams Badge -->
+      <div class="flex flex-col items-center text-center space-y-3">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-600 to-amber-600 flex items-center justify-center shadow-xl shadow-black/40">
+          <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
           </svg>
         </div>
-        <h1 class="text-lg font-bold tracking-tight text-[#f5f0eb]">Work Toolkit</h1>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#f5f0eb]">Work Toolkit</h1>
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0c0a09] border border-[#2b221e] shadow-inner">
+          <span class="relative flex h-2.5 w-2.5 shrink-0">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-80"></span>
+            <span class="animate-pulse relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.85)]"></span>
+          </span>
+          <span class="text-xs sm:text-sm font-bold tracking-wide text-[#f5f0eb]">Contact on Teams for ideas: Hashish.9</span>
+        </div>
+        <p class="text-xs sm:text-sm text-[#b5a89e] max-w-md">
+          Choose how you want to work today. Both dashboards share the exact same live timers, tickets, notes, and templates.
+        </p>
+      </div>
+
+      <!-- 2 Large Dashboard Choice Buttons (Left: SITE DASHBOARD, Right: POPUP) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <!-- Button 1 (Left): SITE DASHBOARD -->
+        <button type="button" id="btn-choose-site" class="group text-left bg-[#0c0a09] hover:bg-[#14100e] border-2 border-[#2b221e] hover:border-amber-500/80 rounded-2xl p-6 shadow-2xl shadow-black/40 transition-all cursor-pointer flex flex-col justify-between gap-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400 group-hover:scale-105 transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+                </svg>
+              </div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                Full-Screen Grid
+              </span>
+            </div>
+            <h2 class="text-xl font-extrabold text-[#f5f0eb] group-hover:text-amber-400 transition">SITE DASHBOARD</h2>
+            <p class="text-xs sm:text-sm text-[#b5a89e] leading-relaxed">
+              All your live tools—Clock, Lunch &amp; M&amp;C, Ticket Counter, Templates, Notes, Say Hello?, and Stopwatch—arranged across the full page.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-bold text-amber-400">
+            <span>Open Site Dashboard</span>
+            <span class="group-hover:translate-x-1 transition-transform">→</span>
+          </div>
+        </button>
+
+        <!-- Button 2 (Right): POPUP Dashboard -->
+        <button type="button" id="btn-choose-popup" class="group text-left bg-[#0c0a09] hover:bg-[#14100e] border-2 border-[#2b221e] hover:border-emerald-500/80 rounded-2xl p-6 shadow-2xl shadow-black/40 transition-all cursor-pointer flex flex-col justify-between gap-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400 group-hover:scale-105 transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                </svg>
+              </div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                Floating Widget
+              </span>
+            </div>
+            <h2 class="text-xl font-extrabold text-[#f5f0eb] group-hover:text-emerald-400 transition">POPUP</h2>
+            <p class="text-xs sm:text-sm text-[#b5a89e] leading-relaxed">
+              Your classic setup with settings, template builder, Excel breakdown, and the compact always-on-top floating popup widget.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-bold text-emerald-400">
+            <span>Open Popup Dashboard</span>
+            <span class="group-hover:translate-x-1 transition-transform">→</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       TOP DASHBOARD HEADER (Hidden on entry until a dashboard is chosen)
+       ===================================================================== -->
+  <header id="app-header" class="hidden border-b border-[#2b221e] bg-[#0c0a09]/95 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[4rem] py-2 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 shrink-0">
+        <button type="button" id="btn-home-chooser" title="Back to Dashboard Chooser" class="flex items-center gap-3 text-left group cursor-pointer">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-600 to-amber-600 flex items-center justify-center shadow-lg shadow-black/40 shrink-0 group-hover:scale-105 transition">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <h1 class="text-lg font-bold tracking-tight text-[#f5f0eb] group-hover:text-amber-400 transition">Work Toolkit</h1>
+        </button>
+
+        <!-- Quick Mode Switcher Pill -->
+        <div class="flex items-center bg-[#14100e] border border-[#2b221e] rounded-xl p-0.5">
+          <button type="button" id="btn-switch-site" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold uppercase tracking-wider transition cursor-pointer">
+            Site Dashboard
+          </button>
+          <button type="button" id="btn-switch-popup" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold uppercase tracking-wider transition cursor-pointer">
+            Popup
+          </button>
+        </div>
       </div>
 
       <!-- Centered Badge between "Work Toolkit" and "Start New Shift" -->
@@ -273,7 +404,7 @@
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-80"></span>
             <span class="animate-pulse relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.85)]"></span>
           </span>
-          <span class="text-xs sm:text-sm font-bold tracking-wide text-[#f5f0eb]">Teams: Hashish.9</span>
+          <span class="text-xs sm:text-sm font-bold tracking-wide text-[#f5f0eb]">Contact on Teams for ideas: Hashish.9</span>
         </div>
       </div>
 
@@ -296,10 +427,76 @@
   </header>
 
   <!-- =====================================================================
-       2-COLUMN MAIN LAYOUT
+       USER ACCOUNT TABLE BAR (Below Header — Register & Login)
+       ===================================================================== -->
+  <section id="user-account-table-section" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5">
+    <div class="bg-[#0c0a09] border border-[#2b221e] rounded-2xl overflow-hidden shadow-xl shadow-black/40">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="border-b border-[#2b221e] bg-[#14100e]">
+            <th colspan="2" class="px-4 py-2.5 text-xs sm:text-sm font-bold text-[#f5f0eb]">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                  </svg>
+                  <span>make your own user to save your templates permanently:</span>
+                </span>
+                <span id="header-auth-status" class="hidden text-xs font-semibold"></span>
+              </div>
+              <p class="mt-1.5 text-[11px] sm:text-xs font-normal text-[#b5a89e] leading-relaxed">
+                Kindly create only one username. Make sure it is simple and unique, because you cannot recover it if you lose it. Any username not used for three weeks will be permanently deleted.
+              </p>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr id="header-auth-bars" class="divide-y sm:divide-y-0 sm:divide-x divide-[#2b221e]">
+            <!-- Register Cell -->
+            <td class="block sm:table-cell p-3 sm:w-1/2">
+              <div class="flex items-center bg-[#14100e] border border-[#2b221e] focus-within:border-emerald-500 rounded-xl overflow-hidden">
+                <input id="input-header-register" type="text" maxlength="32" placeholder="Register new unique username..." autocomplete="off"
+                  class="flex-1 min-w-0 bg-transparent px-3 py-2 text-xs sm:text-sm font-mono-num text-[#f5f0eb] placeholder-[#7d6f66] focus:outline-none">
+                <button type="button" id="btn-header-register-submit" class="px-4 py-2 text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white transition cursor-pointer shrink-0">
+                  Register
+                </button>
+              </div>
+            </td>
+            <!-- Login Cell -->
+            <td class="block sm:table-cell p-3 sm:w-1/2">
+              <div class="flex items-center bg-[#14100e] border border-[#2b221e] focus-within:border-amber-500 rounded-xl overflow-hidden">
+                <input id="input-header-login" type="text" maxlength="32" placeholder="Login with existing username..." autocomplete="off"
+                  class="flex-1 min-w-0 bg-transparent px-3 py-2 text-xs sm:text-sm font-mono-num text-[#f5f0eb] placeholder-[#7d6f66] focus:outline-none">
+                <button type="button" id="btn-header-login-submit" class="px-4 py-2 text-xs font-extrabold bg-[#221b17] hover:bg-[#2e2520] text-[#f5f0eb] border-l border-[#2b221e] transition cursor-pointer shrink-0">
+                  Login
+                </button>
+              </div>
+            </td>
+          </tr>
+          <tr id="header-logged-in-bar" class="hidden">
+            <td colspan="2" class="px-4 py-3">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.85)]"></span>
+                  <span class="text-xs text-[#b5a89e]">Signed in &amp; permanently syncing templates as:</span>
+                  <span id="header-user-label" class="text-xs sm:text-sm font-mono-num font-extrabold text-emerald-400">User</span>
+                </div>
+                <button type="button" id="btn-header-logout" class="px-3 py-1 rounded-lg text-xs font-bold bg-[#221b17] hover:bg-rose-600/80 text-[#b5a89e] hover:text-white border border-[#3a2f29] transition cursor-pointer">
+                  Logout
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       2-COLUMN MAIN LAYOUT (Hidden on entry until a dashboard is chosen)
        Left Column: Dashboard Cards | Right Column: Sticky Live Popup Widget
        ===================================================================== -->
-  <main id="dashboard-main" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+  <main id="dashboard-main" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
     <!-- ===================================================================
          LEFT COLUMN: DASHBOARD CARDS (8 of 12 cols on desktop)
@@ -363,7 +560,7 @@
               <span class="text-xs font-bold text-[#f5f0eb]">Lunch &amp; M&amp;C</span>
             </div>
             <div class="text-xs text-[#b5a89e] sm:text-center">
-              Lunch, meeting and coaching time tracker
+              Break timers &amp; remaining lunch minutes
             </div>
             <div class="hidden sm:block"></div>
           </label>
@@ -423,7 +620,7 @@
               <span class="text-xs font-bold text-[#f5f0eb]">Stopwatch</span>
             </div>
             <div class="text-xs text-[#b5a89e] sm:text-center">
-              Ticket open since timer
+              Ticket open stopwatch
             </div>
             <div class="hidden sm:block"></div>
           </label>
@@ -460,7 +657,7 @@
 
       <!-- CARD 3: QUICK-COPY TEMPLATES BUILDER -->
       <section class="bg-[#0c0a09] border border-[#2b221e] rounded-2xl p-4 sm:p-5 shadow-xl shadow-black/40 space-y-4">
-        <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#2b221e]">
+        <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[#2b221e]">
           <div>
             <h2 class="text-sm sm:text-base font-bold text-[#f5f0eb] flex items-center gap-2">
               <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -471,6 +668,18 @@
             <p class="text-xs text-[#b5a89e] mt-0.5">
               Type <code class="text-emerald-300 font-mono-num bg-[#14100e] px-1.5 py-0.5 rounded border border-[#2b221e]">"Button Title"</code> followed by your reply text to quickly copy your own rephrases or anything you need instantly.
             </p>
+          </div>
+
+          <!-- Supabase Username Account Bar (No Password) -->
+          <div class="flex items-center gap-1.5 bg-[#14100e] border border-[#2b221e] rounded-xl px-2.5 py-1.5">
+            <span id="tpl-account-status-dot" class="w-2 h-2 rounded-full bg-neutral-500 shrink-0"></span>
+            <span id="tpl-account-label" class="text-[11px] font-bold text-[#b5a89e]">Not signed in (Local only)</span>
+            <button type="button" id="btn-open-auth-modal" class="ml-1 px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white transition cursor-pointer">
+              Login / Register
+            </button>
+            <button type="button" id="btn-logout-user" class="hidden ml-1 px-2 py-1 rounded-lg text-[11px] font-bold bg-[#221b17] hover:bg-rose-600/80 text-[#b5a89e] hover:text-white border border-[#3a2f29] transition cursor-pointer">
+              Logout
+            </button>
           </div>
         </div>
 
@@ -700,7 +909,7 @@
                     <button id="btn-ticket-plus" type="button" title="Add Ticket (+1)" class="bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-black font-mono-num text-2xl font-extrabold rounded-md shadow-sm flex items-center justify-center min-h-[48px] transition border border-emerald-400/50 cursor-pointer">
                       +
                     </button>
-                    <button id="btn-ticket-minus" type="button" title="Subtract Ticket (-1)" class="bg-rose-400 hover:bg-rose-300 active:scale-95 text-black font-mono-num text-2xl font-extrabold rounded-md shadow-sm flex items-center justify-center min-h-[48px] transition border border-rose-300/50 cursor-pointer">
+                    <button id="btn-ticket-minus" type="button" title="Undo / Subtract Ticket (-1)" class="bg-rose-400 hover:bg-rose-300 active:scale-95 text-black font-mono-num text-2xl font-extrabold rounded-md shadow-sm flex items-center justify-center min-h-[48px] transition border border-rose-300/50 cursor-pointer">
                       -
                     </button>
                   </div>
@@ -830,30 +1039,30 @@
               </div>
             </div>
 
-            <!-- 7. TICKET OPEN SINCE (STOPWATCH: REPEAT FAR LEFT, PLAY NEXT, LABEL OVER TIME) -->
+            <!-- 7. TICKET OPEN SINCE (STOPWATCH) -->
             <div id="mod-stopwatch" class="w-card border rounded-lg p-2">
-              <div class="w-full flex items-center gap-2 px-2 py-1.5 w-sub border rounded-md">
-                <!-- Far Left: Circular Repeat Icon (Resets to 00m 00s & Starts Automatically) -->
-                <button id="btn-stopwatch-repeat" type="button" title="Reset to 00m 00s &amp; Auto-Start" class="w-9 h-9 flex items-center justify-center rounded-full w-btn border hover:border-amber-500 active:scale-95 transition cursor-pointer shrink-0">
-                  <svg class="w-4 h-4 w-accent-text" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <div class="w-full flex items-center gap-2 px-2.5 py-1.5 w-sub border rounded-md">
+                <!-- Far Left: Circular Repeat Icon (Resets to 00m 00s & Starts) -->
+                <button id="btn-stopwatch-repeat" type="button" title="Reset to 00m 00s &amp; Start" class="w-8 h-8 flex items-center justify-center rounded-full w-btn border hover:border-amber-500 active:scale-95 transition cursor-pointer shrink-0">
+                  <svg class="w-3.5 h-3.5 w-accent-text" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
                     <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
                     <polyline points="21 3 21 9 15 9"></polyline>
                   </svg>
                 </button>
 
                 <!-- Directly to the Right of Repeat: Play / Pause Icon -->
-                <button id="btn-stopwatch-toggle" type="button" title="Start / Pause Stopwatch" class="w-9 h-9 flex items-center justify-center rounded-md w-btn border hover:border-emerald-500 active:scale-95 transition cursor-pointer shrink-0">
-                  <svg id="icon-stopwatch-play" class="w-5 h-5 text-emerald-500 ml-0.5" viewBox="0 0 24 24" fill="currentColor">
+                <button id="btn-stopwatch-toggle" type="button" title="Start / Pause Stopwatch" class="w-8 h-8 flex items-center justify-center rounded-md w-btn border hover:border-emerald-500 active:scale-95 transition cursor-pointer shrink-0">
+                  <svg id="icon-stopwatch-play" class="w-4 h-4 text-emerald-500 ml-0.5" viewBox="0 0 24 24" fill="currentColor">
                     <polygon points="5 3 19 12 5 21 5 3"></polygon>
                   </svg>
-                  <svg id="icon-stopwatch-pause" class="w-5 h-5 text-amber-500 hidden" viewBox="0 0 24 24" fill="currentColor">
+                  <svg id="icon-stopwatch-pause" class="w-4 h-4 text-amber-500 hidden" viewBox="0 0 24 24" fill="currentColor">
                     <rect x="6" y="4" width="4" height="16"></rect>
                     <rect x="14" y="4" width="4" height="16"></rect>
                   </svg>
                 </button>
 
-                <!-- Right Side: Title Directly Above Timer Text -->
-                <div class="flex-1 flex flex-col items-center justify-center leading-tight min-w-0">
+                <!-- Center: Title Directly Above Timer Text -->
+                <div class="flex-1 flex flex-col items-center justify-center leading-tight pr-4">
                   <span class="text-[9px] font-extrabold tracking-widest uppercase w-text-muted leading-none">
                     TICKET OPEN SINCE
                   </span>
@@ -871,6 +1080,63 @@
     </aside>
 
   </main>
+
+  <!-- =====================================================================
+       SUPABASE USERNAME LOGIN / REGISTER MODAL (No Password)
+       ===================================================================== -->
+  <div id="auth-modal-backdrop" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-[#0c0a09] border border-[#2b221e] rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-[#f5f0eb] flex items-center gap-2">
+          <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+          </svg>
+          <span>Cloud Templates Account</span>
+        </h3>
+        <button type="button" id="btn-auth-modal-close" class="text-[#8a7c72] hover:text-[#f5f0eb] text-sm font-bold px-2 py-1 rounded-lg hover:bg-[#1c1613] cursor-pointer">✕</button>
+      </div>
+
+      <p class="text-xs text-[#b5a89e] leading-relaxed">
+        Enter a <strong class="text-[#f5f0eb]">unique username</strong> (no password required) to save your Quick-Copy Templates permanently in Supabase and load them from any browser or PC.
+      </p>
+
+      <div class="space-y-2">
+        <label for="input-auth-username" class="block text-[11px] font-bold uppercase tracking-wider text-[#b5a89e]">Unique Username</label>
+        <input id="input-auth-username" type="text" maxlength="32" placeholder="e.g. hashish.9" autocomplete="off"
+          class="w-full bg-[#14100e] border border-[#2b221e] focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm font-mono-num text-[#f5f0eb] placeholder-[#7d6f66] focus:outline-none">
+        <p id="auth-feedback-msg" class="text-xs font-medium hidden"></p>
+      </div>
+
+      <!-- Optional Supabase Project Credentials Collapsible (if not hardcoded yet) -->
+      <details id="supabase-config-details" class="bg-[#14100e] border border-[#2b221e] rounded-xl p-3 text-xs">
+        <summary class="font-bold text-[#b5a89e] cursor-pointer select-none flex items-center justify-between">
+          <span>Supabase Project Connection</span>
+          <span id="sb-conn-badge" class="text-[10px] font-mono-num px-2 py-0.5 rounded bg-[#0c0a09] border border-[#2b221e] text-amber-400">Setup Required</span>
+        </summary>
+        <div class="mt-3 space-y-2.5 pt-2.5 border-t border-[#2b221e]">
+          <p class="text-[11px] text-[#8a7c72] leading-relaxed">
+            Paste your Supabase <strong class="text-[#b5a89e]">Project URL</strong> and <strong class="text-[#b5a89e]">Anon Public Key</strong> once (or hardcode them in <code class="text-emerald-400">SUPABASE_CONFIG</code> inside <code class="text-emerald-400">index.html</code>).
+          </p>
+          <input id="input-sb-url" type="text" placeholder="https://your-project.supabase.co"
+            class="w-full bg-[#0c0a09] border border-[#2b221e] focus:border-emerald-500 rounded-lg px-2.5 py-1.5 text-xs font-mono-num text-[#f5f0eb] focus:outline-none">
+          <input id="input-sb-key" type="text" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..."
+            class="w-full bg-[#0c0a09] border border-[#2b221e] focus:border-emerald-500 rounded-lg px-2.5 py-1.5 text-xs font-mono-num text-[#f5f0eb] focus:outline-none">
+          <button type="button" id="btn-save-sb-config" class="w-full py-1.5 rounded-lg text-xs font-bold bg-[#221b17] hover:bg-[#2e2520] text-[#f5f0eb] border border-[#3a2f29] cursor-pointer">
+            Save Connection
+          </button>
+        </div>
+      </details>
+
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button type="button" id="btn-auth-login" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-[#1c1613] hover:bg-[#2b221e] text-[#f5f0eb] border border-[#3a2f29] transition cursor-pointer">
+          Login (Existing Name)
+        </button>
+        <button type="button" id="btn-auth-register" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-950/40 transition cursor-pointer">
+          Register (New Name)
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- =====================================================================
        CUSTOM CONFIRMATION MODAL (No alert() or confirm())
@@ -988,10 +1254,37 @@
     }
 
     /********************************************************************
-     * 2. STATE & PERSISTENT LOCAL STORAGE
+     * 2. STATE & PERSISTENT LOCAL STORAGE + SUPABASE CLOUD SYNC
      ********************************************************************/
     const STORAGE_KEY = 'work_toolkit_state_v5';
     const TEMPLATES_STORAGE_KEY = 'work_toolkit_templates_v1';
+    const SB_CONFIG_STORAGE_KEY = 'work_toolkit_supabase_cfg_v1';
+    const SB_USER_STORAGE_KEY = 'work_toolkit_supabase_user_v1';
+
+    function safeStorageGet(key, fallback = null) {
+      try {
+        const val = window.localStorage.getItem(key);
+        return val !== null ? val : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeStorageSet(key, value) {
+      try {
+        window.localStorage.setItem(key, value);
+      } catch (e) {
+        // Ignore sandboxed storage restrictions
+      }
+    }
+
+    function safeStorageRemove(key) {
+      try {
+        window.localStorage.removeItem(key);
+      } catch (e) {
+        // Ignore sandboxed storage restrictions
+      }
+    }
 
     const THEME_BODY_BG = {
       dark: '#1c1613',
@@ -1009,12 +1302,10 @@
         hello: true,
         stopwatch: true
       },
-      clockSize: 'wide',   // 'large' | 'wide' (default) | 'small'
-      popupTheme: 'dark',  // 'dark' (default) | 'blue' | 'white'
-      lunchAllowance: 75,
-      shiftStartHour: 9,
-      shiftEndHour: 17,
-
+      clockSize: 'wide',
+      popupTheme: 'dark',
+      shiftStartHour: 15,
+      shiftEndHour: 24,
       lunch: {
         isRunning: false,
         startTimestamp: null,
@@ -1030,9 +1321,9 @@
         totalMinutesSpent: 0
       },
       tickets: {
+        activeCairoHour: null,
         currentHourCount: 0,
         totalShiftCount: 0,
-        activeCairoHour: null,
         hourlyCounts: {},
         lastReplyTimestamp: null,
         drawerOpen: false
@@ -1055,7 +1346,7 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = safeStorageGet(STORAGE_KEY);
         if (!raw) return JSON.parse(JSON.stringify(defaultState));
         const parsed = JSON.parse(raw);
         return {
@@ -1065,25 +1356,16 @@
           lunch: { ...defaultState.lunch, ...(parsed.lunch || {}) },
           mc: { ...defaultState.mc, ...(parsed.mc || {}) },
           tickets: { ...defaultState.tickets, ...(parsed.tickets || {}) },
-          stopwatch: { ...defaultState.stopwatch, ...(parsed.stopwatch || {}) },
-          logs: Array.isArray(parsed.logs) ? parsed.logs : []
+          stopwatch: { ...defaultState.stopwatch, ...(parsed.stopwatch || {}) }
         };
       } catch (e) {
         return JSON.parse(JSON.stringify(defaultState));
       }
     }
 
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        // Ignore storage quota errors
-      }
-    }
-
     function loadTemplates() {
       try {
-        const raw = localStorage.getItem(TEMPLATES_STORAGE_KEY);
+        const raw = safeStorageGet(TEMPLATES_STORAGE_KEY);
         if (!raw) return [];
         const parsed = JSON.parse(raw);
         return Array.isArray(parsed) ? parsed : [];
@@ -1092,33 +1374,338 @@
       }
     }
 
-    function saveTemplates() {
-      try {
-        localStorage.setItem(TEMPLATES_STORAGE_KEY, JSON.stringify(templates));
-      } catch (e) {
-        // Ignore storage quota errors
-      }
-    }
-
     let state = loadState();
     let templates = loadTemplates();
     let pipWindow = null;
     let pipResizeObserver = null;
+    let activeDashboardView = 'chooser';
+
+    function saveState() {
+      safeStorageSet(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    async function saveTemplates() {
+      safeStorageSet(TEMPLATES_STORAGE_KEY, JSON.stringify(templates));
+
+      if (supabaseClient && currentCloudUser) {
+        try {
+          await supabaseClient
+            .from('toolkit_users')
+            .upsert({
+              username: currentCloudUser,
+              templates: templates,
+              updated_at: new Date().toISOString()
+            });
+        } catch (e) {
+          // Offline fallback already saved locally
+        }
+      }
+    }
+
+    // Paste your Supabase Project URL & Anon Key here once so all teammates connect automatically:
+    const DEFAULT_SUPABASE_CONFIG = {
+      url: 'https://wdkfmrcqdlduujewkxzz.supabase.co',
+      anonKey: 'sb_publishable_uLVvLd1TlVoEz34qQAJ2aA_FrapEydE'
+    };
+
+    let supabaseClient = null;
+    let currentCloudUser = safeStorageGet(SB_USER_STORAGE_KEY, '') || '';
+
+    function getSupabaseCredentials() {
+      if (DEFAULT_SUPABASE_CONFIG.url && DEFAULT_SUPABASE_CONFIG.anonKey) {
+        return DEFAULT_SUPABASE_CONFIG;
+      }
+      try {
+        const saved = JSON.parse(safeStorageGet(SB_CONFIG_STORAGE_KEY, '{}') || '{}');
+        return {
+          url: (saved.url || '').trim(),
+          anonKey: (saved.anonKey || '').trim()
+        };
+      } catch (e) {
+        return { url: '', anonKey: '' };
+      }
+    }
+
+    function initSupabaseClient() {
+      const creds = getSupabaseCredentials();
+      const badge = document.getElementById('sb-conn-badge');
+      const details = document.getElementById('supabase-config-details');
+
+      if (!creds.url || !creds.anonKey || !window.supabase) {
+        supabaseClient = null;
+        if (badge) {
+          badge.textContent = 'Setup Required';
+          badge.className = 'text-[10px] font-mono-num px-2 py-0.5 rounded bg-[#0c0a09] border border-[#2b221e] text-amber-400';
+        }
+        if (details) details.open = true;
+        return false;
+      }
+
+      try {
+        supabaseClient = window.supabase.createClient(creds.url, creds.anonKey);
+        if (badge) {
+          badge.textContent = 'Connected ✓';
+          badge.className = 'text-[10px] font-mono-num px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-400';
+        }
+        if (details) details.open = false;
+        return true;
+      } catch (e) {
+        supabaseClient = null;
+        return false;
+      }
+    }
+
+    function normalizeUsername(raw) {
+      return String(raw || '').trim().toLowerCase();
+    }
+
+    function updateAuthUI() {
+      const hdrAuthBars = document.getElementById('header-auth-bars');
+      const hdrLoggedBar = document.getElementById('header-logged-in-bar');
+      const hdrLbl = document.getElementById('header-user-label');
+      const tplDot = document.getElementById('tpl-account-status-dot');
+      const tplLbl = document.getElementById('tpl-account-label');
+      const btnOpen = document.getElementById('btn-open-auth-modal');
+      const btnLogout = document.getElementById('btn-logout-user');
+
+      if (currentCloudUser) {
+        if (hdrAuthBars) hdrAuthBars.classList.add('hidden');
+        if (hdrLoggedBar) {
+          hdrLoggedBar.classList.remove('hidden');
+        }
+        if (hdrLbl) hdrLbl.textContent = currentCloudUser;
+        if (tplDot) tplDot.className = 'w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.85)] shrink-0';
+        if (tplLbl) {
+          tplLbl.textContent = `Synced as ${currentCloudUser}`;
+          tplLbl.className = 'text-[11px] font-bold text-emerald-400';
+        }
+        if (btnOpen) btnOpen.textContent = 'Switch User';
+        if (btnLogout) btnLogout.classList.remove('hidden');
+      } else {
+        if (hdrAuthBars) hdrAuthBars.classList.remove('hidden');
+        if (hdrLoggedBar) {
+          hdrLoggedBar.classList.add('hidden');
+        }
+        if (tplDot) tplDot.className = 'w-2 h-2 rounded-full bg-neutral-500 shrink-0';
+        if (tplLbl) {
+          tplLbl.textContent = 'Not signed in (Local only)';
+          tplLbl.className = 'text-[11px] font-bold text-[#b5a89e]';
+        }
+        if (btnOpen) btnOpen.textContent = 'Login / Register';
+        if (btnLogout) btnLogout.classList.add('hidden');
+      }
+    }
+
+    function setAuthFeedback(msg, isError = false) {
+      const el = document.getElementById('auth-feedback-msg');
+      const hdrStatus = document.getElementById('header-auth-status');
+      if (el) {
+        if (!msg) {
+          el.classList.add('hidden');
+        } else {
+          el.textContent = msg;
+          el.className = isError
+            ? 'text-xs font-semibold text-rose-400'
+            : 'text-xs font-semibold text-emerald-400';
+        }
+      }
+      if (hdrStatus) {
+        if (!msg) {
+          hdrStatus.classList.add('hidden');
+        } else {
+          hdrStatus.textContent = msg;
+          hdrStatus.className = isError
+            ? 'text-xs font-semibold text-rose-400'
+            : 'text-xs font-semibold text-emerald-400';
+          clearTimeout(hdrStatus._timer);
+          hdrStatus._timer = setTimeout(() => hdrStatus.classList.add('hidden'), 5000);
+        }
+      }
+    }
+
+    function formatSupabaseError(err, fallbackMsg) {
+      if (!err) return fallbackMsg;
+      const msg = String(err.message || err || '');
+      if (msg.toLowerCase().includes('failed to fetch') || msg.toLowerCase().includes('networkerror') || msg.toLowerCase().includes('load failed')) {
+        return 'Preview sandbox blocks external network calls — works once hosted on GitHub Pages or opened in Chrome.';
+      }
+      return msg || fallbackMsg;
+    }
+
+    async function loadUserTemplatesFromSupabase(username, isAutoSync = false) {
+      const clean = normalizeUsername(username);
+      if (!clean) return false;
+      if (!window.supabase) {
+        if (!isAutoSync) setAuthFeedback('Supabase library blocked by preview sandbox — open in Chrome or GitHub Pages.', true);
+        return false;
+      }
+      if (!supabaseClient && !initSupabaseClient()) {
+        if (!isAutoSync) setAuthFeedback('Supabase connection required.', true);
+        return false;
+      }
+
+      try {
+        const { data, error } = await supabaseClient
+          .from('toolkit_users')
+          .select('username, templates')
+          .eq('username', clean)
+          .maybeSingle();
+
+        if (error) {
+          if (!isAutoSync) setAuthFeedback(`Error: ${formatSupabaseError(error, 'Query failed')}`, true);
+          return false;
+        }
+        if (!data) {
+          if (!isAutoSync) setAuthFeedback(`Username "${clean}" not found. Click Register first.`, true);
+          return false;
+        }
+
+        currentCloudUser = data.username;
+        safeStorageSet(SB_USER_STORAGE_KEY, currentCloudUser);
+        templates = Array.isArray(data.templates) ? data.templates : [];
+        safeStorageSet(TEMPLATES_STORAGE_KEY, JSON.stringify(templates));
+        updateAuthUI();
+        renderTemplatesModule();
+        return true;
+      } catch (e) {
+        if (!isAutoSync) setAuthFeedback(formatSupabaseError(e, 'Network error while logging in.'), true);
+        return false;
+      }
+    }
+
+    async function handleRegisterUsername(overrideRaw) {
+      const inp = document.getElementById('input-auth-username');
+      const rawVal = typeof overrideRaw === 'string' ? overrideRaw : (inp ? inp.value : '');
+      const username = normalizeUsername(rawVal);
+
+      if (!username || username.length < 2) {
+        setAuthFeedback('Enter at least 2 characters to register.', true);
+        return;
+      }
+      if (!window.supabase) {
+        setAuthFeedback('Supabase library blocked by preview sandbox — open in Chrome or GitHub Pages.', true);
+        return;
+      }
+      if (!supabaseClient && !initSupabaseClient()) {
+        setAuthFeedback('Supabase connection required.', true);
+        return;
+      }
+
+      setAuthFeedback('Registering...');
+      try {
+        const { data: existing, error: checkErr } = await supabaseClient
+          .from('toolkit_users')
+          .select('username')
+          .eq('username', username)
+          .maybeSingle();
+
+        if (checkErr) {
+          setAuthFeedback(`Error: ${formatSupabaseError(checkErr, 'Check failed')}`, true);
+          return;
+        }
+        if (existing) {
+          setAuthFeedback(`"${username}" is already taken!`, true);
+          return;
+        }
+
+        const { error: insertErr } = await supabaseClient
+          .from('toolkit_users')
+          .insert([{ username, templates: templates }]);
+
+        if (insertErr) {
+          if (insertErr.code === '23505') {
+            setAuthFeedback(`"${username}" is already taken!`, true);
+          } else {
+            setAuthFeedback(`Registration failed: ${formatSupabaseError(insertErr, 'Insert error')}`, true);
+          }
+          return;
+        }
+
+        currentCloudUser = username;
+        safeStorageSet(SB_USER_STORAGE_KEY, currentCloudUser);
+        const hdrRegInp = document.getElementById('input-header-register');
+        if (hdrRegInp) hdrRegInp.value = '';
+        updateAuthUI();
+        setAuthFeedback(`✓ Registered as "${username}"!`);
+        setTimeout(() => closeAuthModal(), 900);
+      } catch (e) {
+        setAuthFeedback(formatSupabaseError(e, 'Network error while registering.'), true);
+      }
+    }
+
+    async function handleLoginUsername(overrideRaw) {
+      const inp = document.getElementById('input-auth-username');
+      const rawVal = typeof overrideRaw === 'string' ? overrideRaw : (inp ? inp.value : '');
+      const username = normalizeUsername(rawVal);
+
+      if (!username) {
+        setAuthFeedback('Enter your registered username.', true);
+        return;
+      }
+      if (!window.supabase) {
+        setAuthFeedback('Supabase library blocked by preview sandbox — open in Chrome or GitHub Pages.', true);
+        return;
+      }
+      if (!supabaseClient && !initSupabaseClient()) {
+        setAuthFeedback('Supabase connection required.', true);
+        return;
+      }
+
+      setAuthFeedback('Loading templates...');
+      const ok = await loadUserTemplatesFromSupabase(username, false);
+      if (ok) {
+        const hdrLoginInp = document.getElementById('input-header-login');
+        if (hdrLoginInp) hdrLoginInp.value = '';
+        setAuthFeedback(`✓ Loaded ${templates.length} template(s)!`);
+        setTimeout(() => closeAuthModal(), 800);
+      }
+    }
+
+    function handleLogoutUsername() {
+      currentCloudUser = '';
+      safeStorageRemove(SB_USER_STORAGE_KEY);
+      updateAuthUI();
+      setAuthFeedback('Logged out.');
+    }
+
+    function openAuthModal() {
+      const modal = document.getElementById('auth-modal-backdrop');
+      const inp = document.getElementById('input-auth-username');
+      const urlInp = document.getElementById('input-sb-url');
+      const keyInp = document.getElementById('input-sb-key');
+      const creds = getSupabaseCredentials();
+      if (urlInp) urlInp.value = creds.url || '';
+      if (keyInp) keyInp.value = creds.anonKey || '';
+      if (inp) inp.value = currentCloudUser || '';
+      setAuthFeedback('');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      if (inp) inp.focus();
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById('auth-modal-backdrop');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
 
     /********************************************************************
-     * 3. DOM HELPERS (WORKS IN BOTH MAIN WINDOW & POPPED-OUT PiP WINDOW)
+     * 3. DOM HELPERS, CLIPBOARD & DASHBOARD VIEW SWITCHING
      ********************************************************************/
     function getWidgetDoc() {
       return (pipWindow && !pipWindow.closed) ? pipWindow.document : document;
     }
 
     function getWidgetElement(id) {
-      const doc = getWidgetDoc();
-      return doc.getElementById(id) || document.getElementById(id);
+      return getWidgetDoc().getElementById(id) || document.getElementById(id);
     }
 
     function escapeHtml(str) {
-      return String(str || '')
+      return String(str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -1127,20 +1714,89 @@
     }
 
     function copyTextToClipboard(text, targetDoc = document) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
       try {
-        const ta = targetDoc.createElement('textarea');
+        const doc = targetDoc || document;
+        const ta = doc.createElement('textarea');
         ta.value = text;
-        ta.setAttribute('readonly', '');
         ta.style.position = 'fixed';
         ta.style.opacity = '0';
-        ta.style.pointerEvents = 'none';
-        targetDoc.body.appendChild(ta);
+        doc.body.appendChild(ta);
         ta.select();
-        const ok = targetDoc.execCommand('copy');
-        targetDoc.body.removeChild(ta);
-        return ok;
+        doc.execCommand('copy');
+        doc.body.removeChild(ta);
       } catch (e) {
-        return false;
+        // Ignore fallback copy errors
+      }
+    }
+
+    function switchDashboardView(view) {
+      activeDashboardView = view;
+      const chooser = document.getElementById('entry-chooser-screen');
+      const header = document.getElementById('app-header');
+      const userAccountTable = document.getElementById('user-account-table-section');
+      const main = document.getElementById('dashboard-main');
+      const dashCol = document.getElementById('dashboard-content');
+      const widgetCol = document.getElementById('widget-column');
+      const widgetRoot = document.getElementById('widget-root');
+      const dock = document.getElementById('widget-dock-container');
+      const btnPopup = document.getElementById('btn-switch-popup');
+      const btnSite = document.getElementById('btn-switch-site');
+      const btnLaunch = document.getElementById('btn-header-launch');
+
+      if (view === 'chooser') {
+        if (chooser) chooser.classList.remove('hidden');
+        if (header) header.classList.add('hidden');
+        if (userAccountTable) userAccountTable.classList.add('hidden');
+        if (main) main.classList.add('hidden');
+        return;
+      }
+
+      if (chooser) chooser.classList.add('hidden');
+      if (header) header.classList.remove('hidden');
+      if (userAccountTable) userAccountTable.classList.remove('hidden');
+      if (main) main.classList.remove('hidden');
+
+      if (view === 'site') {
+        if (dashCol) dashCol.classList.add('hidden');
+        if (widgetCol) {
+          widgetCol.className = 'lg:col-span-12 w-full flex flex-col items-stretch';
+        }
+        if (dock) {
+          dock.className = 'w-full';
+        }
+        if (widgetRoot && (!pipWindow || pipWindow.closed)) {
+          widgetRoot.classList.add('site-dashboard-mode');
+        }
+        if (btnLaunch) btnLaunch.classList.add('hidden');
+        if (btnSite) btnSite.className = 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold uppercase tracking-wider transition cursor-pointer bg-amber-500 text-black';
+        if (btnPopup) btnPopup.className = 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold uppercase tracking-wider transition cursor-pointer text-[#b5a89e] hover:text-[#f5f0eb]';
+
+        // Auto-expand drawers in full-page Site Dashboard view for immediate access
+        state.templatesPanelOpen = true;
+        state.notesPanelOpen = true;
+        state.helloPanelOpen = true;
+        state.tickets.drawerOpen = true;
+        applyTemplatesDrawerState();
+        applyNotesDrawerState();
+        applyHelloDrawerState();
+        applyHourlyDrawerState();
+      } else {
+        if (dashCol) dashCol.classList.remove('hidden');
+        if (widgetCol) {
+          widgetCol.className = 'lg:col-span-4 lg:sticky lg:top-20 flex flex-col items-center lg:items-end';
+        }
+        if (dock) {
+          dock.className = 'w-full flex justify-center lg:justify-end';
+        }
+        if (widgetRoot) {
+          widgetRoot.classList.remove('site-dashboard-mode');
+        }
+        if (btnLaunch) btnLaunch.classList.remove('hidden');
+        if (btnPopup) btnPopup.className = 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold uppercase tracking-wider transition cursor-pointer bg-emerald-500 text-black';
+        if (btnSite) btnSite.className = 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold uppercase tracking-wider transition cursor-pointer text-[#b5a89e] hover:text-[#f5f0eb]';
       }
     }
 
@@ -1459,8 +2115,8 @@
       state.tickets.currentHourCount = state.tickets.hourlyCounts[hr];
       state.tickets.lastReplyTimestamp = nowMs;
       recalculateTotalTickets();
-      saveState();
 
+      saveState();
       renderCounterModule();
       renderHourlyTables();
     }
@@ -1846,7 +2502,6 @@
     /********************************************************************
      * 9B. MODULE 6: SAY HELLO? (NEW DAY IN MEMBER TIMEZONE)
      ********************************************************************/
-    // Exact list: US States (+ DC & PR), Australian States/Territories, and Europe + UK
     const HELLO_LOCATIONS = [
       // US States, DC & Puerto Rico
       { code: 'AL', name: 'Alabama (US)', tz: 'America/Chicago' },
@@ -1967,7 +2622,6 @@
       return { year: m.year, month: m.month, day: m.day };
     }
 
-    // Converts a Cairo wall-clock date/time into exact UTC milliseconds (DST-aware)
     function cairoWallTimeToUtcMs(year, month, day, hour, minute) {
       let utc = Date.UTC(year, month - 1, day, hour, minute, 0, 0);
       for (let i = 0; i < 2; i++) {
@@ -2007,7 +2661,6 @@
       return { hour: h, minute: min };
     }
 
-    // Parses common ticket timestamps (assumed Cairo time) into UTC ms
     function parseCairoTimestamp(raw) {
       const cleaned = String(raw || '').trim().replace(/\s+/g, ' ');
       if (!cleaned) return null;
@@ -2018,7 +2671,6 @@
       let day = null;
       let timeObj = null;
 
-      // 1. "Today at 16:44" / "Yesterday 4:44 PM"
       let m = cleaned.match(/^(today|yesterday)\s*(?:at\s*)?,?\s*(\d{1,2}):(\d{2})(?::\d{2})?\s*(am|pm)?$/i);
       if (m) {
         timeObj = parseTimePart(m[2], m[3], m[4]);
@@ -2030,7 +2682,6 @@
         return cairoWallTimeToUtcMs(ymd.year, ymd.month, ymd.day, timeObj.hour, timeObj.minute);
       }
 
-      // 2. "19 Nov 2026, 14:43" / "Thu 19 Nov 2026 2:43 PM" / "19 Nov, 14:43"
       m = cleaned.match(/^(?:[a-z]{3,9},?\s+)?(\d{1,2})\s+([a-z]{3,9})(?:\s+(\d{4}))?,?\s*(?:at\s*)?(\d{1,2}):(\d{2})(?::\d{2})?\s*(am|pm)?$/i);
       if (m) {
         day = parseInt(m[1], 10);
@@ -2042,7 +2693,6 @@
         }
       }
 
-      // 3. "Oct 19, 2026 4:44 PM" / "Nov 19 14:43"
       m = cleaned.match(/^(?:[a-z]{3,9},?\s+)?([a-z]{3,9})\s+(\d{1,2})(?:,?\s*(\d{4}))?,?\s*(?:at\s*)?(\d{1,2}):(\d{2})(?::\d{2})?\s*(am|pm)?$/i);
       if (m) {
         month = MONTH_NAME_MAP[m[1].toLowerCase()];
@@ -2054,7 +2704,6 @@
         }
       }
 
-      // 4. "YYYY-MM-DD 16:44"
       m = cleaned.match(/^(\d{4})[\/-](\d{1,2})[\/-](\d{1,2}),?\s*(?:at\s*)?(\d{1,2}):(\d{2})(?::\d{2})?\s*(am|pm)?$/i);
       if (m) {
         year = parseInt(m[1], 10);
@@ -2066,7 +2715,6 @@
         }
       }
 
-      // 5. "19/10/2026 16:44" (DD/MM/YYYY)
       m = cleaned.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{2,4}),?\s*(?:at\s*)?(\d{1,2}):(\d{2})(?::\d{2})?\s*(am|pm)?$/i);
       if (m) {
         day = parseInt(m[1], 10);
@@ -2249,7 +2897,7 @@
     }
 
     /********************************************************************
-     * 10. MODULE 7: STOPWATCH (REPEAT AUTO-RESTART + PLAY/PAUSE)
+     * 10. MODULE 7: STOPWATCH (TICKET OPEN SINCE)
      ********************************************************************/
     function toggleStopwatch() {
       const nowMs = getCorrectedNowMs();
@@ -2266,9 +2914,10 @@
     }
 
     function repeatStopwatch() {
+      const nowMs = getCorrectedNowMs();
       state.stopwatch.elapsedMs = 0;
       state.stopwatch.isRunning = true;
-      state.stopwatch.startTimestamp = getCorrectedNowMs();
+      state.stopwatch.startTimestamp = nowMs;
       saveState();
       updateStopwatchDisplay();
     }
@@ -2406,6 +3055,7 @@
           pipWindow.document.body.style.backgroundColor = THEME_BODY_BG[state.popupTheme] || '#1c1613';
 
           // Make widget fluid inside PiP so shrinking the popup never snaps width back out
+          widgetRoot.classList.remove('site-dashboard-mode');
           widgetRoot.style.width = '100%';
           widgetRoot.style.minWidth = '0';
           widgetRoot.style.maxWidth = '100%';
@@ -2458,11 +3108,15 @@
     function applyStandalonePopupModeIfNeeded() {
       const params = new URLSearchParams(window.location.search);
       if (params.get('popup') !== '1') return;
-      const header = document.querySelector('header');
+      const chooser = document.getElementById('entry-chooser-screen');
+      const header = document.getElementById('app-header');
+      const userAccountTable = document.getElementById('user-account-table-section');
       const dashCol = document.getElementById('dashboard-content');
       const main = document.getElementById('dashboard-main');
       const widgetCol = document.getElementById('widget-column');
+      if (chooser) chooser.classList.add('hidden');
       if (header) header.classList.add('hidden');
+      if (userAccountTable) userAccountTable.classList.add('hidden');
       if (dashCol) dashCol.classList.add('hidden');
       if (main) main.className = 'min-h-screen flex items-start justify-center p-2';
       if (widgetCol) widgetCol.className = 'w-full flex justify-center';
@@ -2477,10 +3131,81 @@
         if (el) el.addEventListener(evt, fn);
       };
 
+      // Entry Dashboard Chooser & Header Switcher
+      bind('btn-choose-popup', 'click', () => switchDashboardView('popup'));
+      bind('btn-choose-site', 'click', () => switchDashboardView('site'));
+      bind('btn-home-chooser', 'click', () => switchDashboardView('chooser'));
+      bind('btn-switch-popup', 'click', () => switchDashboardView('popup'));
+      bind('btn-switch-site', 'click', () => switchDashboardView('site'));
+
       bind('btn-header-launch', 'click', launchFloatingWidget);
       bind('btn-header-reset', 'click', openResetModal);
       bind('btn-modal-cancel', 'click', closeResetModal);
       bind('btn-modal-confirm', 'click', performShiftReset);
+
+      // Supabase Cloud Templates Account Listeners
+      bind('btn-header-login-submit', 'click', () => {
+        const val = document.getElementById('input-header-login')?.value || '';
+        handleLoginUsername(val);
+      });
+      bind('btn-header-register-submit', 'click', () => {
+        const val = document.getElementById('input-header-register')?.value || '';
+        handleRegisterUsername(val);
+      });
+      bind('btn-header-logout', 'click', handleLogoutUsername);
+
+      const hdrLoginInput = document.getElementById('input-header-login');
+      if (hdrLoginInput) {
+        hdrLoginInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            handleLoginUsername(hdrLoginInput.value);
+          }
+        });
+      }
+      const hdrRegInput = document.getElementById('input-header-register');
+      if (hdrRegInput) {
+        hdrRegInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            handleRegisterUsername(hdrRegInput.value);
+          }
+        });
+      }
+
+      bind('btn-open-auth-modal', 'click', openAuthModal);
+      bind('btn-auth-modal-close', 'click', closeAuthModal);
+      bind('btn-auth-register', 'click', () => handleRegisterUsername());
+      bind('btn-auth-login', 'click', () => handleLoginUsername());
+      bind('btn-logout-user', 'click', handleLogoutUsername);
+
+      bind('btn-save-sb-config', 'click', () => {
+        const url = (document.getElementById('input-sb-url')?.value || '').trim();
+        const anonKey = (document.getElementById('input-sb-key')?.value || '').trim();
+        safeStorageSet(SB_CONFIG_STORAGE_KEY, JSON.stringify({ url, anonKey }));
+        if (initSupabaseClient()) {
+          setAuthFeedback('✓ Supabase connected! You can now Register or Login.');
+        } else {
+          setAuthFeedback('Invalid Supabase URL or Anon Key.', true);
+        }
+      });
+
+      const authInput = document.getElementById('input-auth-username');
+      if (authInput) {
+        authInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            handleLoginUsername();
+          }
+        });
+      }
+
+      const authBackdrop = document.getElementById('auth-modal-backdrop');
+      if (authBackdrop) {
+        authBackdrop.addEventListener('click', (e) => {
+          if (e.target === authBackdrop) closeAuthModal();
+        });
+      }
 
       const modalBackdrop = document.getElementById('custom-modal-backdrop');
       if (modalBackdrop) {
@@ -2616,7 +3341,6 @@
         helloLocInput.addEventListener('input', (e) => {
           const val = e.target.value;
           state.helloLocationLabel = val;
-          // Auto-match if user typed an unambiguous exact code, name, or alias
           const q = val.trim().toLowerCase();
           const exactMatches = HELLO_LOCATIONS.filter(loc =>
             (loc.code && loc.code.toLowerCase() === q) ||
@@ -2675,7 +3399,14 @@
       populateShiftSelects();
       bindDashboardEventListeners();
       bindWidgetEventListeners();
+      initSupabaseClient();
+      updateAuthUI();
       renderAll();
+
+      // Auto-sync templates from Supabase if user is already logged in
+      if (supabaseClient && currentCloudUser) {
+        loadUserTemplatesFromSupabase(currentCloudUser, true);
+      }
 
       // Sync Cairo time with WorldTimeAPI (falls back smoothly if offline/blocked)
       syncCairoTimeWithAPI().then(() => {
