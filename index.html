@@ -2684,6 +2684,61 @@
 
         el.addEventListener('dragleave', (e) => {
           if (e.relatedTarget && el.contains(e.relatedTarget)) return;
+          el.classList.remove('tpl-menu-drop-target');
+        });
+
+        el.addEventListener('drop', (e) => {
+          e.preventDefault();
+          el.classList.remove('tpl-menu-drop-target');
+          const targetMenu = el.getAttribute(menuAttr);
+          const sourceId = draggedTemplateId || (e.dataTransfer ? e.dataTransfer.getData('text/plain') : '');
+          draggedTemplateId = null;
+          if (sourceId && targetMenu) {
+            moveTemplateToMenu(sourceId, targetMenu);
+          }
+        });
+      });
+    }
+
+    function attachTemplateDragHandlers(container, itemSelector, idAttr) {
+      if (!container) return;
+      const items = container.querySelectorAll(itemSelector);
+
+      const clearDropIndicators = () => {
+        items.forEach(el => el.classList.remove('tpl-drop-before', 'tpl-drop-after'));
+        document.querySelectorAll('.tpl-menu-drop-target').forEach(el => el.classList.remove('tpl-menu-drop-target'));
+      };
+
+      items.forEach(el => {
+        el.addEventListener('dragstart', (e) => {
+          const id = el.getAttribute(idAttr);
+          if (!id) return;
+          draggedTemplateId = id;
+          el.classList.add('tpl-dragging');
+          if (e.dataTransfer) {
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/plain', id);
+          }
+        });
+
+        el.addEventListener('dragover', (e) => {
+          if (!draggedTemplateId) return;
+          const targetId = el.getAttribute(idAttr);
+          if (!targetId || targetId === draggedTemplateId) return;
+          e.preventDefault();
+          if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+
+          const rect = el.getBoundingClientRect();
+          const isAfter = e.clientX > rect.left + rect.width / 2;
+          items.forEach(other => {
+            if (other !== el) other.classList.remove('tpl-drop-before', 'tpl-drop-after');
+          });
+          el.classList.toggle('tpl-drop-before', !isAfter);
+          el.classList.toggle('tpl-drop-after', isAfter);
+        });
+
+        el.addEventListener('dragleave', (e) => {
+          if (e.relatedTarget && el.contains(e.relatedTarget)) return;
           el.classList.remove('tpl-drop-before', 'tpl-drop-after');
         });
 
