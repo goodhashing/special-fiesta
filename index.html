@@ -155,7 +155,7 @@
     #widget-root.site-dashboard-mode #widget-modules-wrapper {
       display: grid !important;
       grid-template-columns: repeat(1, minmax(0, 1fr));
-      gap: 1.15rem !important;
+      gap: 1rem !important;
       padding: 0 !important;
       align-items: start;
     }
@@ -163,16 +163,47 @@
       #widget-root.site-dashboard-mode #widget-modules-wrapper {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
+      #widget-root.site-dashboard-mode #mod-clock { order: 1; }
+      #widget-root.site-dashboard-mode #mod-counter { order: 2; }
+      #widget-root.site-dashboard-mode #mod-hello { order: 3; }
+      #widget-root.site-dashboard-mode #mod-breaks { order: 4; }
+      #widget-root.site-dashboard-mode #mod-stopwatch { order: 5; }
+      #widget-root.site-dashboard-mode #mod-templates { order: 6; grid-column: span 2 / span 2; }
+      #widget-root.site-dashboard-mode #mod-notes { order: 7; grid-column: span 2 / span 2; }
     }
-    @media (min-width: 1200px) {
+    @media (min-width: 1024px) {
       #widget-root.site-dashboard-mode #widget-modules-wrapper {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(12, minmax(0, 1fr));
       }
+      /* Row 1: Clock (4) | Ticket Counter (4) | Say Hello? (4) */
+      #widget-root.site-dashboard-mode #mod-clock { order: 1; grid-column: span 4 / span 4; }
+      #widget-root.site-dashboard-mode #mod-counter { order: 2; grid-column: span 4 / span 4; }
+      #widget-root.site-dashboard-mode #mod-hello { order: 3; grid-column: span 4 / span 4; }
+      /* Row 2: Lunch & M&C (6) | Stopwatch (6) */
+      #widget-root.site-dashboard-mode #mod-breaks { order: 4; grid-column: span 6 / span 6; }
+      #widget-root.site-dashboard-mode #mod-stopwatch { order: 5; grid-column: span 6 / span 6; }
+      /* Row 3: Quick-Copy Templates (7) | Temporary Notes (5) */
+      #widget-root.site-dashboard-mode #mod-templates { order: 6; grid-column: span 7 / span 7; }
+      #widget-root.site-dashboard-mode #mod-notes { order: 7; grid-column: span 5 / span 5; }
     }
     #widget-root.site-dashboard-mode #widget-modules-wrapper > div {
-      padding: 0.95rem !important;
+      padding: 1rem !important;
       border-radius: 1rem !important;
       box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.35);
+    }
+    #widget-root.site-dashboard-mode .site-card-header {
+      display: flex !important;
+    }
+    #widget-root.site-dashboard-mode #btn-popup-templates-toggle,
+    #widget-root.site-dashboard-mode #btn-popup-notes-toggle,
+    #widget-root.site-dashboard-mode #btn-popup-hello-toggle {
+      display: none !important;
+    }
+    #widget-root.site-dashboard-mode #popup-templates-drawer,
+    #widget-root.site-dashboard-mode #popup-notes-drawer,
+    #widget-root.site-dashboard-mode #popup-hello-drawer {
+      display: block !important;
+      margin-top: 0 !important;
     }
     #widget-root.site-dashboard-mode #textarea-popup-notes {
       height: 185px !important;
@@ -180,6 +211,14 @@
     #widget-root.site-dashboard-mode #popup-templates-list,
     #widget-root.site-dashboard-mode #popup-hourly-list {
       max-height: 14rem !important;
+    }
+    #widget-root.site-dashboard-mode #display-clock-wide,
+    #widget-root.site-dashboard-mode #display-clock-large,
+    #widget-root.site-dashboard-mode #display-clock-small {
+      white-space: nowrap !important;
+    }
+    #widget-root.site-dashboard-mode #site-hello-card-header {
+      display: flex !important;
     }
 
     /* Auto-sizing resizable floating widget container — zero extra bottom space */
@@ -252,6 +291,48 @@
     }
     .tpl-copied-flash {
       background-color: #059669 !important;
+      border-color: #34d399 !important;
+      color: #ffffff !important;
+    }
+
+    /* Compact horizontal scrollable template menu tabs inside popup & site dashboard */
+    #widget-root .popup-menu-tabs {
+      scrollbar-width: thin;
+      scrollbar-color: var(--w-scroll-thumb) transparent;
+    }
+    #widget-root .popup-menu-tabs::-webkit-scrollbar {
+      height: 3px;
+    }
+    #widget-root .popup-menu-tabs::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    #widget-root .popup-menu-tabs::-webkit-scrollbar-thumb {
+      background: var(--w-scroll-thumb);
+      border-radius: 9999px;
+    }
+    #widget-root .popup-menu-tab-active {
+      background-color: #059669 !important;
+      border-color: #34d399 !important;
+      color: #ffffff !important;
+    }
+
+    /* Drag-and-drop template reordering indicators (Dashboards only) */
+    .tpl-dragging {
+      opacity: 0.4;
+      transform: scale(0.96);
+    }
+    .tpl-drop-before {
+      box-shadow: -3px 0 0 0 #34d399 !important;
+      border-left-color: #34d399 !important;
+    }
+    .tpl-drop-after {
+      box-shadow: 3px 0 0 0 #34d399 !important;
+      border-right-color: #34d399 !important;
+    }
+    .tpl-menu-drop-target {
+      outline: 2px solid #34d399 !important;
+      outline-offset: 1px;
+      background-color: rgba(16, 185, 129, 0.25) !important;
       border-color: #34d399 !important;
       color: #ffffff !important;
     }
@@ -427,7 +508,7 @@
   </header>
 
   <!-- =====================================================================
-       USER ACCOUNT TABLE BAR (Below Header — Register & Login)
+       USER ACCOUNT TABLE BAR (Below Header — Popup Dashboard Original Layout)
        ===================================================================== -->
   <section id="user-account-table-section" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5">
     <div class="bg-[#0c0a09] border border-[#2b221e] rounded-2xl overflow-hidden shadow-xl shadow-black/40">
@@ -445,7 +526,7 @@
                 <span id="header-auth-status" class="hidden text-xs font-semibold"></span>
               </div>
               <p class="mt-1.5 text-[11px] sm:text-xs font-normal text-[#b5a89e] leading-relaxed">
-                Kindly create only one username. Make sure it is simple and unique, because you cannot recover it if you lose it. Any username not used for three weeks will be permanently deleted.
+                Kindly create only one username. Make sure it is simple and unique, because you cannot recover it if you lose it. Any username not used for three weeks will be permanently deleted. Also saves your previous day counter until you reset shift.
               </p>
             </th>
           </tr>
@@ -489,6 +570,89 @@
           </tr>
         </tbody>
       </table>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SITE DASHBOARD COMPACT TOP BAR (Login + ? Popover | Set Shift Hours)
+       ===================================================================== -->
+  <section id="site-top-bar-section" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+      <!-- Left: Compact Register / Login Card with Custom ? Info Popover -->
+      <div class="bg-[#0c0a09] border border-[#2b221e] rounded-2xl p-3.5 shadow-xl shadow-black/40 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+            </svg>
+            <span class="text-xs font-bold text-[#f5f0eb] truncate">Save templates &amp; counter</span>
+            <!-- Custom ? Info Popover (Hover + Click) -->
+            <div class="relative group shrink-0">
+              <button type="button" id="btn-site-auth-info" aria-label="Account policy info"
+                class="w-4 h-4 rounded-full bg-[#221b17] hover:bg-[#2e2520] border border-[#3a2f29] text-[#b5a89e] hover:text-[#f5f0eb] text-[10px] font-extrabold flex items-center justify-center cursor-pointer transition">
+                ?
+              </button>
+              <div id="site-auth-info-popover"
+                class="hidden group-hover:block absolute left-0 top-full mt-2 z-40 w-72 bg-[#14100e] border border-[#3a2f29] rounded-xl p-3 shadow-2xl shadow-black/70 text-[11px] text-[#b5a89e] leading-relaxed font-normal">
+                Kindly create only one username. Make sure it is simple and unique, because you cannot recover it if you lose it. Any username not used for three weeks will be permanently deleted. Also saves your previous day counter until you reset shift.
+              </div>
+            </div>
+          </div>
+          <span id="site-auth-status" class="hidden text-[11px] font-semibold truncate"></span>
+        </div>
+
+        <div id="site-auth-bars" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div class="flex items-center bg-[#14100e] border border-[#2b221e] focus-within:border-emerald-500 rounded-xl overflow-hidden">
+            <input id="input-site-register" type="text" maxlength="32" placeholder="New username..." autocomplete="off"
+              class="flex-1 min-w-0 bg-transparent px-2.5 py-1.5 text-xs font-mono-num text-[#f5f0eb] placeholder-[#7d6f66] focus:outline-none">
+            <button type="button" id="btn-site-register-submit" class="px-3 py-1.5 text-[11px] font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white transition cursor-pointer shrink-0">
+              Register
+            </button>
+          </div>
+          <div class="flex items-center bg-[#14100e] border border-[#2b221e] focus-within:border-amber-500 rounded-xl overflow-hidden">
+            <input id="input-site-login" type="text" maxlength="32" placeholder="Existing username..." autocomplete="off"
+              class="flex-1 min-w-0 bg-transparent px-2.5 py-1.5 text-xs font-mono-num text-[#f5f0eb] placeholder-[#7d6f66] focus:outline-none">
+            <button type="button" id="btn-site-login-submit" class="px-3 py-1.5 text-[11px] font-extrabold bg-[#221b17] hover:bg-[#2e2520] text-[#f5f0eb] border-l border-[#2b221e] transition cursor-pointer shrink-0">
+              Login
+            </button>
+          </div>
+        </div>
+
+        <div id="site-logged-in-bar" class="hidden flex items-center justify-between gap-2 bg-[#14100e] border border-[#2b221e] rounded-xl px-3 py-1.5">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.85)] shrink-0"></span>
+            <span class="text-[11px] text-[#b5a89e] truncate">Synced as</span>
+            <span id="site-user-label" class="text-xs font-mono-num font-extrabold text-emerald-400 truncate">User</span>
+          </div>
+          <button type="button" id="btn-site-logout" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#221b17] hover:bg-rose-600/80 text-[#b5a89e] hover:text-white border border-[#3a2f29] transition cursor-pointer shrink-0">
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Set Shift Hours Card -->
+      <div class="bg-[#0c0a09] border border-[#2b221e] rounded-2xl p-3.5 shadow-xl shadow-black/40 space-y-2.5">
+        <div class="flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <span class="text-xs font-bold text-[#f5f0eb]">Set Shift Hours</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div class="flex items-center gap-2 bg-[#14100e] px-2.5 py-1.5 rounded-xl border border-[#2b221e]">
+            <label for="select-site-shift-start" class="text-[11px] font-semibold text-amber-400 shrink-0">Start Shift</label>
+            <select id="select-site-shift-start" class="w-full bg-[#0c0a09] border border-[#2b221e] rounded-lg px-2 py-1 text-xs font-mono-num text-[#f5f0eb] focus:outline-none focus:border-amber-500">
+              <!-- Populated by JS -->
+            </select>
+          </div>
+          <div class="flex items-center gap-2 bg-[#14100e] px-2.5 py-1.5 rounded-xl border border-[#2b221e]">
+            <label for="select-site-shift-end" class="text-[11px] font-semibold text-emerald-400 shrink-0">End Shift</label>
+            <select id="select-site-shift-end" class="w-full bg-[#0c0a09] border border-[#2b221e] rounded-lg px-2 py-1 text-xs font-mono-num text-[#f5f0eb] focus:outline-none focus:border-amber-500">
+              <!-- Populated by JS -->
+            </select>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -684,6 +848,23 @@
         </div>
 
         <div class="space-y-2.5">
+          <!-- Template Menus Selector & Creator -->
+          <div class="bg-[#14100e] border border-[#2b221e] rounded-xl p-2.5 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#b5a89e]">Template Menus</span>
+              <div class="flex items-center bg-[#0c0a09] border border-[#2b221e] focus-within:border-emerald-500 rounded-lg overflow-hidden">
+                <input id="input-new-template-menu" type="text" maxlength="24" placeholder="New menu name..." autocomplete="off"
+                  class="w-36 sm:w-44 bg-transparent px-2.5 py-1 text-xs text-[#f5f0eb] placeholder-[#7d6f66] focus:outline-none">
+                <button type="button" id="btn-add-template-menu" class="px-2.5 py-1 text-[11px] font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white transition cursor-pointer shrink-0">
+                  + Add Menu
+                </button>
+              </div>
+            </div>
+            <div id="dashboard-template-menus-bar" class="flex flex-wrap items-center gap-1.5">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
           <textarea id="textarea-bulk-templates" rows="4" placeholder='Example:&#10;"Thank you"&#10;Thank you for reaching out.&#10;We&#39;re here if anything else comes up.' class="w-full bg-[#14100e] border border-[#2b221e] rounded-xl p-3 text-xs sm:text-sm text-[#f5f0eb] placeholder-[#7d6f66] font-mono-num focus:outline-none focus:border-amber-500 leading-relaxed"></textarea>
 
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -691,7 +872,7 @@
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
               </svg>
-              <span>Create / Update Template Buttons</span>
+              <span id="btn-save-templates-label">Create / Update in "Main"</span>
             </button>
             <span id="template-parse-feedback" class="text-xs font-medium hidden"></span>
           </div>
@@ -699,10 +880,12 @@
 
         <!-- Compact List of Saved Templates -->
         <div class="pt-3 border-t border-[#2b221e]">
-          <div class="flex items-center justify-between mb-2">
+          <div class="flex items-center justify-between gap-2 mb-2">
             <span class="text-[11px] font-bold uppercase tracking-wider text-[#b5a89e]">
-              Saved Templates (<span id="dashboard-template-count">0</span>)
+              <span id="dashboard-active-menu-label">Main</span> Templates (<span id="dashboard-template-count">0</span>)
+              <span class="normal-case font-normal text-[#7d6f66] ml-1.5">• Drag to reorder or drop on a menu</span>
             </span>
+            <span class="text-[11px] text-[#7d6f66]">Total saved: <span id="dashboard-template-total-count" class="font-mono-num font-bold text-[#b5a89e]">0</span></span>
           </div>
           <div id="dashboard-templates-tags" class="flex flex-wrap gap-2 max-h-44 overflow-y-auto pr-1">
             <!-- Populated dynamically -->
@@ -794,6 +977,10 @@
 
             <!-- 1. TIME & DATE (NO YEAR, NO CAIRO TIME, NO GMT+2, HIGHLIGHTED DAY BADGE) -->
             <div id="mod-clock" class="w-card border rounded-lg">
+              <div class="site-card-header hidden items-center justify-between mb-2 pb-1.5 border-b w-border">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider w-text-secondary">CAIRO LIVE TIME</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Live</span>
+              </div>
               <!-- Large Mode Layout (Matched to reference clock size & text size) -->
               <div id="clock-layout-large" class="hidden px-3 py-2.5 flex flex-col items-center justify-center text-center">
                 <div id="display-clock-large" class="font-mono-num text-xl sm:text-2xl font-extrabold tracking-tight w-text-primary leading-tight">
@@ -842,6 +1029,10 @@
 
             <!-- 2. LUNCH & M&C TRACKER (COMPACT, TIGHTLY WRAPPED) -->
             <div id="mod-breaks" class="w-card border rounded-lg p-2 space-y-1.5">
+              <div class="site-card-header hidden items-center justify-between mb-2 pb-1.5 border-b w-border">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider w-text-secondary">LUNCH &amp; M&amp;C TRACKER</span>
+                <span class="text-[10px] w-text-muted">Double-click MIN to edit</span>
+              </div>
               <div class="grid grid-cols-12 gap-1.5 items-center text-[9px] font-extrabold uppercase tracking-wider w-text-muted leading-none px-0.5">
                 <div class="col-span-4">Tracker</div>
                 <div class="col-span-3 text-center">START</div>
@@ -902,6 +1093,10 @@
 
             <!-- 3. TICKET COUNTER (+ / -), LAST REPLY & SHIFT HOURS DRAWER -->
             <div id="mod-counter" class="w-card border rounded-lg p-2">
+              <div class="site-card-header hidden items-center justify-between mb-2 pb-1.5 border-b w-border">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider w-text-secondary">TICKET COUNTER</span>
+                <span class="text-[10px] w-text-muted">Auto-resets hourly</span>
+              </div>
               <div class="grid grid-cols-12 gap-2 items-stretch">
                 <!-- Left: + / - and Shift Hours Toggle -->
                 <div class="col-span-5 flex flex-col gap-1.5">
@@ -961,22 +1156,30 @@
               </div>
             </div>
 
-            <!-- 4. QUICK-COPY TEMPLATES (STANDALONE BOX WITH SEARCH, NO CLOSE X) -->
+            <!-- 4. QUICK-COPY TEMPLATES (STANDALONE BOX WITH MENU TABS) -->
             <div id="mod-templates" class="w-card border rounded-lg p-2">
+              <div class="site-card-header hidden items-center justify-between mb-2 pb-1.5 border-b w-border">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider w-text-secondary">QUICK-COPY TEMPLATES</span>
+                <span class="text-[10px] w-text-muted">Click to copy • Drag to reorder or move</span>
+              </div>
               <button id="btn-popup-templates-toggle" type="button" class="w-full py-1.5 px-2.5 rounded-md w-btn border text-[11px] font-extrabold uppercase tracking-wider flex items-center justify-between transition cursor-pointer">
                 <span id="popup-templates-toggle-label">Templates ▾</span>
                 <span id="popup-templates-count-badge" class="px-1.5 py-0.2 rounded w-sub border font-mono-num text-[10px] w-text-secondary">0</span>
               </button>
 
               <div id="popup-templates-drawer" class="widget-drawer w-sub border rounded-md">
-                <div class="p-1.5 w-handle border-b">
-                  <div class="relative flex items-center">
-                    <svg class="w-3.5 h-3.5 w-text-muted absolute left-2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                    </svg>
-                    <input id="input-popup-template-search" type="text" placeholder="Search templates..." autocomplete="off"
-                      class="w-full w-input border focus:border-emerald-500 rounded px-2 py-1 pl-7 text-[11px] focus:outline-none">
+                <div class="px-1 py-1.5 w-handle border-b flex items-center gap-1">
+                  <button id="btn-popup-menu-scroll-left" type="button" title="Scroll menus left"
+                    class="hidden shrink-0 w-5 h-6 rounded w-btn border text-xs font-extrabold flex items-center justify-center transition cursor-pointer">
+                    ‹
+                  </button>
+                  <div id="popup-templates-menu-bar" class="popup-menu-tabs flex-1 min-w-0 flex items-center gap-1 overflow-x-auto flex-nowrap scroll-smooth pb-0.5">
+                    <!-- Populated dynamically with 1-click menu pill tabs -->
                   </div>
+                  <button id="btn-popup-menu-scroll-right" type="button" title="Scroll menus right"
+                    class="hidden shrink-0 w-5 h-6 rounded w-btn border text-xs font-extrabold flex items-center justify-center transition cursor-pointer">
+                    ›
+                  </button>
                 </div>
                 <div id="popup-templates-list" class="max-h-40 overflow-y-auto popup-scroll p-2 flex flex-wrap gap-1.5 items-start content-start">
                   <!-- Compact inline wrapped chips -->
@@ -986,6 +1189,10 @@
 
             <!-- 5. TEMPORARY NOTES (ENABLED BY DEFAULT) -->
             <div id="mod-notes" class="w-card border rounded-lg p-2">
+              <div class="site-card-header hidden items-center justify-between mb-2 pb-1.5 border-b w-border">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider w-text-secondary">TEMPORARY NOTES</span>
+                <span class="text-[10px] w-text-muted">Clears on shift reset</span>
+              </div>
               <button id="btn-popup-notes-toggle" type="button" class="w-full py-1.5 px-2.5 rounded-md w-btn border text-[11px] font-extrabold uppercase tracking-wider flex items-center justify-between transition cursor-pointer">
                 <span id="popup-notes-toggle-label">Temporary Notes ▾</span>
                 <span id="popup-notes-indicator" class="w-2 h-2 rounded-full bg-neutral-500"></span>
@@ -1005,6 +1212,10 @@
 
             <!-- 6. SAY HELLO? (NEW DAY GREETING CHECKER — ABOVE STOPWATCH) -->
             <div id="mod-hello" class="w-card border rounded-lg p-2">
+              <div id="site-hello-card-header" class="hidden items-center justify-between mb-2 pb-1.5 border-b w-border">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider w-text-secondary">SAY HELLO?</span>
+                <span class="text-[10px] w-text-muted">Member timezone check</span>
+              </div>
               <button id="btn-popup-hello-toggle" type="button" class="w-full py-1.5 px-2.5 rounded-md w-btn border text-[11px] font-extrabold uppercase tracking-wider flex items-center justify-between transition cursor-pointer">
                 <span id="popup-hello-toggle-label">Say Hello? ▾</span>
                 <span id="popup-hello-mini-badge" class="text-[10px] font-bold w-text-muted">👋</span>
@@ -1041,6 +1252,10 @@
 
             <!-- 7. TICKET OPEN SINCE (STOPWATCH) -->
             <div id="mod-stopwatch" class="w-card border rounded-lg p-2">
+              <div class="site-card-header hidden items-center justify-between mb-2 pb-1.5 border-b w-border">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider w-text-secondary">STOPWATCH</span>
+                <span class="text-[10px] w-text-muted">Ticket handling timer</span>
+              </div>
               <div class="w-full flex items-center gap-2 px-2.5 py-1.5 w-sub border rounded-md">
                 <!-- Far Left: Circular Repeat Icon (Resets to 00m 00s & Starts) -->
                 <button id="btn-stopwatch-repeat" type="button" title="Reset to 00m 00s &amp; Start" class="w-8 h-8 flex items-center justify-center rounded-full w-btn border hover:border-amber-500 active:scale-95 transition cursor-pointer shrink-0">
@@ -1097,7 +1312,7 @@
       </div>
 
       <p class="text-xs text-[#b5a89e] leading-relaxed">
-        Enter a <strong class="text-[#f5f0eb]">unique username</strong> (no password required) to save your Quick-Copy Templates permanently in Supabase and load them from any browser or PC.
+        Enter a <strong class="text-[#f5f0eb]">unique username</strong> (no password required) to save your Quick-Copy Templates and ticket counter permanently in Supabase and load them from any browser or PC.
       </p>
 
       <div class="space-y-2">
@@ -1329,7 +1544,9 @@
         drawerOpen: false
       },
       templatesPanelOpen: false,
-      templateSearchQuery: '',
+      activeTemplateMenu: 'Main',
+      builderTemplateMenu: 'Main',
+      templateMenus: ['Main'],
       notesPanelOpen: false,
       temporaryNotes: '',
       helloPanelOpen: false,
@@ -1379,6 +1596,68 @@
     let pipWindow = null;
     let pipResizeObserver = null;
     let activeDashboardView = 'chooser';
+    let ticketSyncTimeout = null;
+
+    function getTicketsPayload() {
+      return {
+        activeCairoHour: state.tickets.activeCairoHour,
+        currentHourCount: state.tickets.currentHourCount || 0,
+        totalShiftCount: state.tickets.totalShiftCount || 0,
+        hourlyCounts: state.tickets.hourlyCounts || {},
+        lastReplyTimestamp: state.tickets.lastReplyTimestamp || null
+      };
+    }
+
+    function applyTicketsFromCloud(cloudTickets) {
+      if (!cloudTickets || typeof cloudTickets !== 'object') return;
+      state.tickets.hourlyCounts = (cloudTickets.hourlyCounts && typeof cloudTickets.hourlyCounts === 'object')
+        ? cloudTickets.hourlyCounts
+        : {};
+      state.tickets.activeCairoHour = cloudTickets.activeCairoHour !== undefined
+        ? cloudTickets.activeCairoHour
+        : state.tickets.activeCairoHour;
+      state.tickets.lastReplyTimestamp = cloudTickets.lastReplyTimestamp || null;
+      const parts = getCairoParts(getCorrectedNowMs());
+      state.tickets.currentHourCount = state.tickets.hourlyCounts[parts.hour24] || 0;
+      recalculateTotalTickets();
+      saveState();
+      renderCounterModule();
+      renderHourlyTables();
+    }
+
+    async function syncTicketsToSupabase(immediate = false) {
+      if (!supabaseClient || !currentCloudUser) return;
+      const run = async () => {
+        try {
+          const { error } = await supabaseClient
+            .from('toolkit_users')
+            .update({
+              tickets: getTicketsPayload(),
+              updated_at: new Date().toISOString()
+            })
+            .eq('username', currentCloudUser);
+          if (error) {
+            await supabaseClient
+              .from('toolkit_users')
+              .upsert({
+                username: currentCloudUser,
+                templates: templates,
+                tickets: getTicketsPayload(),
+                updated_at: new Date().toISOString()
+              });
+          }
+        } catch (e) {
+          // Offline fallback already saved locally
+        }
+      };
+
+      if (ticketSyncTimeout) clearTimeout(ticketSyncTimeout);
+      if (immediate) {
+        await run();
+      } else {
+        ticketSyncTimeout = setTimeout(run, 350);
+      }
+    }
 
     function saveState() {
       safeStorageSet(STORAGE_KEY, JSON.stringify(state));
@@ -1389,13 +1668,23 @@
 
       if (supabaseClient && currentCloudUser) {
         try {
-          await supabaseClient
+          const { error } = await supabaseClient
             .from('toolkit_users')
             .upsert({
               username: currentCloudUser,
               templates: templates,
+              tickets: getTicketsPayload(),
               updated_at: new Date().toISOString()
             });
+          if (error) {
+            await supabaseClient
+              .from('toolkit_users')
+              .upsert({
+                username: currentCloudUser,
+                templates: templates,
+                updated_at: new Date().toISOString()
+              });
+          }
         } catch (e) {
           // Offline fallback already saved locally
         }
@@ -1463,6 +1752,9 @@
       const hdrAuthBars = document.getElementById('header-auth-bars');
       const hdrLoggedBar = document.getElementById('header-logged-in-bar');
       const hdrLbl = document.getElementById('header-user-label');
+      const siteAuthBars = document.getElementById('site-auth-bars');
+      const siteLoggedBar = document.getElementById('site-logged-in-bar');
+      const siteLbl = document.getElementById('site-user-label');
       const tplDot = document.getElementById('tpl-account-status-dot');
       const tplLbl = document.getElementById('tpl-account-label');
       const btnOpen = document.getElementById('btn-open-auth-modal');
@@ -1470,10 +1762,11 @@
 
       if (currentCloudUser) {
         if (hdrAuthBars) hdrAuthBars.classList.add('hidden');
-        if (hdrLoggedBar) {
-          hdrLoggedBar.classList.remove('hidden');
-        }
+        if (hdrLoggedBar) hdrLoggedBar.classList.remove('hidden');
         if (hdrLbl) hdrLbl.textContent = currentCloudUser;
+        if (siteAuthBars) siteAuthBars.classList.add('hidden');
+        if (siteLoggedBar) siteLoggedBar.classList.remove('hidden');
+        if (siteLbl) siteLbl.textContent = currentCloudUser;
         if (tplDot) tplDot.className = 'w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.85)] shrink-0';
         if (tplLbl) {
           tplLbl.textContent = `Synced as ${currentCloudUser}`;
@@ -1483,9 +1776,9 @@
         if (btnLogout) btnLogout.classList.remove('hidden');
       } else {
         if (hdrAuthBars) hdrAuthBars.classList.remove('hidden');
-        if (hdrLoggedBar) {
-          hdrLoggedBar.classList.add('hidden');
-        }
+        if (hdrLoggedBar) hdrLoggedBar.classList.add('hidden');
+        if (siteAuthBars) siteAuthBars.classList.remove('hidden');
+        if (siteLoggedBar) siteLoggedBar.classList.add('hidden');
         if (tplDot) tplDot.className = 'w-2 h-2 rounded-full bg-neutral-500 shrink-0';
         if (tplLbl) {
           tplLbl.textContent = 'Not signed in (Local only)';
@@ -1499,6 +1792,7 @@
     function setAuthFeedback(msg, isError = false) {
       const el = document.getElementById('auth-feedback-msg');
       const hdrStatus = document.getElementById('header-auth-status');
+      const siteStatus = document.getElementById('site-auth-status');
       if (el) {
         if (!msg) {
           el.classList.add('hidden');
@@ -1519,6 +1813,18 @@
             : 'text-xs font-semibold text-emerald-400';
           clearTimeout(hdrStatus._timer);
           hdrStatus._timer = setTimeout(() => hdrStatus.classList.add('hidden'), 5000);
+        }
+      }
+      if (siteStatus) {
+        if (!msg) {
+          siteStatus.classList.add('hidden');
+        } else {
+          siteStatus.textContent = msg;
+          siteStatus.className = isError
+            ? 'text-[11px] font-semibold text-rose-400 truncate'
+            : 'text-[11px] font-semibold text-emerald-400 truncate';
+          clearTimeout(siteStatus._timer);
+          siteStatus._timer = setTimeout(() => siteStatus.classList.add('hidden'), 5000);
         }
       }
     }
@@ -1545,11 +1851,22 @@
       }
 
       try {
-        const { data, error } = await supabaseClient
+        let { data, error } = await supabaseClient
           .from('toolkit_users')
-          .select('username, templates')
+          .select('username, templates, tickets')
           .eq('username', clean)
           .maybeSingle();
+
+        // Fallback if tickets column is not available
+        if (error) {
+          const fallbackRes = await supabaseClient
+            .from('toolkit_users')
+            .select('username, templates')
+            .eq('username', clean)
+            .maybeSingle();
+          data = fallbackRes.data;
+          error = fallbackRes.error;
+        }
 
         if (error) {
           if (!isAutoSync) setAuthFeedback(`Error: ${formatSupabaseError(error, 'Query failed')}`, true);
@@ -1564,6 +1881,9 @@
         safeStorageSet(SB_USER_STORAGE_KEY, currentCloudUser);
         templates = Array.isArray(data.templates) ? data.templates : [];
         safeStorageSet(TEMPLATES_STORAGE_KEY, JSON.stringify(templates));
+        if (data.tickets && typeof data.tickets === 'object' && Object.keys(data.tickets).length > 0) {
+          applyTicketsFromCloud(data.tickets);
+        }
         updateAuthUI();
         renderTemplatesModule();
         return true;
@@ -1608,9 +1928,16 @@
           return;
         }
 
-        const { error: insertErr } = await supabaseClient
+        let { error: insertErr } = await supabaseClient
           .from('toolkit_users')
-          .insert([{ username, templates: templates }]);
+          .insert([{ username, templates: templates, tickets: getTicketsPayload() }]);
+
+        if (insertErr && insertErr.code !== '23505') {
+          const fallbackInsert = await supabaseClient
+            .from('toolkit_users')
+            .insert([{ username, templates: templates }]);
+          insertErr = fallbackInsert.error;
+        }
 
         if (insertErr) {
           if (insertErr.code === '23505') {
@@ -1625,6 +1952,8 @@
         safeStorageSet(SB_USER_STORAGE_KEY, currentCloudUser);
         const hdrRegInp = document.getElementById('input-header-register');
         if (hdrRegInp) hdrRegInp.value = '';
+        const siteRegInp = document.getElementById('input-site-register');
+        if (siteRegInp) siteRegInp.value = '';
         updateAuthUI();
         setAuthFeedback(`✓ Registered as "${username}"!`);
         setTimeout(() => closeAuthModal(), 900);
@@ -1656,6 +1985,8 @@
       if (ok) {
         const hdrLoginInp = document.getElementById('input-header-login');
         if (hdrLoginInp) hdrLoginInp.value = '';
+        const siteLoginInp = document.getElementById('input-site-login');
+        if (siteLoginInp) siteLoginInp.value = '';
         setAuthFeedback(`✓ Loaded ${templates.length} template(s)!`);
         setTimeout(() => closeAuthModal(), 800);
       }
@@ -1737,6 +2068,7 @@
       const chooser = document.getElementById('entry-chooser-screen');
       const header = document.getElementById('app-header');
       const userAccountTable = document.getElementById('user-account-table-section');
+      const siteTopBar = document.getElementById('site-top-bar-section');
       const main = document.getElementById('dashboard-main');
       const dashCol = document.getElementById('dashboard-content');
       const widgetCol = document.getElementById('widget-column');
@@ -1750,16 +2082,18 @@
         if (chooser) chooser.classList.remove('hidden');
         if (header) header.classList.add('hidden');
         if (userAccountTable) userAccountTable.classList.add('hidden');
+        if (siteTopBar) siteTopBar.classList.add('hidden');
         if (main) main.classList.add('hidden');
         return;
       }
 
       if (chooser) chooser.classList.add('hidden');
       if (header) header.classList.remove('hidden');
-      if (userAccountTable) userAccountTable.classList.remove('hidden');
       if (main) main.classList.remove('hidden');
 
       if (view === 'site') {
+        if (userAccountTable) userAccountTable.classList.add('hidden');
+        if (siteTopBar) siteTopBar.classList.remove('hidden');
         if (dashCol) dashCol.classList.add('hidden');
         if (widgetCol) {
           widgetCol.className = 'lg:col-span-12 w-full flex flex-col items-stretch';
@@ -1773,17 +2107,9 @@
         if (btnLaunch) btnLaunch.classList.add('hidden');
         if (btnSite) btnSite.className = 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold uppercase tracking-wider transition cursor-pointer bg-amber-500 text-black';
         if (btnPopup) btnPopup.className = 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold uppercase tracking-wider transition cursor-pointer text-[#b5a89e] hover:text-[#f5f0eb]';
-
-        // Auto-expand drawers in full-page Site Dashboard view for immediate access
-        state.templatesPanelOpen = true;
-        state.notesPanelOpen = true;
-        state.helloPanelOpen = true;
-        state.tickets.drawerOpen = true;
-        applyTemplatesDrawerState();
-        applyNotesDrawerState();
-        applyHelloDrawerState();
-        applyHourlyDrawerState();
       } else {
+        if (siteTopBar) siteTopBar.classList.add('hidden');
+        if (userAccountTable) userAccountTable.classList.remove('hidden');
         if (dashCol) dashCol.classList.remove('hidden');
         if (widgetCol) {
           widgetCol.className = 'lg:col-span-4 lg:sticky lg:top-20 flex flex-col items-center lg:items-end';
@@ -1798,6 +2124,8 @@
         if (btnPopup) btnPopup.className = 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold uppercase tracking-wider transition cursor-pointer bg-emerald-500 text-black';
         if (btnSite) btnSite.className = 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold uppercase tracking-wider transition cursor-pointer text-[#b5a89e] hover:text-[#f5f0eb]';
       }
+
+      renderTemplatesModule();
     }
 
     function resizePopupToFitContent() {
@@ -1809,7 +2137,6 @@
         const rect = root.getBoundingClientRect();
         let contentHeight = Math.max(rect.height, root.scrollHeight);
 
-        // Include overflow height if the Say Hello location dropdown is open
         const helloDd = pipWindow.document.getElementById('hello-location-dropdown');
         if (helloDd && !helloDd.classList.contains('hidden')) {
           const ddRect = helloDd.getBoundingClientRect();
@@ -1819,15 +2146,11 @@
           }
         }
 
-        // Measure exact browser PiP title bar & border chrome
         const chromeHeight = Math.max(0, pipWindow.outerHeight - pipWindow.innerHeight);
-
-        // Account for body padding (4px top + 4px bottom = 8px) plus a small safety buffer
         const bodyPaddingV = 12;
         const maxScreenH = (window.screen && window.screen.availHeight) ? window.screen.availHeight - 40 : 900;
 
         const desiredH = Math.min(maxScreenH, Math.ceil(contentHeight + chromeHeight + bodyPaddingV));
-        // Always keep the user's current popup width untouched
         const currentOuterW = pipWindow.outerWidth;
 
         if (Math.abs(pipWindow.outerHeight - desiredH) > 2) {
@@ -1855,7 +2178,6 @@
         pipWindow.document.body.style.backgroundColor = THEME_BODY_BG[theme];
       }
 
-      // Color-coded dashboard theme buttons with emerald active ring
       const themeBtnStyles = {
         dark: {
           el: document.getElementById('btn-theme-dark'),
@@ -1936,7 +2258,6 @@
       setTxt('display-date-small-monthday', monthDayStr);
       setTxt('display-date-small-num', dayNumStr);
 
-      // Auto-reset hourly counter when Cairo hour changes
       if (state.tickets.activeCairoHour === null) {
         state.tickets.activeCairoHour = parts.hour24;
         state.tickets.currentHourCount = state.tickets.hourlyCounts[parts.hour24] || 0;
@@ -1968,8 +2289,11 @@
         state.lunch.isRunning = false;
         state.lunch.startTimestamp = null;
         state.lunch.finishFormatted = hhmm;
-        state.lunch.remainingMinutes = Math.max(0, state.lunch.remainingMinutes - elapsedMin);
-        addLog(`Lunch finished at ${hhmm} (-${elapsedMin}m, ${state.lunch.remainingMinutes}m left)`);
+        state.lunch.remainingMinutes = state.lunch.remainingMinutes - elapsedMin;
+        const statusText = state.lunch.remainingMinutes < 0
+          ? `${state.lunch.remainingMinutes}m over`
+          : `${state.lunch.remainingMinutes}m left`;
+        addLog(`Lunch finished at ${hhmm} (-${elapsedMin}m, ${statusText})`);
       }
 
       saveState();
@@ -2014,14 +2338,19 @@
       let liveRemaining = state.lunch.remainingMinutes;
       if (state.lunch.isRunning && state.lunch.startTimestamp) {
         const liveElapsed = Math.floor((getCorrectedNowMs() - state.lunch.startTimestamp) / 60000);
-        liveRemaining = Math.max(0, state.lunch.remainingMinutes - liveElapsed);
+        liveRemaining = state.lunch.remainingMinutes - liveElapsed;
       }
 
       if (lunchRem) {
         lunchRem.textContent = String(liveRemaining);
-        lunchRem.classList.remove('text-emerald-500', 'border-emerald-500/60', 'text-amber-500', 'border-amber-500/60', 'text-rose-500', 'border-rose-500/60');
-        if (liveRemaining <= 0) {
-          lunchRem.classList.add('text-rose-500', 'border-rose-500/60');
+        lunchRem.classList.remove(
+          'text-emerald-500', 'border-emerald-500/60',
+          'text-amber-500', 'border-amber-500/60',
+          'text-rose-500', 'border-rose-500/60',
+          'text-red-500', 'border-red-500/70'
+        );
+        if (liveRemaining < 0) {
+          lunchRem.classList.add('text-red-500', 'border-red-500/70');
         } else if (liveRemaining <= 15) {
           lunchRem.classList.add('text-amber-500', 'border-amber-500/60');
         } else {
@@ -2048,7 +2377,7 @@
       const doc = getWidgetDoc();
       const input = doc.createElement('input');
       input.type = 'number';
-      input.min = '0';
+      input.min = '-240';
       input.max = '240';
       input.value = String(state.lunch.remainingMinutes);
       input.className = 'w-full h-full bg-transparent text-center font-mono-num text-xs font-extrabold w-text-primary focus:outline-none';
@@ -2059,7 +2388,7 @@
 
       const commit = () => {
         const val = parseInt(input.value, 10);
-        if (!isNaN(val) && val >= 0) {
+        if (!isNaN(val)) {
           state.lunch.remainingMinutes = val;
           saveState();
         }
@@ -2086,7 +2415,6 @@
       } else if (start < end) {
         for (let h = start; h < end; h++) hours.push(h);
       } else if (start > end) {
-        // Overnight shift crossing midnight
         for (let h = start; h < 24; h++) hours.push(h);
         for (let h = 0; h < end; h++) hours.push(h);
       } else {
@@ -2119,6 +2447,7 @@
       saveState();
       renderCounterModule();
       renderHourlyTables();
+      syncTicketsToSupabase();
     }
 
     function decrementTicket() {
@@ -2131,7 +2460,6 @@
         state.tickets.hourlyCounts[hr] = cur - 1;
         state.tickets.currentHourCount = state.tickets.hourlyCounts[hr];
       } else {
-        // If current hour is 0, decrement the most recent shift hour with > 0 tickets
         const shiftHours = getShiftHoursList().slice().reverse();
         const fallbackHr = shiftHours.find(h => (state.tickets.hourlyCounts[h] || 0) > 0);
         if (fallbackHr !== undefined) {
@@ -2143,6 +2471,7 @@
       saveState();
       renderCounterModule();
       renderHourlyTables();
+      syncTicketsToSupabase();
     }
 
     function toggleHourlyDrawer(forceState) {
@@ -2204,13 +2533,11 @@
       const shiftHours = getShiftHoursList();
       const currentCairoHr = getCairoParts(getCorrectedNowMs()).hour24;
 
-      // Include any extra hours that have tickets outside configured shift
       const extraHours = Object.keys(state.tickets.hourlyCounts || {})
         .map(k => parseInt(k, 10))
         .filter(h => !isNaN(h) && (state.tickets.hourlyCounts[h] || 0) > 0 && !shiftHours.includes(h));
       const allHours = [...shiftHours, ...extraHours];
 
-      // 1. Dashboard Table
       const tbody = document.getElementById('dashboard-hourly-tbody');
       const totalCell = document.getElementById('dashboard-hourly-total');
       if (tbody) {
@@ -2234,7 +2561,6 @@
       }
       if (totalCell) totalCell.textContent = String(state.tickets.totalShiftCount);
 
-      // 2. Popup Shift Hours Drawer (Current Cairo hour bar highlighted in light faded green, no "NOW" badge)
       const popupList = getWidgetElement('popup-hourly-list');
       if (popupList) {
         popupList.innerHTML = allHours.map(h => {
@@ -2267,39 +2593,216 @@
     }
 
     function populateShiftSelects() {
-      const startSel = document.getElementById('select-shift-start');
-      const endSel = document.getElementById('select-shift-end');
-      if (!startSel || !endSel) return;
+      const startIds = ['select-shift-start', 'select-site-shift-start'];
+      const endIds = ['select-shift-end', 'select-site-shift-end'];
 
-      startSel.innerHTML = '';
-      for (let h = 0; h < 24; h++) {
-        const opt = document.createElement('option');
-        opt.value = String(h);
-        opt.textContent = formatSingleHour12And24(h);
-        startSel.appendChild(opt);
-      }
+      startIds.forEach(id => {
+        const sel = document.getElementById(id);
+        if (!sel) return;
+        sel.innerHTML = '';
+        for (let h = 0; h < 24; h++) {
+          const opt = document.createElement('option');
+          opt.value = String(h);
+          opt.textContent = formatSingleHour12And24(h);
+          sel.appendChild(opt);
+        }
+        sel.value = String(state.shiftStartHour);
+      });
 
-      endSel.innerHTML = '';
-      for (let h = 0; h <= 24; h++) {
-        const opt = document.createElement('option');
-        opt.value = String(h);
-        opt.textContent = formatSingleHour12And24(h);
-        endSel.appendChild(opt);
-      }
-
-      startSel.value = String(state.shiftStartHour);
-      endSel.value = String(state.shiftEndHour);
+      endIds.forEach(id => {
+        const sel = document.getElementById(id);
+        if (!sel) return;
+        sel.innerHTML = '';
+        for (let h = 0; h <= 24; h++) {
+          const opt = document.createElement('option');
+          opt.value = String(h);
+          opt.textContent = formatSingleHour12And24(h);
+          sel.appendChild(opt);
+        }
+        sel.value = String(state.shiftEndHour);
+      });
     }
 
     /********************************************************************
-     * 8. MODULE 4: QUICK-COPY TEMPLATES (PERMANENT STORAGE)
+     * 8. MODULE 4: QUICK-COPY TEMPLATES & MENUS (PERMANENT STORAGE)
      ********************************************************************/
+    const DEFAULT_TEMPLATE_MENU = 'Main';
+    let draggedTemplateId = null;
+
+    function reorderTemplates(draggedId, targetId, insertAfter = false) {
+      if (!draggedId || !targetId || draggedId === targetId) return;
+      const fromIdx = templates.findIndex(t => t.id === draggedId);
+      if (fromIdx === -1) return;
+
+      const [movedItem] = templates.splice(fromIdx, 1);
+      const targetIdx = templates.findIndex(t => t.id === targetId);
+      if (targetIdx === -1) {
+        templates.splice(fromIdx, 0, movedItem);
+        return;
+      }
+
+      const insertIdx = insertAfter ? targetIdx + 1 : targetIdx;
+      templates.splice(insertIdx, 0, movedItem);
+      saveTemplates();
+      renderTemplatesModule();
+    }
+
+    function moveTemplateToMenu(templateId, targetMenuName) {
+      if (!templateId || !targetMenuName) return;
+      const tpl = templates.find(t => t.id === templateId);
+      if (!tpl) return;
+
+      const cleanTarget = String(targetMenuName).trim() || DEFAULT_TEMPLATE_MENU;
+      if (getTemplateMenuName(tpl).toLowerCase() === cleanTarget.toLowerCase()) return;
+
+      tpl.menu = cleanTarget;
+      saveTemplates();
+      renderTemplatesModule();
+
+      const fb = document.getElementById('template-parse-feedback');
+      if (fb) {
+        fb.textContent = `✓ Moved "${tpl.title}" to "${cleanTarget}"`;
+        fb.className = 'text-xs font-semibold text-emerald-400';
+        clearTimeout(fb._moveTimer);
+        fb._moveTimer = setTimeout(() => { fb.classList.add('hidden'); }, 2500);
+      }
+    }
+
+    function attachMenuDropHandlers(container, itemSelector, menuAttr) {
+      if (!container) return;
+      const targets = container.querySelectorAll(itemSelector);
+
+      targets.forEach(el => {
+        el.addEventListener('dragover', (e) => {
+          if (!draggedTemplateId) return;
+          const targetMenu = el.getAttribute(menuAttr);
+          if (!targetMenu) return;
+          e.preventDefault();
+          if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+          el.classList.add('tpl-menu-drop-target');
+        });
+
+        el.addEventListener('dragleave', (e) => {
+          if (e.relatedTarget && el.contains(e.relatedTarget)) return;
+          el.classList.remove('tpl-drop-before', 'tpl-drop-after');
+        });
+
+        el.addEventListener('drop', (e) => {
+          e.preventDefault();
+          const targetId = el.getAttribute(idAttr);
+          const sourceId = draggedTemplateId || (e.dataTransfer ? e.dataTransfer.getData('text/plain') : '');
+          const rect = el.getBoundingClientRect();
+          const isAfter = e.clientX > rect.left + rect.width / 2;
+          clearDropIndicators();
+          draggedTemplateId = null;
+          if (sourceId && targetId && sourceId !== targetId) {
+            reorderTemplates(sourceId, targetId, isAfter);
+          }
+        });
+
+        el.addEventListener('dragend', () => {
+          draggedTemplateId = null;
+          el.classList.remove('tpl-dragging');
+          clearDropIndicators();
+        });
+      });
+    }
+
+    function getTemplateMenuName(tpl) {
+      const m = tpl && typeof tpl.menu === 'string' ? tpl.menu.trim() : '';
+      return m || DEFAULT_TEMPLATE_MENU;
+    }
+
+    function getAllTemplateMenus() {
+      const seen = new Set();
+      const result = [];
+      const pushUnique = (name) => {
+        const clean = String(name || '').trim();
+        if (!clean) return;
+        const key = clean.toLowerCase();
+        if (!seen.has(key)) {
+          seen.add(key);
+          result.push(key === DEFAULT_TEMPLATE_MENU.toLowerCase() ? DEFAULT_TEMPLATE_MENU : clean);
+        }
+      };
+
+      pushUnique(DEFAULT_TEMPLATE_MENU);
+      if (Array.isArray(state.templateMenus)) {
+        state.templateMenus.forEach(pushUnique);
+      }
+      templates.forEach(t => pushUnique(getTemplateMenuName(t)));
+      return result;
+    }
+
+    function addTemplateMenu() {
+      const inp = document.getElementById('input-new-template-menu');
+      const fb = document.getElementById('template-parse-feedback');
+      if (!inp) return;
+
+      const rawName = inp.value.trim();
+      if (!rawName) return;
+
+      const menus = getAllTemplateMenus();
+      const existing = menus.find(m => m.toLowerCase() === rawName.toLowerCase());
+      if (existing) {
+        state.builderTemplateMenu = existing;
+        inp.value = '';
+        saveState();
+        renderTemplatesModule();
+        if (fb) {
+          fb.textContent = `Switched to existing menu "${existing}".`;
+          fb.className = 'text-xs font-medium text-amber-400';
+          setTimeout(() => { fb.classList.add('hidden'); }, 2500);
+        }
+        return;
+      }
+
+      if (!Array.isArray(state.templateMenus)) state.templateMenus = [DEFAULT_TEMPLATE_MENU];
+      state.templateMenus.push(rawName);
+      state.builderTemplateMenu = rawName;
+      inp.value = '';
+      saveState();
+      renderTemplatesModule();
+
+      if (fb) {
+        fb.textContent = `✓ Menu "${rawName}" added`;
+        fb.className = 'text-xs font-semibold text-emerald-400';
+        setTimeout(() => { fb.classList.add('hidden'); }, 2500);
+      }
+    }
+
+    function deleteTemplateMenu(menuName) {
+      if (!menuName || menuName.toLowerCase() === DEFAULT_TEMPLATE_MENU.toLowerCase()) return;
+
+      // Move any templates from the deleted menu safely into Main
+      let moved = 0;
+      templates.forEach(t => {
+        if (getTemplateMenuName(t).toLowerCase() === menuName.toLowerCase()) {
+          t.menu = DEFAULT_TEMPLATE_MENU;
+          moved++;
+        }
+      });
+
+      state.templateMenus = (state.templateMenus || [DEFAULT_TEMPLATE_MENU])
+        .filter(m => m.toLowerCase() !== menuName.toLowerCase());
+
+      if ((state.builderTemplateMenu || '').toLowerCase() === menuName.toLowerCase()) {
+        state.builderTemplateMenu = DEFAULT_TEMPLATE_MENU;
+      }
+      if ((state.activeTemplateMenu || '').toLowerCase() === menuName.toLowerCase()) {
+        state.activeTemplateMenu = DEFAULT_TEMPLATE_MENU;
+      }
+
+      if (moved > 0) saveTemplates();
+      saveState();
+      renderTemplatesModule();
+    }
+
     function parseAndSaveBulkTemplates() {
       const ta = document.getElementById('textarea-bulk-templates');
       const fb = document.getElementById('template-parse-feedback');
       if (!ta) return;
 
-      // Normalize curly quotes to straight quotes
       const raw = ta.value.replace(/[\u201C\u201D]/g, '"').trim();
       if (!raw) {
         if (fb) {
@@ -2309,6 +2812,7 @@
         return;
       }
 
+      const targetMenu = (state.builderTemplateMenu || DEFAULT_TEMPLATE_MENU).trim() || DEFAULT_TEMPLATE_MENU;
       const regex = /"([^"\n]+)"\s*([\s\S]*?)(?=(?:\n\s*"[^"\n]+")|$)/g;
       let match;
       let addedCount = 0;
@@ -2319,13 +2823,22 @@
         const body = match[2].trim();
         if (!title || !body) continue;
 
-        const existingIdx = templates.findIndex(t => t.title.toLowerCase() === title.toLowerCase());
+        const existingIdx = templates.findIndex(t =>
+          t.title.toLowerCase() === title.toLowerCase() &&
+          getTemplateMenuName(t).toLowerCase() === targetMenu.toLowerCase()
+        );
         if (existingIdx >= 0) {
           templates[existingIdx].title = title;
           templates[existingIdx].body = body;
+          templates[existingIdx].menu = targetMenu;
           updatedCount++;
         } else {
-          templates.push({ id: `tpl_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`, title, body });
+          templates.push({
+            id: `tpl_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+            title,
+            body,
+            menu: targetMenu
+          });
           addedCount++;
         }
       }
@@ -2346,7 +2859,7 @@
         const parts = [];
         if (addedCount > 0) parts.push(`${addedCount} created`);
         if (updatedCount > 0) parts.push(`${updatedCount} updated`);
-        fb.textContent = `✓ Saved (${parts.join(', ')})`;
+        fb.textContent = `✓ Saved to "${targetMenu}" (${parts.join(', ')})`;
         fb.className = 'text-xs font-semibold text-emerald-400';
         setTimeout(() => { fb.classList.add('hidden'); }, 3000);
       }
@@ -2372,6 +2885,7 @@
         if (state.templatesPanelOpen) {
           drawer.classList.add('open');
           if (label) label.textContent = 'Hide Templates ▴';
+          setTimeout(() => updatePopupMenuScrollArrows(), 30);
         } else {
           drawer.classList.remove('open');
           if (label) label.textContent = 'Templates ▾';
@@ -2379,22 +2893,112 @@
       }
     }
 
+    function updatePopupMenuScrollArrows() {
+      const bar = getWidgetElement('popup-templates-menu-bar');
+      const btnLeft = getWidgetElement('btn-popup-menu-scroll-left');
+      const btnRight = getWidgetElement('btn-popup-menu-scroll-right');
+      if (!bar || !btnLeft || !btnRight) return;
+
+      const overflows = bar.scrollWidth > bar.clientWidth + 2;
+      btnLeft.classList.toggle('hidden', !overflows);
+      btnRight.classList.toggle('hidden', !overflows);
+
+      if (!overflows) return;
+
+      const atStart = bar.scrollLeft <= 1;
+      const atEnd = bar.scrollLeft + bar.clientWidth >= bar.scrollWidth - 2;
+      btnLeft.disabled = atStart;
+      btnRight.disabled = atEnd;
+      btnLeft.classList.toggle('opacity-30', atStart);
+      btnRight.classList.toggle('opacity-30', atEnd);
+    }
+
     function renderTemplatesModule() {
-      // Dashboard tags
+      const menus = getAllTemplateMenus();
+
+      // Ensure active/builder menus exist in current menu list
+      if (!menus.some(m => m.toLowerCase() === (state.builderTemplateMenu || '').toLowerCase())) {
+        state.builderTemplateMenu = DEFAULT_TEMPLATE_MENU;
+      }
+      if (!menus.some(m => m.toLowerCase() === (state.activeTemplateMenu || '').toLowerCase())) {
+        state.activeTemplateMenu = DEFAULT_TEMPLATE_MENU;
+      }
+
+      const builderMenu = state.builderTemplateMenu || DEFAULT_TEMPLATE_MENU;
+      const popupMenu = state.activeTemplateMenu || DEFAULT_TEMPLATE_MENU;
+
+      const countForMenu = (menuName) =>
+        templates.filter(t => getTemplateMenuName(t).toLowerCase() === menuName.toLowerCase()).length;
+
+      // 1. Dashboard Builder Menu Tabs
+      const dashMenusBar = document.getElementById('dashboard-template-menus-bar');
+      if (dashMenusBar) {
+        dashMenusBar.innerHTML = menus.map(m => {
+          const isActive = m.toLowerCase() === builderMenu.toLowerCase();
+          const isMain = m.toLowerCase() === DEFAULT_TEMPLATE_MENU.toLowerCase();
+          const cnt = countForMenu(m);
+          const pillCls = isActive
+            ? 'bg-emerald-600 text-white border-emerald-400'
+            : 'bg-[#0c0a09] text-[#b5a89e] border-[#2b221e] hover:text-[#f5f0eb] hover:border-[#3a2f29]';
+          const delBtn = isMain
+            ? ''
+            : `<button type="button" data-del-menu="${escapeHtml(m)}" title="Remove menu (moves its templates to Main)" class="dash-menu-del ml-1 pl-1 border-l ${isActive ? 'border-emerald-400/50 text-emerald-100 hover:text-rose-200' : 'border-[#2b221e] text-[#8a7c72] hover:text-rose-400'} font-bold cursor-pointer">✕</button>`;
+          return `
+            <div data-drop-menu="${escapeHtml(m)}" class="dash-menu-pill inline-flex items-center px-2.5 py-1 rounded-lg border text-xs font-bold transition ${pillCls}">
+              <button type="button" data-select-menu="${escapeHtml(m)}" class="dash-menu-select flex items-center gap-1.5 cursor-pointer">
+                <span>${escapeHtml(m)}</span>
+                <span class="font-mono-num text-[10px] opacity-80">(${cnt})</span>
+              </button>
+              ${delBtn}
+            </div>
+          `;
+        }).join('');
+
+        attachMenuDropHandlers(dashMenusBar, '.dash-menu-pill', 'data-drop-menu');
+
+        dashMenusBar.querySelectorAll('.dash-menu-select').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.builderTemplateMenu = btn.dataset.selectMenu;
+            saveState();
+            renderTemplatesModule();
+          });
+        });
+
+        dashMenusBar.querySelectorAll('.dash-menu-del').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            deleteTemplateMenu(btn.dataset.delMenu);
+          });
+        });
+      }
+
+      // 2. Dashboard Builder Save Button & Saved Templates List (Filtered by selected builder menu)
+      const saveBtnLbl = document.getElementById('btn-save-templates-label');
+      if (saveBtnLbl) saveBtnLbl.textContent = `Create / Update in "${builderMenu}"`;
+
+      const builderTemplates = templates.filter(t => getTemplateMenuName(t).toLowerCase() === builderMenu.toLowerCase());
+      const dashMenuLbl = document.getElementById('dashboard-active-menu-label');
       const dashCount = document.getElementById('dashboard-template-count');
+      const dashTotalCount = document.getElementById('dashboard-template-total-count');
       const dashTags = document.getElementById('dashboard-templates-tags');
-      if (dashCount) dashCount.textContent = String(templates.length);
+
+      if (dashMenuLbl) dashMenuLbl.textContent = builderMenu;
+      if (dashCount) dashCount.textContent = String(builderTemplates.length);
+      if (dashTotalCount) dashTotalCount.textContent = String(templates.length);
 
       if (dashTags) {
-        if (templates.length === 0) {
-          dashTags.innerHTML = '<span class="text-xs text-[#7d6f66] italic">No templates saved yet.</span>';
+        if (builderTemplates.length === 0) {
+          dashTags.innerHTML = `<span class="text-xs text-[#7d6f66] italic">No templates in "${escapeHtml(builderMenu)}" yet.</span>`;
         } else {
-          dashTags.innerHTML = templates.map(t => `
-            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#14100e] border border-[#2b221e] text-xs text-[#f5f0eb]" title="${escapeHtml(t.body)}">
+          dashTags.innerHTML = builderTemplates.map(t => `
+            <div draggable="true" data-drag-id="${escapeHtml(t.id)}" class="dash-tpl-item inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#14100e] border border-[#2b221e] text-xs text-[#f5f0eb] cursor-grab active:cursor-grabbing transition select-none" title="Drag to reorder • Click title to copy\n${escapeHtml(t.body)}">
+              <span class="text-[10px] text-[#6d5f57] leading-none tracking-tighter pointer-events-none" aria-hidden="true">⋮⋮</span>
               <button type="button" data-copy-id="${escapeHtml(t.id)}" class="dash-tpl-copy font-semibold hover:text-emerald-400 transition cursor-pointer">${escapeHtml(t.title)}</button>
               <button type="button" data-del-id="${escapeHtml(t.id)}" title="Delete template" class="dash-tpl-del text-[#8a7c72] hover:text-rose-400 font-bold pl-1 border-l border-[#2b221e] cursor-pointer">✕</button>
             </div>
           `).join('');
+
+          attachTemplateDragHandlers(dashTags, '.dash-tpl-item', 'data-drag-id');
 
           dashTags.querySelectorAll('.dash-tpl-copy').forEach(btn => {
             btn.addEventListener('click', () => {
@@ -2417,39 +3021,75 @@
         }
       }
 
-      // Popup badge & chips
+      // 3. Popup & Site Dashboard Menu Navigation Bar + Chips
       const badge = getWidgetElement('popup-templates-count-badge');
+      const popupMenuBar = getWidgetElement('popup-templates-menu-bar');
       const popupList = getWidgetElement('popup-templates-list');
-      const searchInp = getWidgetElement('input-popup-template-search');
+      const isSiteDashReorder = activeDashboardView === 'site' && (!pipWindow || pipWindow.closed) && new URLSearchParams(window.location.search).get('popup') !== '1';
       if (badge) badge.textContent = String(templates.length);
-      if (searchInp && searchInp.value !== (state.templateSearchQuery || '')) {
-        searchInp.value = state.templateSearchQuery || '';
+
+      if (popupMenuBar) {
+        popupMenuBar.innerHTML = menus.map(m => {
+          const isActive = m.toLowerCase() === popupMenu.toLowerCase();
+          const cnt = countForMenu(m);
+          return `
+            <button type="button" data-popup-menu="${escapeHtml(m)}"
+              class="popup-menu-tab shrink-0 px-2 py-1 rounded border text-[10px] font-extrabold tracking-wide transition cursor-pointer flex items-center gap-1 ${isActive ? 'popup-menu-tab-active' : 'w-btn'}">
+              <span>${escapeHtml(m)}</span>
+              <span class="font-mono-num text-[9px] opacity-80">${cnt}</span>
+            </button>
+          `;
+        }).join('');
+
+        if (isSiteDashReorder) {
+          attachMenuDropHandlers(popupMenuBar, '.popup-menu-tab', 'data-popup-menu');
+        }
+
+        popupMenuBar.querySelectorAll('.popup-menu-tab').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.activeTemplateMenu = btn.dataset.popupMenu;
+            saveState();
+            renderTemplatesModule();
+            resizePopupToFitContent();
+          });
+        });
+
+        const activeBtn = popupMenuBar.querySelector('.popup-menu-tab-active');
+        if (activeBtn && activeBtn.scrollIntoView) {
+          activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+        }
+        requestAnimationFrame(() => updatePopupMenuScrollArrows());
+        setTimeout(() => updatePopupMenuScrollArrows(), 60);
       }
 
       if (popupList) {
-        const q = (state.templateSearchQuery || '').trim().toLowerCase();
-        const filtered = templates.filter(t => !q || t.title.toLowerCase().includes(q) || t.body.toLowerCase().includes(q));
+        const filtered = templates.filter(t => getTemplateMenuName(t).toLowerCase() === popupMenu.toLowerCase());
 
         if (filtered.length === 0) {
-          popupList.innerHTML = `<span class="text-[11px] w-text-muted italic">${templates.length === 0 ? 'Add templates from the dashboard.' : 'No matching templates.'}</span>`;
+          popupList.innerHTML = `<span class="text-[11px] w-text-muted italic">${templates.length === 0 ? 'Add templates from the dashboard.' : `No templates in "${escapeHtml(popupMenu)}" yet.`}</span>`;
         } else {
           popupList.innerHTML = filtered.map(t => `
-            <button type="button" data-tpl-id="${escapeHtml(t.id)}" title="${escapeHtml(t.body)}"
-              class="popup-tpl-chip inline-flex w-auto max-w-full px-2.5 py-1 rounded-md w-btn border text-xs font-semibold active:scale-95 transition cursor-pointer truncate">
-              ${escapeHtml(t.title)}
+            <button type="button" ${isSiteDashReorder ? 'draggable="true"' : ''} data-tpl-id="${escapeHtml(t.id)}" title="${escapeHtml(t.body)}"
+              class="popup-tpl-chip inline-flex items-center gap-1 w-auto max-w-full px-2.5 py-1 rounded-md w-btn border text-xs font-semibold active:scale-95 transition ${isSiteDashReorder ? 'cursor-grab active:cursor-grabbing' : 'cursor-pointer'} truncate">
+              ${isSiteDashReorder ? '<span class="text-[10px] opacity-45 leading-none tracking-tighter pointer-events-none" aria-hidden="true">⋮⋮</span>' : ''}
+              <span class="truncate">${escapeHtml(t.title)}</span>
             </button>
           `).join('');
+
+          if (isSiteDashReorder) {
+            attachTemplateDragHandlers(popupList, '.popup-tpl-chip', 'data-tpl-id');
+          }
 
           popupList.querySelectorAll('.popup-tpl-chip').forEach(btn => {
             btn.addEventListener('click', () => {
               const tpl = templates.find(x => x.id === btn.dataset.tplId);
               if (!tpl) return;
               copyTextToClipboard(tpl.body, getWidgetDoc());
-              const orig = btn.textContent;
+              const origHtml = btn.innerHTML;
               btn.textContent = '✓ Copied!';
               btn.classList.add('tpl-copied-flash');
               setTimeout(() => {
-                btn.textContent = orig;
+                btn.innerHTML = origHtml;
                 btn.classList.remove('tpl-copied-flash');
               }, 950);
             });
@@ -2503,7 +3143,6 @@
      * 9B. MODULE 6: SAY HELLO? (NEW DAY IN MEMBER TIMEZONE)
      ********************************************************************/
     const HELLO_LOCATIONS = [
-      // US States, DC & Puerto Rico
       { code: 'AL', name: 'Alabama (US)', tz: 'America/Chicago' },
       { code: 'AK', name: 'Alaska (US)', tz: 'America/Anchorage' },
       { code: 'AZ', name: 'Arizona (US)', tz: 'America/Phoenix' },
@@ -2556,8 +3195,6 @@
       { code: 'WI', name: 'Wisconsin (US)', tz: 'America/Chicago' },
       { code: 'WY', name: 'Wyoming (US)', tz: 'America/Denver' },
       { code: 'PR', name: 'Puerto Rico (US)', tz: 'America/Puerto_Rico' },
-
-      // Australian States & Territories
       { code: 'ACT', name: 'Australian Capital Territory (Australia)', tz: 'Australia/Sydney' },
       { code: 'NSW', name: 'New South Wales (Australia)', tz: 'Australia/Sydney' },
       { code: 'NT', name: 'Northern Territory (Australia)', tz: 'Australia/Darwin' },
@@ -2566,8 +3203,6 @@
       { code: 'TAS', name: 'Tasmania (Australia)', tz: 'Australia/Hobart' },
       { code: 'VIC', name: 'Victoria (Australia)', tz: 'Australia/Melbourne' },
       { code: 'WA', name: 'Western Australia (Australia)', tz: 'Australia/Perth' },
-
-      // European Countries & United Kingdom
       { code: '', name: 'Austria', tz: 'Europe/Vienna', aliases: ['AT'] },
       { code: '', name: 'Belgium', tz: 'Europe/Brussels', aliases: ['BE'] },
       { code: '', name: 'Croatia', tz: 'Europe/Zagreb', aliases: ['HR'] },
@@ -3006,7 +3641,10 @@
         clockSize: state.clockSize,
         popupTheme: state.popupTheme,
         shiftStartHour: state.shiftStartHour,
-        shiftEndHour: state.shiftEndHour
+        shiftEndHour: state.shiftEndHour,
+        templateMenus: Array.isArray(state.templateMenus) ? [...state.templateMenus] : [DEFAULT_TEMPLATE_MENU],
+        activeTemplateMenu: state.activeTemplateMenu || DEFAULT_TEMPLATE_MENU,
+        builderTemplateMenu: state.builderTemplateMenu || DEFAULT_TEMPLATE_MENU
       };
       state = {
         ...JSON.parse(JSON.stringify(defaultState)),
@@ -3015,6 +3653,7 @@
       saveState();
       closeResetModal();
       renderAll();
+      syncTicketsToSupabase(true);
     }
 
     /********************************************************************
@@ -3040,7 +3679,6 @@
 
           pipWindow.document.title = 'Work Toolkit';
 
-          // Copy styles and fonts into PiP window
           document.querySelectorAll('link[rel="stylesheet"], style').forEach(node => {
             pipWindow.document.head.appendChild(node.cloneNode(true));
           });
@@ -3054,7 +3692,6 @@
           pipWindow.document.body.style.overflowY = 'auto';
           pipWindow.document.body.style.backgroundColor = THEME_BODY_BG[state.popupTheme] || '#1c1613';
 
-          // Make widget fluid inside PiP so shrinking the popup never snaps width back out
           widgetRoot.classList.remove('site-dashboard-mode');
           widgetRoot.style.width = '100%';
           widgetRoot.style.minWidth = '0';
@@ -3063,12 +3700,13 @@
 
           pipWindow.document.body.appendChild(widgetRoot);
           if (indicator) indicator.classList.remove('hidden');
+          renderTemplatesModule();
 
-          // Automatically resize PiP window whenever any drawer, tool, or content height changes
           if ('ResizeObserver' in window) {
             if (pipResizeObserver) pipResizeObserver.disconnect();
             pipResizeObserver = new ResizeObserver(() => {
               resizePopupToFitContent();
+              updatePopupMenuScrollArrows();
             });
             pipResizeObserver.observe(widgetRoot);
           }
@@ -3099,7 +3737,6 @@
         }
       }
 
-      // Fallback standalone popup window
       const url = new URL(window.location.href);
       url.searchParams.set('popup', '1');
       window.open(url.toString(), 'WorkToolkitPopup', 'width=360,height=640,resizable=yes,scrollbars=no');
@@ -3111,12 +3748,14 @@
       const chooser = document.getElementById('entry-chooser-screen');
       const header = document.getElementById('app-header');
       const userAccountTable = document.getElementById('user-account-table-section');
+      const siteTopBar = document.getElementById('site-top-bar-section');
       const dashCol = document.getElementById('dashboard-content');
       const main = document.getElementById('dashboard-main');
       const widgetCol = document.getElementById('widget-column');
       if (chooser) chooser.classList.add('hidden');
       if (header) header.classList.add('hidden');
       if (userAccountTable) userAccountTable.classList.add('hidden');
+      if (siteTopBar) siteTopBar.classList.add('hidden');
       if (dashCol) dashCol.classList.add('hidden');
       if (main) main.className = 'min-h-screen flex items-start justify-center p-2';
       if (widgetCol) widgetCol.className = 'w-full flex justify-center';
@@ -3131,7 +3770,6 @@
         if (el) el.addEventListener(evt, fn);
       };
 
-      // Entry Dashboard Chooser & Header Switcher
       bind('btn-choose-popup', 'click', () => switchDashboardView('popup'));
       bind('btn-choose-site', 'click', () => switchDashboardView('site'));
       bind('btn-home-chooser', 'click', () => switchDashboardView('chooser'));
@@ -3143,7 +3781,6 @@
       bind('btn-modal-cancel', 'click', closeResetModal);
       bind('btn-modal-confirm', 'click', performShiftReset);
 
-      // Supabase Cloud Templates Account Listeners
       bind('btn-header-login-submit', 'click', () => {
         const val = document.getElementById('input-header-login')?.value || '';
         handleLoginUsername(val);
@@ -3153,6 +3790,48 @@
         handleRegisterUsername(val);
       });
       bind('btn-header-logout', 'click', handleLogoutUsername);
+
+      // Site Dashboard Compact Top Bar Auth & ? Popover
+      bind('btn-site-login-submit', 'click', () => {
+        const val = document.getElementById('input-site-login')?.value || '';
+        handleLoginUsername(val);
+      });
+      bind('btn-site-register-submit', 'click', () => {
+        const val = document.getElementById('input-site-register')?.value || '';
+        handleRegisterUsername(val);
+      });
+      bind('btn-site-logout', 'click', handleLogoutUsername);
+      bind('btn-site-auth-info', 'click', (e) => {
+        e.stopPropagation();
+        const pop = document.getElementById('site-auth-info-popover');
+        if (pop) pop.classList.toggle('hidden');
+      });
+      document.addEventListener('click', (e) => {
+        const pop = document.getElementById('site-auth-info-popover');
+        const btn = document.getElementById('btn-site-auth-info');
+        if (pop && btn && !pop.contains(e.target) && !btn.contains(e.target)) {
+          pop.classList.add('hidden');
+        }
+      });
+
+      const siteLoginInput = document.getElementById('input-site-login');
+      if (siteLoginInput) {
+        siteLoginInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            handleLoginUsername(siteLoginInput.value);
+          }
+        });
+      }
+      const siteRegInput = document.getElementById('input-site-register');
+      if (siteRegInput) {
+        siteRegInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            handleRegisterUsername(siteRegInput.value);
+          }
+        });
+      }
 
       const hdrLoginInput = document.getElementById('input-header-login');
       if (hdrLoginInput) {
@@ -3214,7 +3893,6 @@
         });
       }
 
-      // Popup Color Modes
       ['dark', 'blue', 'white'].forEach(theme => {
         bind(`btn-theme-${theme}`, 'click', () => {
           state.popupTheme = theme;
@@ -3223,7 +3901,6 @@
         });
       });
 
-      // Clock Size Toggles
       ['large', 'wide', 'small'].forEach(sz => {
         bind(`btn-clock-${sz}`, 'click', () => {
           state.clockSize = sz;
@@ -3232,7 +3909,6 @@
         });
       });
 
-      // Module Visibility Checkboxes
       MODULE_KEYS.forEach(key => {
         bind(`chk-mod-${key}`, 'change', (e) => {
           state.modules[key] = e.target.checked;
@@ -3241,20 +3917,40 @@
         });
       });
 
-      // Shift Hours Selects
-      bind('select-shift-start', 'change', (e) => {
-        state.shiftStartHour = parseInt(e.target.value, 10);
+      const syncShiftStart = (val) => {
+        state.shiftStartHour = parseInt(val, 10);
+        const s1 = document.getElementById('select-shift-start');
+        const s2 = document.getElementById('select-site-shift-start');
+        if (s1) s1.value = String(state.shiftStartHour);
+        if (s2) s2.value = String(state.shiftStartHour);
         saveState();
         renderHourlyTables();
-      });
-      bind('select-shift-end', 'change', (e) => {
-        state.shiftEndHour = parseInt(e.target.value, 10);
+      };
+      const syncShiftEnd = (val) => {
+        state.shiftEndHour = parseInt(val, 10);
+        const e1 = document.getElementById('select-shift-end');
+        const e2 = document.getElementById('select-site-shift-end');
+        if (e1) e1.value = String(state.shiftEndHour);
+        if (e2) e2.value = String(state.shiftEndHour);
         saveState();
         renderHourlyTables();
-      });
+      };
+      bind('select-shift-start', 'change', (e) => syncShiftStart(e.target.value));
+      bind('select-site-shift-start', 'change', (e) => syncShiftStart(e.target.value));
+      bind('select-shift-end', 'change', (e) => syncShiftEnd(e.target.value));
+      bind('select-site-shift-end', 'change', (e) => syncShiftEnd(e.target.value));
 
-      // Templates Builder & Excel Copy & Clear Log
       bind('btn-save-templates', 'click', parseAndSaveBulkTemplates);
+      bind('btn-add-template-menu', 'click', addTemplateMenu);
+      const newMenuInp = document.getElementById('input-new-template-menu');
+      if (newMenuInp) {
+        newMenuInp.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            addTemplateMenu();
+          }
+        });
+      }
       bind('btn-copy-excel', 'click', copyHourlyBreakdownForExcel);
       bind('btn-clear-log', 'click', () => {
         state.logs = [];
@@ -3283,14 +3979,24 @@
       bindClick('btn-hourly-drawer-close', () => toggleHourlyDrawer(false));
 
       bindClick('btn-popup-templates-toggle', () => toggleTemplatesDrawer());
-      const tplSearch = getWidgetElement('input-popup-template-search');
-      if (tplSearch) {
-        tplSearch.addEventListener('input', (e) => {
-          state.templateSearchQuery = e.target.value;
-          saveState();
-          renderTemplatesModule();
-        });
+      const popupMenuBar = getWidgetElement('popup-templates-menu-bar');
+      if (popupMenuBar) {
+        popupMenuBar.addEventListener('wheel', (e) => {
+          if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+            e.preventDefault();
+            popupMenuBar.scrollLeft += e.deltaY;
+          }
+        }, { passive: false });
+        popupMenuBar.addEventListener('scroll', updatePopupMenuScrollArrows);
       }
+      bindClick('btn-popup-menu-scroll-left', () => {
+        const bar = getWidgetElement('popup-templates-menu-bar');
+        if (bar) bar.scrollBy({ left: -120, behavior: 'smooth' });
+      });
+      bindClick('btn-popup-menu-scroll-right', () => {
+        const bar = getWidgetElement('popup-templates-menu-bar');
+        if (bar) bar.scrollBy({ left: 120, behavior: 'smooth' });
+      });
 
       bindClick('btn-popup-notes-toggle', () => toggleNotesDrawer());
       bindClick('btn-popup-notes-clear', () => {
@@ -3308,7 +4014,6 @@
         });
       }
 
-      // Say Hello? widget listeners
       bindClick('btn-popup-hello-toggle', () => toggleHelloDrawer());
 
       const helloTsInput = getWidgetElement('input-hello-timestamp');
@@ -3403,18 +4108,15 @@
       updateAuthUI();
       renderAll();
 
-      // Auto-sync templates from Supabase if user is already logged in
       if (supabaseClient && currentCloudUser) {
         loadUserTemplatesFromSupabase(currentCloudUser, true);
       }
 
-      // Sync Cairo time with WorldTimeAPI (falls back smoothly if offline/blocked)
       syncCairoTimeWithAPI().then(() => {
         updateClockModule();
         renderHourlyTables();
       });
 
-      // Live 1-second tick for clock, active lunch countdown, last reply timer, and stopwatch
       setInterval(() => {
         updateClockModule();
         if (state.lunch.isRunning) renderBreakModule();
@@ -3422,6 +4124,8 @@
         if (state.stopwatch.isRunning) updateStopwatchDisplay();
         if (state.helloTimestamp && state.helloLocationTz) evaluateSayHello();
       }, 1000);
+
+      window.addEventListener('resize', updatePopupMenuScrollArrows);
     }
 
     window.addEventListener('DOMContentLoaded', init);
