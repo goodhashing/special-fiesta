@@ -610,11 +610,32 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
 
       <!-- =================================================================
-           LEFT COLUMN (4 cols): ENLARGED TICKET COUNTER + LUNCH & M&C
+           LEFT COLUMN (4 cols): CAIRO LIVE TIME + TICKET COUNTER + LUNCH & M&C
            ================================================================= -->
       <div class="lg:col-span-4 space-y-4">
 
-        <!-- TICKET COUNTER (Slightly Bigger Hero Card) -->
+        <!-- CAIRO LIVE TIME (WATCH) -->
+        <div class="bg-[#0c0a09] border border-[#2b221e] rounded-2xl p-4 shadow-xl shadow-black/40">
+          <div class="flex items-center justify-between mb-2.5 pb-2 border-b border-[#2b221e]">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#b5a89e]">CAIRO LIVE TIME</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Live</span>
+          </div>
+          <div class="flex flex-col items-center justify-center text-center gap-1.5 py-1">
+            <div id="site-clock-time" class="font-mono-num text-2xl font-extrabold tracking-tight text-[#f5f0eb] whitespace-nowrap leading-none">
+              00:00:00 AM
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span id="site-clock-monthday" class="text-xs font-bold uppercase tracking-wide text-[#b5a89e] leading-none">
+                Sun, Nov
+              </span>
+              <span id="site-clock-daynum" class="px-2 py-0.5 rounded-md bg-amber-500 text-black font-mono-num text-xs font-extrabold leading-tight shadow-sm">
+                22
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TICKET COUNTER -->
         <div class="bg-[#0c0a09] border-2 border-emerald-500/45 rounded-2xl p-5 shadow-xl shadow-black/40">
           <div class="flex items-center justify-between mb-3.5 pb-2 border-b border-[#2b221e]">
             <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">TICKET COUNTER</span>
@@ -728,9 +749,9 @@
       </div>
 
       <!-- =================================================================
-           MIDDLE COLUMN (5 cols): QUICK-COPY TEMPLATES + TEMPORARY NOTES
+           MIDDLE COLUMN (4 cols): QUICK-COPY TEMPLATES + TEMPLATES 2
            ================================================================= -->
-      <div class="lg:col-span-5 space-y-4">
+      <div class="lg:col-span-4 space-y-4">
 
         <!-- QUICK-COPY TEMPLATES -->
         <div class="h-[410px] flex flex-col bg-[#0c0a09] border border-[#2b221e] rounded-2xl p-4 shadow-xl shadow-black/40">
@@ -761,6 +782,42 @@
           </div>
         </div>
 
+        <!-- TEMPLATES 2 -->
+        <div class="h-[410px] flex flex-col bg-[#0c0a09] border border-[#2b221e] rounded-2xl p-4 shadow-xl shadow-black/40">
+          <div class="shrink-0 flex items-center justify-between mb-3 pb-2 border-b border-[#2b221e]">
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#b5a89e]">TEMPLATES 2</span>
+              <span id="site-templates2-count-badge" class="px-1.5 py-0.5 rounded bg-[#14100e] border border-[#2b221e] font-mono-num text-[10px] text-[#b5a89e]">0</span>
+            </div>
+            <span class="text-[10px] text-[#8a7c72]">Click to copy • Drag to reorder</span>
+          </div>
+          <div class="flex-1 min-h-0 flex flex-col bg-[#14100e] border border-[#2b221e] rounded-xl overflow-hidden">
+            <div class="shrink-0 px-2 py-2 bg-[#0c0a09] border-b border-[#2b221e] flex items-center gap-1.5">
+              <button id="site-btn-menu2-scroll-left" type="button" title="Scroll menus left"
+                class="hidden shrink-0 w-6 h-7 rounded bg-[#221b17] hover:bg-[#2e2520] border border-[#3a2f29] text-[#f5f0eb] text-xs font-extrabold flex items-center justify-center transition cursor-pointer">
+                ‹
+              </button>
+              <div id="site-templates2-menu-bar" class="site-menu-tabs flex-1 min-w-0 flex items-center gap-1.5 overflow-x-auto flex-nowrap scroll-smooth pb-0.5">
+                <!-- Populated dynamically -->
+              </div>
+              <button id="site-btn-menu2-scroll-right" type="button" title="Scroll menus right"
+                class="hidden shrink-0 w-6 h-7 rounded bg-[#221b17] hover:bg-[#2e2520] border border-[#3a2f29] text-[#f5f0eb] text-xs font-extrabold flex items-center justify-center transition cursor-pointer">
+                ›
+              </button>
+            </div>
+            <div id="site-templates2-list" class="flex-1 min-h-0 overflow-y-auto p-3 flex flex-wrap gap-2 items-start content-start">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- =================================================================
+           RIGHT COLUMN (4 cols): TEMPORARY NOTES + SAY HELLO? + STOPWATCH
+           ================================================================= -->
+      <div class="lg:col-span-4 space-y-4">
+
         <!-- TEMPORARY NOTES -->
         <div class="bg-[#0c0a09] border border-[#2b221e] rounded-2xl p-4 shadow-xl shadow-black/40">
           <div class="flex items-center justify-between mb-3 pb-2 border-b border-[#2b221e]">
@@ -773,35 +830,7 @@
             class="w-full h-[180px] resize-none overflow-y-auto bg-[#14100e] border border-[#2b221e] focus:border-amber-500 rounded-xl text-xs text-[#f5f0eb] placeholder-[#7d6f66] p-3 focus:outline-none leading-relaxed block"></textarea>
         </div>
 
-      </div>
-
-      <!-- =================================================================
-           RIGHT COLUMN (3 cols): CAIRO LIVE TIME + SAY HELLO? + STOPWATCH
-           ================================================================= -->
-      <div class="lg:col-span-3 space-y-4">
-
-        <!-- CAIRO LIVE TIME (WATCH) -->
-        <div class="bg-[#0c0a09] border border-[#2b221e] rounded-2xl p-4 shadow-xl shadow-black/40">
-          <div class="flex items-center justify-between mb-2.5 pb-2 border-b border-[#2b221e]">
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#b5a89e]">CAIRO LIVE TIME</span>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Live</span>
-          </div>
-          <div class="flex flex-col items-center justify-center text-center gap-1.5 py-1">
-            <div id="site-clock-time" class="font-mono-num text-2xl font-extrabold tracking-tight text-[#f5f0eb] whitespace-nowrap leading-none">
-              00:00:00 AM
-            </div>
-            <div class="flex items-center gap-1.5">
-              <span id="site-clock-monthday" class="text-xs font-bold uppercase tracking-wide text-[#b5a89e] leading-none">
-                Sun, Nov
-              </span>
-              <span id="site-clock-daynum" class="px-2 py-0.5 rounded-md bg-amber-500 text-black font-mono-num text-xs font-extrabold leading-tight shadow-sm">
-                22
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <!-- SAY HELLO? (DIRECTLY UNDER WATCH) -->
+        <!-- SAY HELLO? -->
         <div class="bg-[#0c0a09] border border-[#2b221e] rounded-2xl p-4 shadow-xl shadow-black/40">
           <div class="flex items-center justify-between mb-3 pb-2 border-b border-[#2b221e]">
             <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#b5a89e]">SAY HELLO?</span>
@@ -1812,6 +1841,7 @@
       activeTemplateMenu: 'Main',
       activeTemplateMenu2: 'Main',
       siteActiveTemplateMenu: 'Main',
+      siteActiveTemplateMenu2: 'Main',
       siteHourlyDrawerOpen: false,
       builderTemplateMenu: 'Main',
       templateMenus: ['Main'],
@@ -3001,6 +3031,7 @@
       if ((state.activeTemplateMenu || '').toLowerCase() === lower) state.activeTemplateMenu = 'Main';
       if ((state.activeTemplateMenu2 || '').toLowerCase() === lower) state.activeTemplateMenu2 = 'Main';
       if ((state.siteActiveTemplateMenu || '').toLowerCase() === lower) state.siteActiveTemplateMenu = 'Main';
+      if ((state.siteActiveTemplateMenu2 || '').toLowerCase() === lower) state.siteActiveTemplateMenu2 = 'Main';
       saveState();
       saveTemplates();
       renderTemplatesModule();
@@ -3145,6 +3176,7 @@
     function updatePopupMenuScrollArrows() {
       updateSingleMenuScrollArrows('popup-templates-menu-bar', 'btn-popup-menu-scroll-left', 'btn-popup-menu-scroll-right');
       updateSingleMenuScrollArrows('site-templates-menu-bar', 'site-btn-menu-scroll-left', 'site-btn-menu-scroll-right');
+      updateSingleMenuScrollArrows('site-templates2-menu-bar', 'site-btn-menu2-scroll-left', 'site-btn-menu2-scroll-right');
     }
 
     function reorderTemplates(draggedId, targetId, placeAfter) {
@@ -3329,11 +3361,13 @@
       const popupMenu = ensureValid(state.activeTemplateMenu);
       const popupMenu2 = ensureValid(state.activeTemplateMenu2);
       const siteMenu = ensureValid(state.siteActiveTemplateMenu);
+      const siteMenu2 = ensureValid(state.siteActiveTemplateMenu2);
 
       state.builderTemplateMenu = builderMenu;
       state.activeTemplateMenu = popupMenu;
       state.activeTemplateMenu2 = popupMenu2;
       state.siteActiveTemplateMenu = siteMenu;
+      state.siteActiveTemplateMenu2 = siteMenu2;
 
       const countForMenu = (m) => templates.filter(
         t => getTemplateMenuName(t).toLowerCase() === m.toLowerCase()
@@ -3722,6 +3756,82 @@
               if (!tpl) return;
               copyTextToClipboard(tpl.body, document);
               const titleSpan = btn.querySelector('.site-tpl-title');
+              if (titleSpan) titleSpan.textContent = '✓ Copied!';
+              btn.classList.add('tpl-copied-flash');
+              clearTimeout(btn._copyTimer);
+              btn._copyTimer = setTimeout(() => {
+                if (titleSpan) titleSpan.textContent = tpl.title;
+                btn.classList.remove('tpl-copied-flash');
+              }, 1000);
+            });
+          });
+        }
+      }
+
+      // 4b. Standalone Site Dashboard Templates 2 (Independent active menu + drag-to-reorder & move)
+      const site2Badge = document.getElementById('site-templates2-count-badge');
+      const site2MenuBar = document.getElementById('site-templates2-menu-bar');
+      const site2List = document.getElementById('site-templates2-list');
+      if (site2Badge) site2Badge.textContent = String(templates.length);
+
+      if (site2MenuBar) {
+        site2MenuBar.innerHTML = menus.map(m => {
+          const isActive = m.toLowerCase() === siteMenu2.toLowerCase();
+          const cnt = countForMenu(m);
+          const colorKey = getMenuColorKey(m);
+          const colorObj = getMenuColorObj(m);
+          const hasColor = colorKey !== 'none' && Boolean(colorObj.bg);
+          const tabStyle = hasColor
+            ? `--menu-bg:${colorObj.bg};--menu-border:${colorObj.border};--menu-tint-bg:${colorObj.tintBg};--menu-tint-border:${colorObj.tintBorder};`
+            : '';
+          const stateCls = hasColor
+            ? `site-menu-tab-colored${isActive ? ' site-menu-tab-active' : ''}`
+            : (isActive ? 'site-menu-tab-theme-active' : 'bg-[#221b17] hover:bg-[#2e2520] border-[#3a2f29] text-[#f5f0eb]');
+          return `
+            <button type="button" draggable="true" data-site2-menu="${escapeHtml(m)}" style="${tabStyle}"
+              class="site2-menu-tab relative shrink-0 px-2.5 py-1 rounded-lg border text-[11px] font-extrabold tracking-wide transition cursor-grab active:cursor-grabbing flex items-center gap-1.5 ${stateCls}">
+              <span class="text-[9px] opacity-45 leading-none tracking-tighter pointer-events-none" aria-hidden="true">⋮⋮</span>
+              <span>${escapeHtml(m)}</span>
+              <span class="font-mono-num text-[10px] opacity-80">${cnt}</span>
+            </button>
+          `;
+        }).join('');
+
+        attachMenuDropHandlers(site2MenuBar, '.site2-menu-tab', 'data-site2-menu');
+
+        site2MenuBar.querySelectorAll('.site2-menu-tab').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.siteActiveTemplateMenu2 = btn.dataset.site2Menu;
+            saveState();
+            renderTemplatesModule();
+          });
+        });
+      }
+
+      const activeSiteTemplates2 = templates.filter(
+        t => getTemplateMenuName(t).toLowerCase() === siteMenu2.toLowerCase()
+      );
+      if (site2List) {
+        if (activeSiteTemplates2.length === 0) {
+          site2List.innerHTML = `<span class="text-xs text-[#7d6f66] italic py-1">No templates in "${escapeHtml(siteMenu2)}" yet.</span>`;
+        } else {
+          site2List.innerHTML = activeSiteTemplates2.map(t => `
+            <button type="button" draggable="true" data-site2-tpl-id="${escapeHtml(t.id)}"
+              title="${escapeHtml(t.body)}"
+              class="site2-tpl-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#221b17] hover:bg-[#2e2520] border border-[#3a2f29] text-xs font-bold text-[#f5f0eb] transition active:scale-95 cursor-grab active:cursor-grabbing">
+              <span class="text-[9px] text-[#7d6f66] leading-none tracking-tighter pointer-events-none" aria-hidden="true">⋮⋮</span>
+              <span class="site2-tpl-title">${escapeHtml(t.title)}</span>
+            </button>
+          `).join('');
+
+          attachTemplateDragHandlers(site2List, '.site2-tpl-btn', 'data-site2-tpl-id');
+
+          site2List.querySelectorAll('.site2-tpl-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const tpl = templates.find(x => x.id === btn.dataset.site2TplId);
+              if (!tpl) return;
+              copyTextToClipboard(tpl.body, document);
+              const titleSpan = btn.querySelector('.site2-tpl-title');
               if (titleSpan) titleSpan.textContent = '✓ Copied!';
               btn.classList.add('tpl-copied-flash');
               clearTimeout(btn._copyTimer);
@@ -4686,6 +4796,26 @@
           }
         }, { passive: false });
         siteMenuBarEl.addEventListener('scroll', updatePopupMenuScrollArrows);
+      }
+
+      // Standalone Site Dashboard Controls: Templates 2 Horizontal Menu Scrolling
+      onClick('site-btn-menu2-scroll-left', () => {
+        const bar = document.getElementById('site-templates2-menu-bar');
+        if (bar) bar.scrollBy({ left: -140, behavior: 'smooth' });
+      });
+      onClick('site-btn-menu2-scroll-right', () => {
+        const bar = document.getElementById('site-templates2-menu-bar');
+        if (bar) bar.scrollBy({ left: 140, behavior: 'smooth' });
+      });
+      const siteMenuBar2El = document.getElementById('site-templates2-menu-bar');
+      if (siteMenuBar2El) {
+        siteMenuBar2El.addEventListener('wheel', (e) => {
+          if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+            e.preventDefault();
+            siteMenuBar2El.scrollLeft += e.deltaY;
+          }
+        }, { passive: false });
+        siteMenuBar2El.addEventListener('scroll', updatePopupMenuScrollArrows);
       }
 
       // Widget Controls: Temporary Notes
