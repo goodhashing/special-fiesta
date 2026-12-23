@@ -413,8 +413,8 @@
   <!-- =====================================================================
        TOP DASHBOARD HEADER (Hidden on entry until a dashboard is chosen)
        ===================================================================== -->
-  <header id="app-header" class="hidden border-b border-[#2b221e] bg-[#0c0a09]/95 backdrop-blur-md sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[4rem] py-2 flex flex-wrap items-center justify-between gap-3">
+  <header id="app-header" class="hidden border-b border-[#2b221e] bg-[#0c0a09]/95 backdrop-blur-md lg:sticky lg:top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[4rem] py-2 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
       <div class="flex items-center gap-3 shrink-0">
         <button type="button" id="btn-home-chooser" title="Back to Dashboard Chooser" class="flex items-center gap-3 text-left group cursor-pointer">
           <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-600 to-amber-600 flex items-center justify-center shadow-lg shadow-black/40 shrink-0 group-hover:scale-105 transition">
@@ -437,7 +437,7 @@
       </div>
 
       <!-- Centered Badge between "Work Toolkit" and "Start New Shift" -->
-      <div class="flex-1 flex justify-center min-w-fit">
+      <div class="hidden md:flex flex-1 justify-center min-w-fit">
         <div class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#14100e] border border-[#2b221e] shadow-inner">
           <span class="relative flex h-2.5 w-2.5 shrink-0">
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-80"></span>
@@ -754,16 +754,25 @@
       <div class="lg:col-span-4 space-y-4">
 
         <!-- QUICK-COPY TEMPLATES -->
-        <div class="h-[410px] flex flex-col bg-[#0c0a09] border border-[#2b221e] rounded-2xl p-4 shadow-xl shadow-black/40">
-          <div class="shrink-0 flex items-center justify-between mb-3 pb-2 border-b border-[#2b221e]">
-            <div class="flex items-center gap-2">
-              <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#b5a89e]">QUICK-COPY TEMPLATES</span>
-              <span id="site-templates-count-badge" class="px-1.5 py-0.5 rounded bg-[#14100e] border border-[#2b221e] font-mono-num text-[10px] text-[#b5a89e]">0</span>
+        <div class="h-[410px] flex flex-col bg-[#0c0a09] border border-[#2b221e] rounded-2xl p-3.5 lg:p-4 shadow-xl shadow-black/40">
+          <div class="shrink-0 flex items-center justify-between gap-2 mb-2.5 lg:mb-3 pb-2 border-b border-[#2b221e]">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#b5a89e] truncate">QUICK-COPY TEMPLATES</span>
+              <span id="site-templates-count-badge" class="px-1.5 py-0.5 rounded bg-[#14100e] border border-[#2b221e] font-mono-num text-[10px] text-[#b5a89e] shrink-0">0</span>
             </div>
-            <span class="text-[10px] text-[#8a7c72]">Click to copy • Drag to reorder</span>
+            <span class="hidden lg:inline text-[10px] text-[#8a7c72] shrink-0">Click to copy • Drag to reorder</span>
+            <button id="site-btn-menu-pick" type="button" title="Switch template menu"
+              class="lg:hidden shrink-0 px-2.5 py-1 rounded-lg border border-[#3a2f29] bg-[#221b17] text-[10px] font-extrabold tracking-wide text-[#f5f0eb] flex items-center gap-1 transition cursor-pointer max-w-[140px]">
+              <span id="site-menu-pick-label" class="truncate">Main</span>
+              <span class="text-[9px] opacity-80 shrink-0">▾</span>
+            </button>
+          </div>
+          <!-- Compact Menu Picker Dropdown (Narrow screens only) -->
+          <div id="site-menu-pick-dropdown" class="hidden lg:hidden shrink-0 mb-2 max-h-36 overflow-y-auto overscroll-contain bg-[#14100e] border border-[#3a2f29] rounded-xl p-1.5 space-y-1">
+            <!-- Populated dynamically -->
           </div>
           <div class="flex-1 min-h-0 flex flex-col bg-[#14100e] border border-[#2b221e] rounded-xl overflow-hidden">
-            <div class="shrink-0 px-2 py-2 bg-[#0c0a09] border-b border-[#2b221e] flex items-center gap-1.5">
+            <div class="hidden lg:flex shrink-0 px-2 py-2 bg-[#0c0a09] border-b border-[#2b221e] items-center gap-1.5">
               <button id="site-btn-menu-scroll-left" type="button" title="Scroll menus left"
                 class="hidden shrink-0 w-6 h-7 rounded bg-[#221b17] hover:bg-[#2e2520] border border-[#3a2f29] text-[#f5f0eb] text-xs font-extrabold flex items-center justify-center transition cursor-pointer">
                 ‹
@@ -776,7 +785,45 @@
                 ›
               </button>
             </div>
-            <div id="site-templates-list" class="flex-1 min-h-0 overflow-y-auto p-3 flex flex-wrap gap-2 items-start content-start">
+            <div id="site-templates-list" class="flex-1 min-h-0 overflow-y-auto p-2.5 lg:p-3 flex flex-wrap gap-2 items-start content-start">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TEMPLATES 2 -->
+        <div class="h-[410px] flex flex-col bg-[#0c0a09] border border-[#2b221e] rounded-2xl p-3.5 lg:p-4 shadow-xl shadow-black/40">
+          <div class="shrink-0 flex items-center justify-between gap-2 mb-2.5 lg:mb-3 pb-2 border-b border-[#2b221e]">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#b5a89e] truncate">TEMPLATES 2</span>
+              <span id="site-templates2-count-badge" class="px-1.5 py-0.5 rounded bg-[#14100e] border border-[#2b221e] font-mono-num text-[10px] text-[#b5a89e] shrink-0">0</span>
+            </div>
+            <span class="hidden lg:inline text-[10px] text-[#8a7c72] shrink-0">Click to copy • Drag to reorder</span>
+            <button id="site-btn-menu2-pick" type="button" title="Switch Templates 2 menu"
+              class="lg:hidden shrink-0 px-2.5 py-1 rounded-lg border border-[#3a2f29] bg-[#221b17] text-[10px] font-extrabold tracking-wide text-[#f5f0eb] flex items-center gap-1 transition cursor-pointer max-w-[140px]">
+              <span id="site-menu2-pick-label" class="truncate">Main</span>
+              <span class="text-[9px] opacity-80 shrink-0">▾</span>
+            </button>
+          </div>
+          <!-- Compact Menu Picker Dropdown (Narrow screens only) -->
+          <div id="site-menu2-pick-dropdown" class="hidden lg:hidden shrink-0 mb-2 max-h-36 overflow-y-auto overscroll-contain bg-[#14100e] border border-[#3a2f29] rounded-xl p-1.5 space-y-1">
+            <!-- Populated dynamically -->
+          </div>
+          <div class="flex-1 min-h-0 flex flex-col bg-[#14100e] border border-[#2b221e] rounded-xl overflow-hidden">
+            <div class="hidden lg:flex shrink-0 px-2 py-2 bg-[#0c0a09] border-b border-[#2b221e] items-center gap-1.5">
+              <button id="site-btn-menu2-scroll-left" type="button" title="Scroll menus left"
+                class="hidden shrink-0 w-6 h-7 rounded bg-[#221b17] hover:bg-[#2e2520] border border-[#3a2f29] text-[#f5f0eb] text-xs font-extrabold flex items-center justify-center transition cursor-pointer">
+                ‹
+              </button>
+              <div id="site-templates2-menu-bar" class="site-menu-tabs flex-1 min-w-0 flex items-center gap-1.5 overflow-x-auto flex-nowrap scroll-smooth pb-0.5">
+                <!-- Populated dynamically -->
+              </div>
+              <button id="site-btn-menu2-scroll-right" type="button" title="Scroll menus right"
+                class="hidden shrink-0 w-6 h-7 rounded bg-[#221b17] hover:bg-[#2e2520] border border-[#3a2f29] text-[#f5f0eb] text-xs font-extrabold flex items-center justify-center transition cursor-pointer">
+                ›
+              </button>
+            </div>
+            <div id="site-templates2-list" class="flex-1 min-h-0 overflow-y-auto p-2.5 lg:p-3 flex flex-wrap gap-2 items-start content-start">
               <!-- Populated dynamically -->
             </div>
           </div>
@@ -3696,7 +3743,55 @@
       const siteBadge = document.getElementById('site-templates-count-badge');
       const siteMenuBar = document.getElementById('site-templates-menu-bar');
       const siteList = document.getElementById('site-templates-list');
+      const sitePickBtn = document.getElementById('site-btn-menu-pick');
+      const sitePickLbl = document.getElementById('site-menu-pick-label');
+      const sitePickDd = document.getElementById('site-menu-pick-dropdown');
       if (siteBadge) siteBadge.textContent = String(templates.length);
+      if (sitePickLbl) sitePickLbl.textContent = siteMenu;
+      if (sitePickBtn) {
+        const cKey = getMenuColorKey(siteMenu);
+        const cObj = getMenuColorObj(siteMenu);
+        if (cKey !== 'none' && cObj.bg) {
+          sitePickBtn.style.backgroundColor = cObj.bg;
+          sitePickBtn.style.borderColor = cObj.border;
+          sitePickBtn.style.color = '#ffffff';
+        } else {
+          sitePickBtn.style.backgroundColor = '';
+          sitePickBtn.style.borderColor = '';
+          sitePickBtn.style.color = '';
+        }
+      }
+      if (sitePickDd) {
+        sitePickDd.innerHTML = menus.map(m => {
+          const isActive = m.toLowerCase() === siteMenu.toLowerCase();
+          const cnt = countForMenu(m);
+          const colorKey = getMenuColorKey(m);
+          const colorObj = getMenuColorObj(m);
+          const hasColor = colorKey !== 'none' && Boolean(colorObj.bg);
+          const optStyle = hasColor
+            ? `--menu-bg:${colorObj.bg};--menu-border:${colorObj.border};--menu-tint-bg:${colorObj.tintBg};--menu-tint-border:${colorObj.tintBorder};`
+            : '';
+          const stateCls = hasColor
+            ? `site-menu-tab-colored${isActive ? ' site-menu-tab-active' : ''}`
+            : (isActive ? 'site-menu-tab-theme-active' : 'bg-[#221b17] hover:bg-[#2e2520] border-[#3a2f29] text-[#f5f0eb]');
+          return `
+            <button type="button" data-site-pick-menu="${escapeHtml(m)}" style="${optStyle}"
+              class="site-pick-opt w-full px-2.5 py-1.5 rounded-lg border text-[11px] font-extrabold tracking-wide transition cursor-pointer flex items-center justify-between gap-2 ${stateCls}">
+              <span class="truncate">${escapeHtml(m)}</span>
+              <span class="font-mono-num text-[10px] opacity-85 shrink-0">${cnt}</span>
+            </button>
+          `;
+        }).join('');
+        sitePickDd.querySelectorAll('.site-pick-opt').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            state.siteActiveTemplateMenu = btn.dataset.sitePickMenu;
+            sitePickDd.classList.add('hidden');
+            saveState();
+            renderTemplatesModule();
+          });
+        });
+      }
 
       if (siteMenuBar) {
         siteMenuBar.innerHTML = menus.map(m => {
@@ -3772,7 +3867,55 @@
       const site2Badge = document.getElementById('site-templates2-count-badge');
       const site2MenuBar = document.getElementById('site-templates2-menu-bar');
       const site2List = document.getElementById('site-templates2-list');
+      const site2PickBtn = document.getElementById('site-btn-menu2-pick');
+      const site2PickLbl = document.getElementById('site-menu2-pick-label');
+      const site2PickDd = document.getElementById('site-menu2-pick-dropdown');
       if (site2Badge) site2Badge.textContent = String(templates.length);
+      if (site2PickLbl) site2PickLbl.textContent = siteMenu2;
+      if (site2PickBtn) {
+        const cKey = getMenuColorKey(siteMenu2);
+        const cObj = getMenuColorObj(siteMenu2);
+        if (cKey !== 'none' && cObj.bg) {
+          site2PickBtn.style.backgroundColor = cObj.bg;
+          site2PickBtn.style.borderColor = cObj.border;
+          site2PickBtn.style.color = '#ffffff';
+        } else {
+          site2PickBtn.style.backgroundColor = '';
+          site2PickBtn.style.borderColor = '';
+          site2PickBtn.style.color = '';
+        }
+      }
+      if (site2PickDd) {
+        site2PickDd.innerHTML = menus.map(m => {
+          const isActive = m.toLowerCase() === siteMenu2.toLowerCase();
+          const cnt = countForMenu(m);
+          const colorKey = getMenuColorKey(m);
+          const colorObj = getMenuColorObj(m);
+          const hasColor = colorKey !== 'none' && Boolean(colorObj.bg);
+          const optStyle = hasColor
+            ? `--menu-bg:${colorObj.bg};--menu-border:${colorObj.border};--menu-tint-bg:${colorObj.tintBg};--menu-tint-border:${colorObj.tintBorder};`
+            : '';
+          const stateCls = hasColor
+            ? `site-menu-tab-colored${isActive ? ' site-menu-tab-active' : ''}`
+            : (isActive ? 'site-menu-tab-theme-active' : 'bg-[#221b17] hover:bg-[#2e2520] border-[#3a2f29] text-[#f5f0eb]');
+          return `
+            <button type="button" data-site2-pick-menu="${escapeHtml(m)}" style="${optStyle}"
+              class="site2-pick-opt w-full px-2.5 py-1.5 rounded-lg border text-[11px] font-extrabold tracking-wide transition cursor-pointer flex items-center justify-between gap-2 ${stateCls}">
+              <span class="truncate">${escapeHtml(m)}</span>
+              <span class="font-mono-num text-[10px] opacity-85 shrink-0">${cnt}</span>
+            </button>
+          `;
+        }).join('');
+        site2PickDd.querySelectorAll('.site2-pick-opt').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            state.siteActiveTemplateMenu2 = btn.dataset.site2PickMenu;
+            site2PickDd.classList.add('hidden');
+            saveState();
+            renderTemplatesModule();
+          });
+        });
+      }
 
       if (site2MenuBar) {
         site2MenuBar.innerHTML = menus.map(m => {
@@ -4799,6 +4942,20 @@
       }
 
       // Standalone Site Dashboard Controls: Templates 2 Horizontal Menu Scrolling
+      onClick('site-btn-menu-pick', (e) => {
+        e.stopPropagation();
+        const dd = document.getElementById('site-menu-pick-dropdown');
+        const dd2 = document.getElementById('site-menu2-pick-dropdown');
+        if (dd2) dd2.classList.add('hidden');
+        if (dd) dd.classList.toggle('hidden');
+      });
+      onClick('site-btn-menu2-pick', (e) => {
+        e.stopPropagation();
+        const dd = document.getElementById('site-menu-pick-dropdown');
+        const dd2 = document.getElementById('site-menu2-pick-dropdown');
+        if (dd) dd.classList.add('hidden');
+        if (dd2) dd2.classList.toggle('hidden');
+      });
       onClick('site-btn-menu2-scroll-left', () => {
         const bar = document.getElementById('site-templates2-menu-bar');
         if (bar) bar.scrollBy({ left: -140, behavior: 'smooth' });
@@ -4959,6 +5116,14 @@
         if (tpl2Dd && !tpl2Dd.classList.contains('hidden') && !e.target.closest('#btn-popup-templates2-menu-pick') && !e.target.closest('#popup-templates2-menu-dropdown')) {
           tpl2Dd.classList.add('hidden');
           resizePopupToFitContent();
+        }
+        const sitePickDd = document.getElementById('site-menu-pick-dropdown');
+        if (sitePickDd && !sitePickDd.classList.contains('hidden') && !e.target.closest('#site-btn-menu-pick') && !e.target.closest('#site-menu-pick-dropdown')) {
+          sitePickDd.classList.add('hidden');
+        }
+        const site2PickDd = document.getElementById('site-menu2-pick-dropdown');
+        if (site2PickDd && !site2PickDd.classList.contains('hidden') && !e.target.closest('#site-btn-menu2-pick') && !e.target.closest('#site-menu2-pick-dropdown')) {
+          site2PickDd.classList.add('hidden');
         }
       });
 
