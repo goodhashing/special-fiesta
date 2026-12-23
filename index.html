@@ -610,7 +610,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
 
       <!-- =================================================================
-           LEFT COLUMN (4 cols): CAIRO LIVE TIME + TICKET COUNTER + LUNCH & M&C
+           LEFT COLUMN (4 cols): CAIRO LIVE TIME + LUNCH & M&C + TICKET COUNTER
            ================================================================= -->
       <div class="lg:col-span-4 space-y-4">
 
@@ -631,69 +631,6 @@
               <span id="site-clock-daynum" class="px-2 py-0.5 rounded-md bg-amber-500 text-black font-mono-num text-xs font-extrabold leading-tight shadow-sm">
                 22
               </span>
-            </div>
-          </div>
-        </div>
-
-        <!-- TICKET COUNTER -->
-        <div class="bg-[#0c0a09] border-2 border-emerald-500/45 rounded-2xl p-5 shadow-xl shadow-black/40">
-          <div class="flex items-center justify-between mb-3.5 pb-2 border-b border-[#2b221e]">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">TICKET COUNTER</span>
-            <span class="text-[10px] text-[#8a7c72]">Auto-resets hourly</span>
-          </div>
-          <div class="grid grid-cols-12 gap-2.5 items-stretch">
-            <div class="col-span-5 flex flex-col gap-2">
-              <div class="grid grid-cols-2 gap-2 flex-1">
-                <button id="site-btn-ticket-plus" type="button" title="Add Ticket (+1)" class="bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-black font-mono-num text-3xl font-extrabold rounded-xl shadow-md flex items-center justify-center min-h-[64px] transition border border-emerald-300/60 cursor-pointer">
-                  +
-                </button>
-                <button id="site-btn-ticket-minus" type="button" title="Undo / Subtract Ticket (-1)" class="bg-rose-400 hover:bg-rose-300 active:scale-95 text-black font-mono-num text-3xl font-extrabold rounded-xl shadow-md flex items-center justify-center min-h-[64px] transition border border-rose-300/60 cursor-pointer">
-                  -
-                </button>
-              </div>
-              <button id="site-btn-hourly-drawer" type="button" class="w-full py-2 px-2 rounded-xl bg-[#221b17] hover:bg-[#2e2520] border border-[#3a2f29] text-[#f5f0eb] text-[11px] font-bold uppercase tracking-wider flex items-center justify-center transition cursor-pointer">
-                <span id="site-hourly-btn-label">Shift Hours ▾</span>
-              </button>
-            </div>
-            <div class="col-span-7 flex flex-col">
-              <div class="bg-[#14100e] border-2 border-[#2b221e] rounded-xl relative flex flex-col items-center justify-center flex-1 min-h-[104px] px-2">
-                <span id="site-display-active-hour-tag" class="text-[11px] font-mono-num font-semibold text-[#8a7c72] absolute top-2 left-2.5">
-                  00:00
-                </span>
-                <span id="site-display-ticket-count" class="font-mono-num text-5xl font-extrabold text-[#f5f0eb] leading-none mt-1">
-                  0
-                </span>
-                <div class="absolute bottom-2 right-2.5 flex items-baseline gap-1" title="Total Shift Tickets">
-                  <span class="text-[10px] uppercase font-bold text-[#8a7c72]">TOT</span>
-                  <span id="site-display-ticket-total" class="font-mono-num text-sm font-extrabold text-emerald-500 leading-none">
-                    0
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="mt-3 pt-2.5 border-t border-[#2b221e] flex items-center justify-center gap-6">
-            <span class="text-xs font-extrabold tracking-wider uppercase text-[#b5a89e]">LAST REPLY</span>
-            <div id="site-display-last-reply" title="Time elapsed since last ticket was added" class="bg-[#14100e] border border-[#2b221e] rounded-lg px-3.5 py-1 min-w-[96px] text-center font-mono-num text-sm font-bold text-amber-500">
-              00:00
-            </div>
-          </div>
-
-          <div id="site-hourly-drawer" class="hidden mt-3 bg-[#14100e] border border-[#2b221e] rounded-xl overflow-hidden">
-            <div class="px-2.5 py-1.5 bg-[#0c0a09] border-b border-[#2b221e] flex items-center justify-between gap-2">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-[#b5a89e]">Shift Hourly Breakdown</span>
-              <div class="flex items-center gap-1.5">
-                <button id="site-btn-copy-excel" type="button" class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white transition cursor-pointer">
-                  <span id="site-copy-excel-label">Copy Excel</span>
-                </button>
-                <button id="site-btn-hourly-drawer-close" type="button" class="text-[#8a7c72] hover:text-[#f5f0eb] text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#221b17] border border-[#3a2f29] cursor-pointer">
-                  ✕
-                </button>
-              </div>
-            </div>
-            <div id="site-hourly-list" class="max-h-52 overflow-y-auto divide-y divide-[#2b221e] text-[11px]">
-              <!-- Populated dynamically -->
             </div>
           </div>
         </div>
@@ -746,6 +683,69 @@
           </div>
         </div>
 
+        <!-- TICKET COUNTER -->
+        <div class="bg-[#0c0a09] border-2 border-emerald-500/45 rounded-2xl p-5 shadow-xl shadow-black/40">
+          <div class="flex items-center justify-between mb-3.5 pb-2 border-b border-[#2b221e]">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">TICKET COUNTER</span>
+            <span class="text-[10px] text-[#8a7c72]">Auto-resets hourly</span>
+          </div>
+          <div class="grid grid-cols-12 gap-2.5 items-stretch">
+            <div class="col-span-5 flex flex-col gap-2">
+              <div class="grid grid-cols-2 gap-2 flex-1">
+                <button id="site-btn-ticket-plus" type="button" title="Add Ticket (+1)" class="bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-black font-mono-num text-3xl font-extrabold rounded-xl shadow-md flex items-center justify-center min-h-[64px] transition border border-emerald-300/60 cursor-pointer">
+                  +
+                </button>
+                <button id="site-btn-ticket-minus" type="button" title="Undo / Subtract Ticket (-1)" class="bg-rose-400 hover:bg-rose-300 active:scale-95 text-black font-mono-num text-3xl font-extrabold rounded-xl shadow-md flex items-center justify-center min-h-[64px] transition border border-rose-300/60 cursor-pointer">
+                  -
+                </button>
+              </div>
+              <button id="site-btn-hourly-drawer" type="button" class="w-full py-2 px-2 rounded-xl bg-[#221b17] hover:bg-[#2e2520] border border-[#3a2f29] text-[#f5f0eb] text-[11px] font-bold uppercase tracking-wider flex items-center justify-center transition cursor-pointer">
+                <span id="site-hourly-btn-label">Shift Hours ▾</span>
+              </button>
+            </div>
+            <div class="col-span-7 flex flex-col">
+              <div class="bg-[#14100e] border-2 border-[#2b221e] rounded-xl relative flex flex-col items-center justify-center flex-1 min-h-[104px] px-2">
+                <span id="site-display-active-hour-tag" class="text-[11px] font-mono-num font-semibold text-[#8a7c72] absolute top-2 left-2.5">
+                  00:00
+                </span>
+                <span id="site-display-ticket-count" title="Double-click to edit ticket count manually" class="font-mono-num text-5xl font-extrabold text-[#f5f0eb] leading-none mt-1 cursor-pointer select-none">
+                  0
+                </span>
+                <div class="absolute bottom-2 right-2.5 flex items-baseline gap-1" title="Total Shift Tickets">
+                  <span class="text-[10px] uppercase font-bold text-[#8a7c72]">TOT</span>
+                  <span id="site-display-ticket-total" class="font-mono-num text-sm font-extrabold text-emerald-500 leading-none">
+                    0
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3 pt-2.5 border-t border-[#2b221e] flex items-center justify-center gap-6">
+            <span class="text-xs font-extrabold tracking-wider uppercase text-[#b5a89e]">LAST REPLY</span>
+            <div id="site-display-last-reply" title="Time elapsed since last ticket was added" class="bg-[#14100e] border border-[#2b221e] rounded-lg px-3.5 py-1 min-w-[96px] text-center font-mono-num text-sm font-bold text-amber-500">
+              00:00
+            </div>
+          </div>
+
+          <div id="site-hourly-drawer" class="hidden mt-3 bg-[#14100e] border border-[#2b221e] rounded-xl overflow-hidden">
+            <div class="px-2.5 py-1.5 bg-[#0c0a09] border-b border-[#2b221e] flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-[#b5a89e]">Shift Hourly Breakdown</span>
+              <div class="flex items-center gap-1.5">
+                <button id="site-btn-copy-excel" type="button" class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white transition cursor-pointer">
+                  <span id="site-copy-excel-label">Copy Excel</span>
+                </button>
+                <button id="site-btn-hourly-drawer-close" type="button" class="text-[#8a7c72] hover:text-[#f5f0eb] text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#221b17] border border-[#3a2f29] cursor-pointer">
+                  ✕
+                </button>
+              </div>
+            </div>
+            <div id="site-hourly-list" class="max-h-52 overflow-y-auto divide-y divide-[#2b221e] text-[11px]">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
       </div>
 
       <!-- =================================================================
@@ -760,31 +760,19 @@
               <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#b5a89e] truncate">QUICK-COPY TEMPLATES</span>
               <span id="site-templates-count-badge" class="px-1.5 py-0.5 rounded bg-[#14100e] border border-[#2b221e] font-mono-num text-[10px] text-[#b5a89e] shrink-0">0</span>
             </div>
-            <span class="hidden lg:inline text-[10px] text-[#8a7c72] shrink-0">Click to copy • Drag to reorder</span>
-            <button id="site-btn-menu-pick" type="button" title="Switch template menu"
-              class="lg:hidden shrink-0 px-2.5 py-1 rounded-lg border border-[#3a2f29] bg-[#221b17] text-[10px] font-extrabold tracking-wide text-[#f5f0eb] flex items-center gap-1 transition cursor-pointer max-w-[140px]">
-              <span id="site-menu-pick-label" class="truncate">Main</span>
-              <span class="text-[9px] opacity-80 shrink-0">▾</span>
-            </button>
-          </div>
-          <!-- Compact Menu Picker Dropdown (Narrow screens only) -->
-          <div id="site-menu-pick-dropdown" class="hidden lg:hidden shrink-0 mb-2 max-h-36 overflow-y-auto overscroll-contain bg-[#14100e] border border-[#3a2f29] rounded-xl p-1.5 space-y-1">
-            <!-- Populated dynamically -->
-          </div>
-          <div class="flex-1 min-h-0 flex flex-col bg-[#14100e] border border-[#2b221e] rounded-xl overflow-hidden">
-            <div class="hidden lg:flex shrink-0 px-2 py-2 bg-[#0c0a09] border-b border-[#2b221e] items-center gap-1.5">
-              <button id="site-btn-menu-scroll-left" type="button" title="Scroll menus left"
-                class="hidden shrink-0 w-6 h-7 rounded bg-[#221b17] hover:bg-[#2e2520] border border-[#3a2f29] text-[#f5f0eb] text-xs font-extrabold flex items-center justify-center transition cursor-pointer">
-                ‹
+            <!-- Menu Picker Dropdown (All screen sizes) -->
+            <div class="relative shrink-0">
+              <button id="site-btn-menu-pick" type="button" title="Switch template menu"
+                class="px-2.5 py-1 rounded-lg border border-[#3a2f29] bg-[#221b17] hover:bg-[#2e2520] text-[#f5f0eb] text-[11px] font-extrabold tracking-wide flex items-center gap-1.5 transition cursor-pointer max-w-[140px]">
+                <span id="site-menu-pick-label" class="truncate">Main</span>
+                <span class="text-[9px] opacity-80 shrink-0">▾</span>
               </button>
-              <div id="site-templates-menu-bar" class="site-menu-tabs flex-1 min-w-0 flex items-center gap-1.5 overflow-x-auto flex-nowrap scroll-smooth pb-0.5">
+              <div id="site-menu-pick-dropdown" class="hidden absolute right-0 top-full mt-1.5 z-40 w-44 max-h-48 overflow-y-auto bg-[#0c0a09] border border-[#3a2f29] rounded-xl p-1.5 shadow-2xl space-y-1">
                 <!-- Populated dynamically -->
               </div>
-              <button id="site-btn-menu-scroll-right" type="button" title="Scroll menus right"
-                class="hidden shrink-0 w-6 h-7 rounded bg-[#221b17] hover:bg-[#2e2520] border border-[#3a2f29] text-[#f5f0eb] text-xs font-extrabold flex items-center justify-center transition cursor-pointer">
-                ›
-              </button>
             </div>
+          </div>
+          <div class="flex-1 min-h-0 flex flex-col bg-[#14100e] border border-[#2b221e] rounded-xl overflow-hidden">
             <div id="site-templates-list" class="flex-1 min-h-0 overflow-y-auto p-2.5 lg:p-3 flex flex-wrap gap-2 items-start content-start">
               <!-- Populated dynamically -->
             </div>
@@ -798,61 +786,20 @@
               <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#b5a89e] truncate">TEMPLATES 2</span>
               <span id="site-templates2-count-badge" class="px-1.5 py-0.5 rounded bg-[#14100e] border border-[#2b221e] font-mono-num text-[10px] text-[#b5a89e] shrink-0">0</span>
             </div>
-            <span class="hidden lg:inline text-[10px] text-[#8a7c72] shrink-0">Click to copy • Drag to reorder</span>
-            <button id="site-btn-menu2-pick" type="button" title="Switch Templates 2 menu"
-              class="lg:hidden shrink-0 px-2.5 py-1 rounded-lg border border-[#3a2f29] bg-[#221b17] text-[10px] font-extrabold tracking-wide text-[#f5f0eb] flex items-center gap-1 transition cursor-pointer max-w-[140px]">
-              <span id="site-menu2-pick-label" class="truncate">Main</span>
-              <span class="text-[9px] opacity-80 shrink-0">▾</span>
-            </button>
-          </div>
-          <!-- Compact Menu Picker Dropdown (Narrow screens only) -->
-          <div id="site-menu2-pick-dropdown" class="hidden lg:hidden shrink-0 mb-2 max-h-36 overflow-y-auto overscroll-contain bg-[#14100e] border border-[#3a2f29] rounded-xl p-1.5 space-y-1">
-            <!-- Populated dynamically -->
-          </div>
-          <div class="flex-1 min-h-0 flex flex-col bg-[#14100e] border border-[#2b221e] rounded-xl overflow-hidden">
-            <div class="hidden lg:flex shrink-0 px-2 py-2 bg-[#0c0a09] border-b border-[#2b221e] items-center gap-1.5">
-              <button id="site-btn-menu2-scroll-left" type="button" title="Scroll menus left"
-                class="hidden shrink-0 w-6 h-7 rounded bg-[#221b17] hover:bg-[#2e2520] border border-[#3a2f29] text-[#f5f0eb] text-xs font-extrabold flex items-center justify-center transition cursor-pointer">
-                ‹
+            <!-- Menu Picker Dropdown (All screen sizes) -->
+            <div class="relative shrink-0">
+              <button id="site-btn-menu2-pick" type="button" title="Switch Templates 2 menu"
+                class="px-2.5 py-1 rounded-lg border border-[#3a2f29] bg-[#221b17] hover:bg-[#2e2520] text-[#f5f0eb] text-[11px] font-extrabold tracking-wide flex items-center gap-1.5 transition cursor-pointer max-w-[140px]">
+                <span id="site-menu2-pick-label" class="truncate">Main</span>
+                <span class="text-[9px] opacity-80 shrink-0">▾</span>
               </button>
-              <div id="site-templates2-menu-bar" class="site-menu-tabs flex-1 min-w-0 flex items-center gap-1.5 overflow-x-auto flex-nowrap scroll-smooth pb-0.5">
+              <div id="site-menu2-pick-dropdown" class="hidden absolute right-0 top-full mt-1.5 z-40 w-44 max-h-48 overflow-y-auto bg-[#0c0a09] border border-[#3a2f29] rounded-xl p-1.5 shadow-2xl space-y-1">
                 <!-- Populated dynamically -->
               </div>
-              <button id="site-btn-menu2-scroll-right" type="button" title="Scroll menus right"
-                class="hidden shrink-0 w-6 h-7 rounded bg-[#221b17] hover:bg-[#2e2520] border border-[#3a2f29] text-[#f5f0eb] text-xs font-extrabold flex items-center justify-center transition cursor-pointer">
-                ›
-              </button>
             </div>
+          </div>
+          <div class="flex-1 min-h-0 flex flex-col bg-[#14100e] border border-[#2b221e] rounded-xl overflow-hidden">
             <div id="site-templates2-list" class="flex-1 min-h-0 overflow-y-auto p-2.5 lg:p-3 flex flex-wrap gap-2 items-start content-start">
-              <!-- Populated dynamically -->
-            </div>
-          </div>
-        </div>
-
-        <!-- TEMPLATES 2 -->
-        <div class="h-[410px] flex flex-col bg-[#0c0a09] border border-[#2b221e] rounded-2xl p-4 shadow-xl shadow-black/40">
-          <div class="shrink-0 flex items-center justify-between mb-3 pb-2 border-b border-[#2b221e]">
-            <div class="flex items-center gap-2">
-              <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#b5a89e]">TEMPLATES 2</span>
-              <span id="site-templates2-count-badge" class="px-1.5 py-0.5 rounded bg-[#14100e] border border-[#2b221e] font-mono-num text-[10px] text-[#b5a89e]">0</span>
-            </div>
-            <span class="text-[10px] text-[#8a7c72]">Click to copy • Drag to reorder</span>
-          </div>
-          <div class="flex-1 min-h-0 flex flex-col bg-[#14100e] border border-[#2b221e] rounded-xl overflow-hidden">
-            <div class="shrink-0 px-2 py-2 bg-[#0c0a09] border-b border-[#2b221e] flex items-center gap-1.5">
-              <button id="site-btn-menu2-scroll-left" type="button" title="Scroll menus left"
-                class="hidden shrink-0 w-6 h-7 rounded bg-[#221b17] hover:bg-[#2e2520] border border-[#3a2f29] text-[#f5f0eb] text-xs font-extrabold flex items-center justify-center transition cursor-pointer">
-                ‹
-              </button>
-              <div id="site-templates2-menu-bar" class="site-menu-tabs flex-1 min-w-0 flex items-center gap-1.5 overflow-x-auto flex-nowrap scroll-smooth pb-0.5">
-                <!-- Populated dynamically -->
-              </div>
-              <button id="site-btn-menu2-scroll-right" type="button" title="Scroll menus right"
-                class="hidden shrink-0 w-6 h-7 rounded bg-[#221b17] hover:bg-[#2e2520] border border-[#3a2f29] text-[#f5f0eb] text-xs font-extrabold flex items-center justify-center transition cursor-pointer">
-                ›
-              </button>
-            </div>
-            <div id="site-templates2-list" class="flex-1 min-h-0 overflow-y-auto p-3 flex flex-wrap gap-2 items-start content-start">
               <!-- Populated dynamically -->
             </div>
           </div>
@@ -1159,7 +1106,7 @@
             </div>
             <!-- Choose Color for New Menu -->
             <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-              <span class="text-[10px] text-[#7d6f66]">Click a menu's color dot to change its color anytime</span>
+              <span class="text-[10px] text-[#7d6f66]">Click a menu's color dot to recolor • Click ✎ or double-click a menu to rename</span>
               <div class="flex items-center gap-1.5">
                 <span class="text-[11px] font-semibold text-[#b5a89e]">Choose Color:</span>
                 <div id="dashboard-new-menu-colors" class="flex items-center gap-1.5">
@@ -1426,7 +1373,7 @@
                     <span id="display-active-hour-tag" class="text-[9px] font-mono-num font-semibold w-text-muted absolute top-1 left-1.5">
                       00:00
                     </span>
-                    <span id="display-ticket-count" class="font-mono-num text-4xl font-extrabold w-text-primary leading-none mt-1">
+                    <span id="display-ticket-count" title="Double-click to edit ticket count manually" class="font-mono-num text-4xl font-extrabold w-text-primary leading-none mt-1 cursor-pointer select-none">
                       0
                     </span>
                     <div class="absolute bottom-1 right-2 flex items-baseline gap-1" title="Total Shift Tickets">
@@ -1795,16 +1742,13 @@
 
     function formatHourLabel(hour24, compact = false) {
       const h = ((hour24 % 24) + 24) % 24;
-      const nextH = (h + 1) % 24;
       const h12 = h % 12 || 12;
-      const nextH12 = nextH % 12 || 12;
       const ampm1 = h >= 12 ? 'PM' : 'AM';
-      const ampm2 = nextH >= 12 ? 'PM' : 'AM';
       const f24 = (n) => `${String(n).padStart(2, '0')}:00`;
       const f12 = (n, ap) => `${String(n).padStart(2, '0')}:00 ${ap}`;
 
-      if (compact) return `${f12(h12, ampm1)} - ${f12(nextH12, ampm2)}`;
-      return `${f12(h12, ampm1)} - ${f12(nextH12, ampm2)} (${f24(h)} - ${f24(nextH)})`;
+      if (compact) return `${f12(h12, ampm1)}`;
+      return `${f12(h12, ampm1)} (${f24(h)})`;
     }
 
     /********************************************************************
@@ -1944,6 +1888,7 @@
     let pipResizeObserver = null;
     let activeDashboardView = 'chooser';
     let ticketSyncTimeout = null;
+    let editingTicketHour = null;
 
     function getTicketsPayload() {
       return {
@@ -2674,7 +2619,10 @@
       inp.focus();
       inp.select();
 
+      let done = false;
       const commit = () => {
+        if (done) return;
+        done = true;
         const parsed = parseInt(inp.value, 10);
         if (!Number.isNaN(parsed)) {
           state.lunch.remainingMinutes = parsed;
@@ -2683,13 +2631,18 @@
           }
           saveState();
         }
+        inp.remove();
         renderBreakModule();
       };
 
       inp.addEventListener('blur', commit);
       inp.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') inp.blur();
-        if (e.key === 'Escape') renderBreakModule();
+        if (e.key === 'Escape') {
+          done = true;
+          inp.remove();
+          renderBreakModule();
+        }
       });
     }
 
@@ -2792,15 +2745,26 @@
       state.tickets.totalShiftCount = Object.values(counts).reduce((sum, v) => sum + (Number(v) || 0), 0);
     }
 
+    function toggleEditTicketHour(hour24) {
+      const parsed = parseInt(hour24, 10);
+      if (Number.isNaN(parsed)) return;
+      editingTicketHour = (editingTicketHour === parsed) ? null : parsed;
+      renderCounterModule();
+      renderHourlyTables();
+    }
+
     function incrementTicket() {
       const nowMs = getCorrectedNowMs();
       const parts = getCairoParts(nowMs);
-      const h = parts.hour24;
-      state.tickets.activeCairoHour = h;
+      const isEditing = editingTicketHour !== null;
+      const targetHour = isEditing ? editingTicketHour : parts.hour24;
+      if (!isEditing) state.tickets.activeCairoHour = targetHour;
       if (!state.tickets.hourlyCounts) state.tickets.hourlyCounts = {};
-      state.tickets.hourlyCounts[h] = (Number(state.tickets.hourlyCounts[h]) || 0) + 1;
-      state.tickets.currentHourCount = state.tickets.hourlyCounts[h];
-      state.tickets.lastReplyTimestamp = nowMs;
+      state.tickets.hourlyCounts[targetHour] = (Number(state.tickets.hourlyCounts[targetHour]) || 0) + 1;
+      state.tickets.currentHourCount = state.tickets.hourlyCounts[parts.hour24] || 0;
+      if (!isEditing) {
+        state.tickets.lastReplyTimestamp = nowMs;
+      }
       recalculateTotalTickets();
       saveState();
       syncTicketsToSupabase(false);
@@ -2811,17 +2775,70 @@
     function decrementTicket() {
       const nowMs = getCorrectedNowMs();
       const parts = getCairoParts(nowMs);
-      const h = parts.hour24;
-      state.tickets.activeCairoHour = h;
+      const isEditing = editingTicketHour !== null;
+      const targetHour = isEditing ? editingTicketHour : parts.hour24;
+      if (!isEditing) state.tickets.activeCairoHour = targetHour;
       if (!state.tickets.hourlyCounts) state.tickets.hourlyCounts = {};
-      const cur = Number(state.tickets.hourlyCounts[h]) || 0;
-      state.tickets.hourlyCounts[h] = Math.max(0, cur - 1);
-      state.tickets.currentHourCount = state.tickets.hourlyCounts[h];
+      const cur = Number(state.tickets.hourlyCounts[targetHour]) || 0;
+      state.tickets.hourlyCounts[targetHour] = Math.max(0, cur - 1);
+      state.tickets.currentHourCount = state.tickets.hourlyCounts[parts.hour24] || 0;
       recalculateTotalTickets();
       saveState();
       syncTicketsToSupabase(false);
       renderCounterModule();
       renderHourlyTables();
+    }
+
+    function startInlineTicketCountEdit(targetEl) {
+      const el = targetEl || getWidgetElement('display-ticket-count');
+      if (!el || el.querySelector('input')) return;
+      const doc = el.ownerDocument || document;
+      const nowMs = getCorrectedNowMs();
+      const parts = getCairoParts(nowMs);
+      const isEditing = editingTicketHour !== null;
+      const targetHour = isEditing ? editingTicketHour : parts.hour24;
+      const currentVal = (state.tickets.hourlyCounts && state.tickets.hourlyCounts[targetHour]) || 0;
+
+      const inp = doc.createElement('input');
+      inp.type = 'number';
+      inp.min = '0';
+      inp.value = String(currentVal);
+      const sizeCls = el.id === 'site-display-ticket-count' ? 'text-4xl w-24' : 'text-3xl w-20';
+      inp.className = `${sizeCls} bg-transparent text-center font-mono-num font-extrabold text-amber-400 border-b-2 border-amber-400/70 focus:outline-none leading-none`;
+      el.textContent = '';
+      el.appendChild(inp);
+      inp.focus();
+      inp.select();
+
+      let done = false;
+      const commit = () => {
+        if (done) return;
+        done = true;
+        const parsed = parseInt(inp.value, 10);
+        if (!Number.isNaN(parsed)) {
+          const safeVal = Math.max(0, parsed);
+          if (!isEditing) state.tickets.activeCairoHour = targetHour;
+          if (!state.tickets.hourlyCounts) state.tickets.hourlyCounts = {};
+          state.tickets.hourlyCounts[targetHour] = safeVal;
+          state.tickets.currentHourCount = state.tickets.hourlyCounts[parts.hour24] || 0;
+          recalculateTotalTickets();
+          saveState();
+          syncTicketsToSupabase(false);
+        }
+        inp.remove();
+        renderCounterModule();
+        renderHourlyTables();
+      };
+
+      inp.addEventListener('blur', commit);
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') inp.blur();
+        if (e.key === 'Escape') {
+          done = true;
+          inp.remove();
+          renderCounterModule();
+        }
+      });
     }
 
     function toggleHourlyDrawer(forceState) {
@@ -2857,11 +2874,15 @@
       const nowMs = getCorrectedNowMs();
       const parts = getCairoParts(nowMs);
       const activeHour = parts.hour24;
-      const curCount = (state.tickets.hourlyCounts && state.tickets.hourlyCounts[activeHour]) || 0;
-      state.tickets.currentHourCount = curCount;
+      const isEditing = editingTicketHour !== null;
+      const displayHour = isEditing ? editingTicketHour : activeHour;
+      const displayCount = (state.tickets.hourlyCounts && state.tickets.hourlyCounts[displayHour]) || 0;
+      state.tickets.currentHourCount = (state.tickets.hourlyCounts && state.tickets.hourlyCounts[activeHour]) || 0;
       recalculateTotalTickets();
 
-      const hourTag = `${String(activeHour).padStart(2, '0')}:00`;
+      const hourTag = isEditing
+        ? `EDIT ${String(displayHour).padStart(2, '0')}:00`
+        : `${String(displayHour).padStart(2, '0')}:00`;
       let lastReplyStr = '00:00';
       if (state.tickets.lastReplyTimestamp) {
         const diffSec = Math.floor(Math.max(0, nowMs - state.tickets.lastReplyTimestamp) / 1000);
@@ -2875,8 +2896,14 @@
         const cntEl = getEl(`${prefix}display-ticket-count`);
         const totEl = getEl(`${prefix}display-ticket-total`);
         const repEl = getEl(`${prefix}display-last-reply`);
-        if (tagEl) tagEl.textContent = hourTag;
-        if (cntEl) cntEl.textContent = String(curCount);
+        if (tagEl) {
+          tagEl.textContent = hourTag;
+          tagEl.classList.toggle('text-amber-400', isEditing);
+        }
+        if (cntEl && !cntEl.querySelector('input')) {
+          cntEl.textContent = String(displayCount);
+          cntEl.classList.toggle('text-amber-400', isEditing);
+        }
         if (totEl) totEl.textContent = String(state.tickets.totalShiftCount || 0);
         if (repEl) repEl.textContent = lastReplyStr;
       };
@@ -2897,19 +2924,33 @@
       if (tbody) {
         tbody.innerHTML = shiftHours.map(h => {
           const isCur = h === activeHour;
+          const isEd = editingTicketHour === h;
           const cnt = Number(counts[h]) || 0;
+          const rowCls = isEd ? 'bg-amber-500/15' : (isCur ? 'bg-emerald-500/15' : 'hover:bg-[#1a1512]');
+          const statusHtml = isEd
+            ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-400 border border-amber-500/40">Editing</span>'
+            : (isCur
+              ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">Active</span>'
+              : '');
+          const btnCls = isEd
+            ? 'px-2 py-0.5 rounded text-[10px] font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white transition cursor-pointer'
+            : 'px-2 py-0.5 rounded text-[10px] font-bold bg-[#221b17] hover:bg-[#2e2520] text-[#b5a89e] hover:text-[#f5f0eb] border border-[#3a2f29] transition cursor-pointer';
           return `
-            <tr class="${isCur ? 'bg-emerald-500/15' : 'hover:bg-[#1a1512]'}">
-              <td class="py-2 px-3.5 font-mono-num ${isCur ? 'text-emerald-400 font-bold' : 'text-[#f5f0eb]'}">${escapeHtml(formatHourLabel(h, false))}</td>
+            <tr class="${rowCls}">
+              <td class="py-2 px-3.5 font-mono-num ${isEd ? 'text-amber-400 font-bold' : (isCur ? 'text-emerald-400 font-bold' : 'text-[#f5f0eb]')}">${escapeHtml(formatHourLabel(h, false))}</td>
               <td class="py-2 px-3.5 text-center">
-                ${isCur
-                  ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">Active</span>'
-                  : '<span class="text-[10px] text-[#7d6f66]">—</span>'}
+                <div class="inline-flex items-center justify-center gap-2">
+                  ${statusHtml}
+                  <button type="button" data-edit-hour="${h}" class="btn-edit-hour ${btnCls}">${isEd ? 'Done' : 'Edit'}</button>
+                </div>
               </td>
-              <td class="py-2 px-3.5 text-right font-mono-num font-extrabold ${cnt > 0 ? 'text-[#f5f0eb]' : 'text-[#7d6f66]'}">${cnt}</td>
+              <td class="py-2 px-3.5 text-right font-mono-num font-extrabold ${isEd ? 'text-amber-400' : (cnt > 0 ? 'text-[#f5f0eb]' : 'text-[#7d6f66]')}">${cnt}</td>
             </tr>
           `;
         }).join('');
+        tbody.querySelectorAll('.btn-edit-hour').forEach(btn => {
+          btn.addEventListener('click', () => toggleEditTicketHour(btn.dataset.editHour));
+        });
       }
       if (totalEl) totalEl.textContent = String(state.tickets.totalShiftCount || 0);
 
@@ -2918,14 +2959,25 @@
       if (popupList) {
         popupList.innerHTML = shiftHours.map(h => {
           const isCur = h === activeHour;
+          const isEd = editingTicketHour === h;
           const cnt = Number(counts[h]) || 0;
+          const rowCls = isEd ? 'bg-amber-500/20 font-bold' : (isCur ? 'w-row-active font-bold' : '');
+          const btnCls = isEd
+            ? 'px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white transition cursor-pointer'
+            : 'px-1.5 py-0.5 rounded text-[9px] font-bold w-btn border transition cursor-pointer';
           return `
-            <div class="px-2.5 py-1.5 flex items-center justify-between ${isCur ? 'w-row-active font-bold' : ''}">
-              <span class="font-mono-num ${isCur ? 'text-emerald-400' : 'w-text-secondary'}">${escapeHtml(formatHourLabel(h, true))}</span>
-              <span class="font-mono-num font-extrabold ${isCur ? 'text-emerald-400' : 'w-text-primary'}">${cnt}</span>
+            <div class="px-2.5 py-1.5 grid grid-cols-3 items-center gap-1 ${rowCls}">
+              <span class="font-mono-num truncate ${isEd ? 'text-amber-400' : (isCur ? 'text-emerald-400' : 'w-text-secondary')}">${escapeHtml(formatHourLabel(h, true))}</span>
+              <div class="flex justify-center">
+                <button type="button" data-edit-hour="${h}" class="btn-edit-hour ${btnCls}">${isEd ? 'Done' : 'Edit'}</button>
+              </div>
+              <span class="text-right font-mono-num font-extrabold ${isEd ? 'text-amber-400' : (isCur ? 'text-emerald-400' : 'w-text-primary')}">${cnt}</span>
             </div>
           `;
         }).join('');
+        popupList.querySelectorAll('.btn-edit-hour').forEach(btn => {
+          btn.addEventListener('click', () => toggleEditTicketHour(btn.dataset.editHour));
+        });
       }
 
       // 3. Standalone Site Dashboard Hourly Drawer List
@@ -2933,14 +2985,25 @@
       if (siteList) {
         siteList.innerHTML = shiftHours.map(h => {
           const isCur = h === activeHour;
+          const isEd = editingTicketHour === h;
           const cnt = Number(counts[h]) || 0;
+          const rowCls = isEd ? 'bg-amber-500/20 font-bold' : (isCur ? 'bg-emerald-500/20 font-bold' : '');
+          const btnCls = isEd
+            ? 'px-2 py-0.5 rounded text-[10px] font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white transition cursor-pointer'
+            : 'px-2 py-0.5 rounded text-[10px] font-bold bg-[#221b17] hover:bg-[#2e2520] text-[#b5a89e] hover:text-[#f5f0eb] border border-[#3a2f29] transition cursor-pointer';
           return `
-            <div class="px-2.5 py-1.5 flex items-center justify-between ${isCur ? 'bg-emerald-500/20 font-bold' : ''}">
-              <span class="font-mono-num ${isCur ? 'text-emerald-400' : 'text-[#b5a89e]'}">${escapeHtml(formatHourLabel(h, true))}</span>
-              <span class="font-mono-num font-extrabold ${isCur ? 'text-emerald-400' : 'text-[#f5f0eb]'}">${cnt}</span>
+            <div class="px-2.5 py-1.5 grid grid-cols-3 items-center gap-2 ${rowCls}">
+              <span class="font-mono-num truncate ${isEd ? 'text-amber-400' : (isCur ? 'text-emerald-400' : 'text-[#b5a89e]')}">${escapeHtml(formatHourLabel(h, true))}</span>
+              <div class="flex justify-center">
+                <button type="button" data-edit-hour="${h}" class="btn-edit-hour ${btnCls}">${isEd ? 'Done' : 'Edit'}</button>
+              </div>
+              <span class="text-right font-mono-num font-extrabold ${isEd ? 'text-amber-400' : (isCur ? 'text-emerald-400' : 'text-[#f5f0eb]')}">${cnt}</span>
             </div>
           `;
         }).join('');
+        siteList.querySelectorAll('.btn-edit-hour').forEach(btn => {
+          btn.addEventListener('click', () => toggleEditTicketHour(btn.dataset.editHour));
+        });
       }
     }
 
@@ -3082,6 +3145,106 @@
       saveState();
       saveTemplates();
       renderTemplatesModule();
+    }
+
+    function renameTemplateMenu(oldName, rawNewName) {
+      if (!oldName || oldName.toLowerCase() === 'main') return false;
+      const newName = String(rawNewName || '').trim().slice(0, 24);
+      if (!newName || newName === oldName) return false;
+
+      const oldLower = oldName.toLowerCase();
+      const newLower = newName.toLowerCase();
+      if (newLower === 'main') return false;
+
+      const menus = getAllTemplateMenus();
+      const duplicate = menus.some(m => m.toLowerCase() === newLower && m.toLowerCase() !== oldLower);
+      if (duplicate) {
+        const feedback = document.getElementById('template-parse-feedback');
+        if (feedback) {
+          feedback.textContent = `A menu named "${newName}" already exists.`;
+          feedback.className = 'text-xs font-medium text-rose-400';
+          clearTimeout(feedback._timer);
+          feedback._timer = setTimeout(() => feedback.classList.add('hidden'), 3000);
+        }
+        return false;
+      }
+
+      // Update menu list order & name
+      state.templateMenus = menus.map(m => (m.toLowerCase() === oldLower ? newName : m));
+
+      // Update all templates belonging to this menu
+      templates.forEach(t => {
+        if (getTemplateMenuName(t).toLowerCase() === oldLower) {
+          t.menu = newName;
+        }
+      });
+
+      // Preserve menu color under new name
+      if (state.templateMenuColors) {
+        let movedColor = null;
+        Object.keys(state.templateMenuColors).forEach(k => {
+          if (k.toLowerCase() === oldLower) {
+            movedColor = state.templateMenuColors[k];
+            delete state.templateMenuColors[k];
+          }
+        });
+        if (movedColor) {
+          state.templateMenuColors[newName] = movedColor;
+        }
+      }
+
+      // Keep active menu pointers synced across Popup & Dashboards
+      if ((state.builderTemplateMenu || '').toLowerCase() === oldLower) state.builderTemplateMenu = newName;
+      if ((state.activeTemplateMenu || '').toLowerCase() === oldLower) state.activeTemplateMenu = newName;
+      if ((state.activeTemplateMenu2 || '').toLowerCase() === oldLower) state.activeTemplateMenu2 = newName;
+      if ((state.siteActiveTemplateMenu || '').toLowerCase() === oldLower) state.siteActiveTemplateMenu = newName;
+      if ((state.siteActiveTemplateMenu2 || '').toLowerCase() === oldLower) state.siteActiveTemplateMenu2 = newName;
+
+      saveState();
+      saveTemplates();
+      renderTemplatesModule();
+      return true;
+    }
+
+    function startInlineMenuRename(pillEl, menuName) {
+      if (!pillEl || !menuName || menuName.toLowerCase() === 'main') return;
+      const nameSpan = pillEl.querySelector('.dash-menu-select');
+      if (!nameSpan || nameSpan.querySelector('input')) return;
+
+      pillEl.draggable = false;
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.maxLength = 24;
+      inp.value = menuName;
+      inp.className = 'w-24 bg-[#0c0a09]/90 text-[#f5f0eb] border border-emerald-400 rounded px-1.5 py-0.5 text-xs font-bold focus:outline-none';
+      nameSpan.textContent = '';
+      nameSpan.appendChild(inp);
+      inp.focus();
+      inp.select();
+
+      inp.addEventListener('click', (e) => e.stopPropagation());
+      inp.addEventListener('mousedown', (e) => e.stopPropagation());
+
+      let done = false;
+      const commit = () => {
+        if (done) return;
+        done = true;
+        const val = inp.value;
+        inp.remove();
+        if (!renameTemplateMenu(menuName, val)) {
+          renderTemplatesModule();
+        }
+      };
+
+      inp.addEventListener('blur', commit);
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') inp.blur();
+        if (e.key === 'Escape') {
+          done = true;
+          inp.remove();
+          renderTemplatesModule();
+        }
+      });
     }
 
     function parseAndSaveBulkTemplates() {
@@ -3473,6 +3636,11 @@
             </div>
           ` : '';
 
+          const renameBtn = isMain ? '' : `
+            <button type="button" data-rename-menu="${escapeHtml(m)}" title="Rename menu"
+              class="dash-menu-rename text-[10px] opacity-70 hover:opacity-100 hover:text-amber-200 px-0.5 cursor-pointer">✎</button>
+          `;
+
           const delBtn = isMain ? '' : `
             <button type="button" data-del-menu="${escapeHtml(m)}" title="Delete menu and all templates inside it"
               class="dash-menu-del ml-0.5 text-[10px] opacity-70 hover:opacity-100 hover:text-rose-200 px-0.5 cursor-pointer">✕</button>
@@ -3486,8 +3654,9 @@
                 <button type="button" data-color-menu="${escapeHtml(m)}" title="Change menu color"
                   style="background-color:${hasColor ? colorObj.dot : '#6b7280'};"
                   class="dash-menu-color-btn w-2.5 h-2.5 rounded-full border border-white/60 shrink-0 cursor-pointer hover:scale-125 transition"></button>
-                <span class="dash-menu-select cursor-pointer">${escapeHtml(m)}</span>
+                <span class="dash-menu-select cursor-pointer" title="${isMain ? 'Default menu' : 'Double-click to rename'}">${escapeHtml(m)}</span>
                 <span class="font-mono-num text-[10px] opacity-80">${cnt}</span>
+                ${renameBtn}
                 ${delBtn}
               </div>
               ${colorPopover}
@@ -3499,10 +3668,26 @@
 
         dashMenusBar.querySelectorAll('.dash-menu-pill').forEach(pill => {
           pill.addEventListener('click', (e) => {
-            if (e.target.closest('.dash-menu-color-btn') || e.target.closest('.dash-menu-del')) return;
+            if (e.target.closest('.dash-menu-color-btn') || e.target.closest('.dash-menu-rename') || e.target.closest('.dash-menu-del') || e.target.closest('input')) return;
             state.builderTemplateMenu = pill.dataset.dashMenu;
             saveState();
             renderTemplatesModule();
+          });
+        });
+
+        dashMenusBar.querySelectorAll('.dash-menu-rename').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const pill = btn.closest('.dash-menu-pill');
+            startInlineMenuRename(pill, btn.dataset.renameMenu);
+          });
+        });
+
+        dashMenusBar.querySelectorAll('.dash-menu-select').forEach(span => {
+          span.addEventListener('dblclick', (e) => {
+            e.stopPropagation();
+            const pill = span.closest('.dash-menu-pill');
+            if (pill) startInlineMenuRename(pill, pill.dataset.dashMenu);
           });
         });
 
@@ -4571,6 +4756,7 @@
 
     function performShiftReset() {
       const parts = getCairoParts(getCorrectedNowMs());
+      editingTicketHour = null;
       state.lunch = {
         isRunning: false,
         startTimestamp: null,
@@ -4877,6 +5063,8 @@
       onClick('btn-ticket-minus', decrementTicket);
       onClick('btn-hourly-drawer', () => toggleHourlyDrawer());
       onClick('btn-hourly-drawer-close', () => toggleHourlyDrawer(false));
+      const ticketCountEl = document.getElementById('display-ticket-count');
+      if (ticketCountEl) ticketCountEl.addEventListener('dblclick', () => startInlineTicketCountEdit(ticketCountEl));
 
       // Standalone Site Dashboard Controls: Ticket Counter
       onClick('site-btn-ticket-plus', incrementTicket);
@@ -4884,6 +5072,8 @@
       onClick('site-btn-hourly-drawer', () => toggleSiteHourlyDrawer());
       onClick('site-btn-hourly-drawer-close', () => toggleSiteHourlyDrawer(false));
       onClick('site-btn-copy-excel', copyHourlyBreakdownForExcel);
+      const siteTicketCountEl = document.getElementById('site-display-ticket-count');
+      if (siteTicketCountEl) siteTicketCountEl.addEventListener('dblclick', () => startInlineTicketCountEdit(siteTicketCountEl));
 
       // Widget Controls: Templates Drawer & Horizontal Menu Scrolling
       onClick('btn-popup-templates-toggle', () => toggleTemplatesDrawer());
