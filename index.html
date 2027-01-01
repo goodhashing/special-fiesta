@@ -218,6 +218,22 @@
       border-color: #fbbf24 !important;
       color: #ffffff !important;
     }
+    @keyframes pulse-rose {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.55); }
+      50% { box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.18); }
+    }
+    .active-rush-btn {
+      animation: pulse-rose 1.4s infinite;
+      background-color: #e11d48 !important;
+      border-color: #fb7185 !important;
+      color: #ffffff !important;
+    }
+    .active-ticket-in-btn {
+      animation: pulse-amber 1.4s infinite;
+      background-color: #d97706 !important;
+      border-color: #fbbf24 !important;
+      color: #ffffff !important;
+    }
     .tpl-copied-flash {
       background-color: #059669 !important;
       border-color: #34d399 !important;
@@ -347,6 +363,15 @@
     }
     #widget-root.theme-white .hello-badge-no {
       color: #dc2626;
+    }
+
+    /* Fidget spinner dynamic deceleration animation */
+    @keyframes fidget-spin-7s {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(var(--fidget-deg, 3600deg)); }
+    }
+    .fidget-spinning {
+      animation: fidget-spin-7s 7s cubic-bezier(0.12, 0.8, 0.2, 1) forwards;
     }
   </style>
 </head>
@@ -570,72 +595,6 @@
   </header>
 
   <!-- =====================================================================
-       USER ACCOUNT TABLE BAR (Below Header — Popup Dashboard Original Layout)
-       ===================================================================== -->
-  <section id="user-account-table-section" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5">
-    <div class="bg-[#0c0a09] border border-[#2b221e] rounded-2xl overflow-hidden shadow-xl shadow-black/40">
-      <table class="w-full text-left border-collapse">
-        <thead>
-          <tr class="border-b border-[#2b221e] bg-[#14100e]">
-            <th colspan="2" class="px-4 py-2.5 text-xs sm:text-sm font-bold text-[#f5f0eb]">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="flex items-center gap-2">
-                  <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
-                  </svg>
-                  <span>make your own user to save your templates permanently:</span>
-                </span>
-                <span id="header-auth-status" class="hidden text-xs font-semibold"></span>
-              </div>
-              <p class="mt-1.5 text-[11px] sm:text-xs font-normal text-[#b5a89e] leading-relaxed">
-                Kindly create only one username. Make sure it is simple and unique, because you cannot recover it if you lose it. Any username not used for three weeks will be permanently deleted. Also saves your previous day counter until you reset shift.
-              </p>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr id="header-auth-bars" class="divide-y sm:divide-y-0 sm:divide-x divide-[#2b221e]">
-            <!-- Register Cell -->
-            <td class="block sm:table-cell p-3 sm:w-1/2">
-              <div class="flex items-center bg-[#14100e] border border-[#2b221e] focus-within:border-emerald-500 rounded-xl overflow-hidden">
-                <input id="input-header-register" type="text" maxlength="32" placeholder="Register new unique username..." autocomplete="off"
-                  class="flex-1 min-w-0 bg-transparent px-3 py-2 text-xs sm:text-sm font-mono-num text-[#f5f0eb] placeholder-[#7d6f66] focus:outline-none">
-                <button type="button" id="btn-header-register-submit" class="px-4 py-2 text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white transition cursor-pointer shrink-0">
-                  Register
-                </button>
-              </div>
-            </td>
-            <!-- Login Cell -->
-            <td class="block sm:table-cell p-3 sm:w-1/2">
-              <div class="flex items-center bg-[#14100e] border border-[#2b221e] focus-within:border-amber-500 rounded-xl overflow-hidden">
-                <input id="input-header-login" type="text" maxlength="32" placeholder="Login with existing username..." autocomplete="off"
-                  class="flex-1 min-w-0 bg-transparent px-3 py-2 text-xs sm:text-sm font-mono-num text-[#f5f0eb] placeholder-[#7d6f66] focus:outline-none">
-                <button type="button" id="btn-header-login-submit" class="px-4 py-2 text-xs font-extrabold bg-[#221b17] hover:bg-[#2e2520] text-[#f5f0eb] border-l border-[#2b221e] transition cursor-pointer shrink-0">
-                  Login
-                </button>
-              </div>
-            </td>
-          </tr>
-          <tr id="header-logged-in-bar" class="hidden">
-            <td colspan="2" class="px-4 py-3">
-              <div class="flex items-center justify-between gap-3">
-                <div class="flex items-center gap-2">
-                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.85)]"></span>
-                  <span class="text-xs text-[#b5a89e]">Signed in &amp; permanently syncing templates as:</span>
-                  <span id="header-user-label" class="text-xs sm:text-sm font-mono-num font-extrabold text-emerald-400">User</span>
-                </div>
-                <button type="button" id="btn-header-logout" class="px-3 py-1 rounded-lg text-xs font-bold bg-[#221b17] hover:bg-rose-600/80 text-[#b5a89e] hover:text-white border border-[#3a2f29] transition cursor-pointer">
-                  Logout
-                </button>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- =====================================================================
        STANDALONE SITE DASHBOARD VIEW (Desynced UI from Popup — Same Live Data)
        ===================================================================== -->
   <section id="site-dashboard-view" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5">
@@ -731,7 +690,7 @@
                   -
                 </button>
               </div>
-              <button id="site-btn-queue-change" type="button" title="Stop Ticket In timer & update HP Saver without counting a ticket" class="w-full py-1 px-2 rounded-lg bg-[#221b17] hover:bg-[#2e2520] border border-amber-500/40 text-amber-400 text-[10px] font-extrabold uppercase tracking-wider flex items-center justify-center transition active:scale-95 cursor-pointer">
+              <button id="site-btn-queue-change" type="button" title="Deduct Ticket In time from HP Saver without counting a ticket" class="w-full py-1 px-2 rounded-lg bg-[#221b17] hover:bg-[#2e2520] border border-amber-500/40 text-amber-400 text-[10px] font-extrabold uppercase tracking-wider flex items-center justify-center transition active:scale-95 cursor-pointer">
                 Queue Change
               </button>
               <button id="site-btn-hourly-drawer" type="button" class="w-full py-2 px-2 rounded-xl bg-[#221b17] hover:bg-[#2e2520] border border-[#3a2f29] text-[#f5f0eb] text-[11px] font-bold uppercase tracking-wider flex items-center justify-center transition cursor-pointer">
@@ -754,10 +713,15 @@
           </div>
 
           <div class="mt-3 pt-2.5 border-t border-[#2b221e] flex items-stretch gap-2">
-            <!-- Left: Bigger Ticket In button -->
-            <button id="site-btn-ticket-in" type="button" title="Start Ticket In timer" class="flex-1 min-w-[90px] px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/60 text-amber-400 text-xs sm:text-sm font-extrabold uppercase tracking-wider transition active:scale-95 cursor-pointer flex items-center justify-center whitespace-nowrap">
-              Ticket In
-            </button>
+            <!-- Left: Ticket In + Rush (equal size) -->
+            <div class="flex-1 grid grid-cols-2 gap-1.5 min-w-[116px]">
+              <button id="site-btn-ticket-in" type="button" title="Start Ticket In timer" class="px-2 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/60 text-amber-400 text-[11px] font-extrabold uppercase tracking-wider transition active:scale-95 cursor-pointer flex items-center justify-center whitespace-nowrap">
+                Ticket In
+              </button>
+              <button id="site-btn-rush" type="button" title="Rush mode: keep Ticket In running non-stop (restarts after + or Queue Change)" class="px-2 py-1.5 rounded-xl bg-[#221b17] hover:bg-[#2e2520] border border-[#3a2f29] text-[#f5f0eb] text-[11px] font-extrabold uppercase tracking-wider transition active:scale-95 cursor-pointer flex items-center justify-center whitespace-nowrap">
+                Rush
+              </button>
+            </div>
             <!-- Middle: Ticket In timer stacked above HP Saver -->
             <div class="flex flex-col gap-1 shrink-0 min-w-[82px]">
               <div id="site-display-ticket-in-timer" title="Active ticket elapsed time (MM:SS)" class="bg-[#14100e] border border-[#2b221e] rounded-lg px-2.5 py-1 text-center font-mono-num text-xs font-bold text-[#f5f0eb]">
@@ -938,323 +902,454 @@
 
   <!-- =====================================================================
        2-COLUMN MAIN LAYOUT (Hidden on entry until a dashboard is chosen)
-       Left Column: Dashboard Cards | Right Column: Sticky Live Popup Widget
+       Left Column: Control Panel (Compact Tabs Left + Fixed-Height Panel Right)
+       Right Column: Sticky Live Popup Widget
        ===================================================================== -->
   <main id="dashboard-main" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
     <!-- ===================================================================
-         LEFT COLUMN: DASHBOARD CARDS (8 of 12 cols on desktop)
+         LEFT COLUMN: CONTROL PANEL (8 of 12 cols on desktop)
+         Compact stacked tabs on the left, fixed-size content panel on the right
          =================================================================== -->
-    <div id="dashboard-content" class="lg:col-span-8 space-y-5">
+    <div id="dashboard-content" class="lg:col-span-8 bg-[#0c0a09] border border-[#2b221e] rounded-2xl shadow-2xl shadow-black/50 overflow-hidden flex flex-row h-[580px]">
 
-      <!-- CARD 1: SHOW/HIDE TOOLS + POPUP COLOR MODE -->
-      <section class="bg-[#0c0a09] border border-[#2b221e] rounded-2xl p-4 sm:p-5 shadow-xl shadow-black/40 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#2b221e]">
-          <h2 class="text-sm sm:text-base font-bold text-[#f5f0eb] flex items-center gap-2">
-            <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-            </svg>
-            Show/Hide Tools
-          </h2>
-
-          <!-- 3-Mode Popup Color Mode Selector -->
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="text-sm font-bold text-[#f5f0eb] mr-1">Popup Color Mode:</span>
-            <button type="button" id="btn-theme-dark" class="px-3 py-1 rounded-lg text-xs font-bold border transition flex items-center gap-1.5 cursor-pointer">
-              <span>Dark</span>
-            </button>
-            <button type="button" id="btn-theme-blue" class="px-3 py-1 rounded-lg text-xs font-bold border transition flex items-center gap-1.5 cursor-pointer">
-              <span>Blue</span>
-            </button>
-            <button type="button" id="btn-theme-white" class="px-3 py-1 rounded-lg text-xs font-bold border transition flex items-center gap-1.5 cursor-pointer">
-              <span>White</span>
-            </button>
-          </div>
+      <!-- COMPACT VERTICAL TAB RAIL (Stacked on the left) -->
+      <nav id="popup-dashboard-tabs" aria-label="Popup Control Panel Tabs" class="w-[118px] sm:w-[138px] shrink-0 bg-[#14100e] border-r border-[#2b221e] p-2 flex flex-col gap-1.5">
+        <div class="px-2 pt-1 pb-1.5 mb-0.5 border-b border-[#2b221e] text-[9px] font-extrabold uppercase tracking-widest text-[#7d6f66]">
+          Control Panel
         </div>
 
-        <!-- 7 Tool Toggle Rows -->
-        <div class="space-y-1.5">
+        <!-- Tab 1: Account & Shift Hours -->
+        <button type="button" data-dash-tab="account" id="btn-tab-account"
+          class="dash-tab-btn w-full text-left px-2.5 py-2 rounded-lg border transition flex items-center gap-2 cursor-pointer bg-emerald-500/15 border-emerald-500/60 text-[#f5f0eb]">
+          <svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+          </svg>
+          <span class="text-[11px] font-extrabold leading-tight truncate">Account</span>
+        </button>
 
-          <!-- 1. Time & Date (with Large / Wide / Small toggles on right) -->
-          <div class="grid grid-cols-1 sm:grid-cols-[175px_1fr_175px] items-center gap-2 px-3 py-2 rounded-xl bg-[#14100e] hover:bg-[#1a1512] border border-[#2b221e] transition">
-            <label for="chk-mod-clock" class="flex items-center gap-2.5 cursor-pointer select-none">
-              <input type="checkbox" id="chk-mod-clock" checked class="w-4 h-4 rounded accent-emerald-500 bg-[#0c0a09] border-[#2b221e] shrink-0 cursor-pointer">
-              <span class="text-xs font-bold text-[#f5f0eb]">Time &amp; Date</span>
-            </label>
-            <div class="text-xs text-[#b5a89e] sm:text-center">
-              Live Cairo clock &amp; date
-            </div>
-            <div class="flex items-center sm:justify-end gap-1">
-              <button type="button" id="btn-clock-large" class="px-2 py-1 rounded-md text-[11px] font-bold border transition cursor-pointer">
-                Large
-              </button>
-              <button type="button" id="btn-clock-wide" class="px-2 py-1 rounded-md text-[11px] font-bold border transition cursor-pointer">
-                Wide
-              </button>
-              <button type="button" id="btn-clock-small" class="px-2 py-1 rounded-md text-[11px] font-bold border transition cursor-pointer">
-                Small
-              </button>
-            </div>
-          </div>
+        <!-- Tab 2: Show / Hide Tools -->
+        <button type="button" data-dash-tab="tools" id="btn-tab-tools"
+          class="dash-tab-btn w-full text-left px-2.5 py-2 rounded-lg border transition flex items-center gap-2 cursor-pointer bg-transparent hover:bg-[#1c1613] border-transparent text-[#b5a89e]">
+          <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <span class="text-[11px] font-extrabold leading-tight truncate">Show / Hide</span>
+        </button>
 
-          <!-- 2. Lunch & M&C -->
-          <label class="grid grid-cols-1 sm:grid-cols-[175px_1fr_175px] items-center gap-2 px-3 py-2 rounded-xl bg-[#14100e] hover:bg-[#1a1512] border border-[#2b221e] cursor-pointer transition select-none">
-            <div class="flex items-center gap-2.5">
-              <input type="checkbox" id="chk-mod-breaks" checked class="w-4 h-4 rounded accent-emerald-500 bg-[#0c0a09] border-[#2b221e] shrink-0 cursor-pointer">
-              <span class="text-xs font-bold text-[#f5f0eb]">Lunch &amp; M&amp;C</span>
-            </div>
-            <div class="text-xs text-[#b5a89e] sm:text-center">
-              Break timers &amp; remaining lunch minutes
-            </div>
-            <div class="hidden sm:block"></div>
-          </label>
+        <!-- Tab 3: Templates -->
+        <button type="button" data-dash-tab="templates" id="btn-tab-templates"
+          class="dash-tab-btn w-full text-left px-2.5 py-2 rounded-lg border transition flex items-center gap-2 cursor-pointer bg-transparent hover:bg-[#1c1613] border-transparent text-[#b5a89e]">
+          <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+          </svg>
+          <span class="text-[11px] font-extrabold leading-tight truncate">Templates</span>
+        </button>
 
-          <!-- 3. Ticket Counter (+ Classic Counter toggle next to it) -->
-          <div class="grid grid-cols-1 sm:grid-cols-[175px_1fr_175px] items-center gap-2 px-3 py-2 rounded-xl bg-[#14100e] hover:bg-[#1a1512] border border-[#2b221e] transition select-none">
-            <label for="chk-mod-counter" class="flex items-center gap-2.5 cursor-pointer">
-              <input type="checkbox" id="chk-mod-counter" checked class="w-4 h-4 rounded accent-emerald-500 bg-[#0c0a09] border-[#2b221e] shrink-0 cursor-pointer">
-              <span class="text-xs font-bold text-[#f5f0eb]">Ticket Counter</span>
-            </label>
-            <div class="text-xs text-[#b5a89e] sm:text-center">
-              Hourly &amp; shift counter + last reply timer
-            </div>
-            <label for="chk-mod-counter-classic" class="flex items-center sm:justify-end gap-2 cursor-pointer" title="Swap main counter with the classic counter">
-              <input type="checkbox" id="chk-mod-counter-classic" class="w-3.5 h-3.5 rounded accent-amber-500 bg-[#0c0a09] border-[#2b221e] shrink-0 cursor-pointer">
-              <span class="text-[11px] font-bold text-[#b5a89e]">Classic Counter</span>
-            </label>
-          </div>
+        <!-- Tab 4: Shift Hour Breakdown & Logs -->
+        <button type="button" data-dash-tab="breakdown" id="btn-tab-breakdown"
+          class="dash-tab-btn w-full text-left px-2.5 py-2 rounded-lg border transition flex items-center gap-2 cursor-pointer bg-transparent hover:bg-[#1c1613] border-transparent text-[#b5a89e]">
+          <svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+          </svg>
+          <span class="text-[11px] font-extrabold leading-tight truncate">Hours &amp; Logs</span>
+        </button>
+      </nav>
 
-          <!-- 4. Quick-Copy Templates -->
-          <label class="grid grid-cols-1 sm:grid-cols-[175px_1fr_175px] items-center gap-2 px-3 py-2 rounded-xl bg-[#14100e] hover:bg-[#1a1512] border border-[#2b221e] cursor-pointer transition select-none">
-            <div class="flex items-center gap-2.5">
-              <input type="checkbox" id="chk-mod-templates" checked class="w-4 h-4 rounded accent-emerald-500 bg-[#0c0a09] border-[#2b221e] shrink-0 cursor-pointer">
-              <span class="text-xs font-bold text-[#f5f0eb]">Quick-Copy Templates</span>
-            </div>
-            <div class="text-xs text-[#b5a89e] sm:text-center">
-              Expandable template copy buttons
-            </div>
-            <div class="hidden sm:block"></div>
-          </label>
+      <!-- FIXED-SIZE RIGHT CONTENT PANEL -->
+      <div class="flex-1 min-w-0 h-full overflow-y-auto p-4 sm:p-5 bg-[#0c0a09]">
 
-          <!-- 4b. Quick-Copy Templates 2 (DISABLED BY DEFAULT) -->
-          <label class="grid grid-cols-1 sm:grid-cols-[175px_1fr_175px] items-center gap-2 px-3 py-2 rounded-xl bg-[#14100e] hover:bg-[#1a1512] border border-[#2b221e] cursor-pointer transition select-none">
-            <div class="flex items-center gap-2.5">
-              <input type="checkbox" id="chk-mod-templates2" class="w-4 h-4 rounded accent-emerald-500 bg-[#0c0a09] border-[#2b221e] shrink-0 cursor-pointer">
-              <span class="text-xs font-bold text-[#f5f0eb]">Quick-Copy Templates 2</span>
+        <!-- ===============================================================
+             TAB 1: LOGIN / REGISTER + SET SHIFT HOURS
+             =============================================================== -->
+        <div id="tab-panel-account" class="dash-tab-panel space-y-4">
+          <!-- Login / Register Card -->
+          <section class="bg-[#14100e]/60 border border-[#2b221e] rounded-xl overflow-hidden">
+            <div class="px-4 py-3 border-b border-[#2b221e] bg-[#14100e]">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-xs sm:text-sm font-bold text-[#f5f0eb] flex items-center gap-2">
+                  <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                  </svg>
+                  <span>Make your own user to save your templates permanently</span>
+                </h2>
+                <span id="header-auth-status" class="hidden text-xs font-semibold"></span>
+              </div>
+              <p class="mt-1.5 text-[11px] sm:text-xs font-normal text-[#b5a89e] leading-relaxed">
+                Kindly create only one username. Make sure it is simple and unique, because you cannot recover it if you lose it. Any username not used for three weeks will be permanently deleted. Also saves your previous day counter until you reset shift.
+              </p>
             </div>
-            <div class="text-xs text-[#b5a89e] sm:text-center">
-              Second template box below Templates
-            </div>
-            <div class="hidden sm:block"></div>
-          </label>
-
-          <!-- 5. Temporary Notes (ENABLED BY DEFAULT) -->
-          <label class="grid grid-cols-1 sm:grid-cols-[175px_1fr_175px] items-center gap-2 px-3 py-2 rounded-xl bg-[#14100e] hover:bg-[#1a1512] border border-[#2b221e] cursor-pointer transition select-none">
-            <div class="flex items-center gap-2.5">
-              <input type="checkbox" id="chk-mod-notes" checked class="w-4 h-4 rounded accent-emerald-500 bg-[#0c0a09] border-[#2b221e] shrink-0 cursor-pointer">
-              <span class="text-xs font-bold text-[#f5f0eb]">Temporary Notes</span>
-            </div>
-            <div class="text-xs text-[#b5a89e] sm:text-center">
-              Notes
-            </div>
-            <div class="hidden sm:block"></div>
-          </label>
-
-          <!-- 6. Say Hello? -->
-          <label class="grid grid-cols-1 sm:grid-cols-[175px_1fr_175px] items-center gap-2 px-3 py-2 rounded-xl bg-[#14100e] hover:bg-[#1a1512] border border-[#2b221e] cursor-pointer transition select-none">
-            <div class="flex items-center gap-2.5">
-              <input type="checkbox" id="chk-mod-hello" checked class="w-4 h-4 rounded accent-emerald-500 bg-[#0c0a09] border-[#2b221e] shrink-0 cursor-pointer">
-              <span class="text-xs font-bold text-[#f5f0eb]">Say Hello?</span>
-            </div>
-            <div class="text-xs text-[#b5a89e] sm:text-center">
-              New day greeting checker by member timezone
-            </div>
-            <div class="hidden sm:block"></div>
-          </label>
-
-          <!-- 7. Stopwatch -->
-          <label class="grid grid-cols-1 sm:grid-cols-[175px_1fr_175px] items-center gap-2 px-3 py-2 rounded-xl bg-[#14100e] hover:bg-[#1a1512] border border-[#2b221e] cursor-pointer transition select-none">
-            <div class="flex items-center gap-2.5">
-              <input type="checkbox" id="chk-mod-stopwatch" checked class="w-4 h-4 rounded accent-emerald-500 bg-[#0c0a09] border-[#2b221e] shrink-0 cursor-pointer">
-              <span class="text-xs font-bold text-[#f5f0eb]">Stopwatch</span>
-            </div>
-            <div class="text-xs text-[#b5a89e] sm:text-center">
-              Ticket open stopwatch
-            </div>
-            <div class="hidden sm:block"></div>
-          </label>
-
-        </div>
-      </section>
-
-      <!-- CARD 2: COMPACT SHIFT HOURS CONFIGURATION -->
-      <section class="bg-[#0c0a09] border border-[#2b221e] rounded-2xl px-4 py-3.5 shadow-xl shadow-black/40">
-        <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
-          <h2 class="text-sm font-bold text-[#f5f0eb] flex items-center gap-1.5 shrink-0 mr-1">
-            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-            </svg>
-            Shift Hours Configuration
-          </h2>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 flex-1">
-            <div class="flex items-center gap-2 bg-[#14100e] px-2.5 py-1.5 rounded-xl border border-[#2b221e]">
-              <label for="select-shift-start" class="text-[11px] font-semibold text-amber-400 shrink-0">Start Shift</label>
-              <select id="select-shift-start" class="w-full bg-[#0c0a09] border border-[#2b221e] rounded-lg px-2 py-1 text-xs font-mono-num text-[#f5f0eb] focus:outline-none focus:border-amber-500">
-                <!-- Populated by JS -->
-              </select>
-            </div>
-            <div class="flex items-center gap-2 bg-[#14100e] px-2.5 py-1.5 rounded-xl border border-[#2b221e]">
-              <label for="select-shift-end" class="text-[11px] font-semibold text-emerald-400 shrink-0">End Shift</label>
-              <select id="select-shift-end" class="w-full bg-[#0c0a09] border border-[#2b221e] rounded-lg px-2 py-1 text-xs font-mono-num text-[#f5f0eb] focus:outline-none focus:border-amber-500">
-                <!-- Populated by JS -->
-              </select>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- CARD 3: QUICK-COPY TEMPLATES BUILDER -->
-      <section class="bg-[#0c0a09] border border-[#2b221e] rounded-2xl p-4 sm:p-5 shadow-xl shadow-black/40 space-y-4">
-        <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[#2b221e]">
-          <div>
-            <h2 class="text-sm sm:text-base font-bold text-[#f5f0eb] flex items-center gap-2">
-              <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
-              </svg>
-              Quick-Copy Templates Builder
-            </h2>
-            <p class="text-xs text-[#b5a89e] mt-0.5">
-              Type <code class="text-emerald-300 font-mono-num bg-[#14100e] px-1.5 py-0.5 rounded border border-[#2b221e]">"Button Title"</code> followed by your reply text to quickly copy your own rephrases or anything you need instantly.
-            </p>
-          </div>
-
-          <!-- Supabase Username Account Bar (No Password) -->
-          <div class="flex items-center gap-1.5 bg-[#14100e] border border-[#2b221e] rounded-xl px-2.5 py-1.5">
-            <span id="tpl-account-status-dot" class="w-2 h-2 rounded-full bg-neutral-500 shrink-0"></span>
-            <span id="tpl-account-label" class="text-[11px] font-bold text-[#b5a89e]">Not signed in (Local only)</span>
-            <button type="button" id="btn-open-auth-modal" class="ml-1 px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white transition cursor-pointer">
-              Login / Register
-            </button>
-            <button type="button" id="btn-logout-user" class="hidden ml-1 px-2 py-1 rounded-lg text-[11px] font-bold bg-[#221b17] hover:bg-rose-600/80 text-[#b5a89e] hover:text-white border border-[#3a2f29] transition cursor-pointer">
-              Logout
-            </button>
-          </div>
-        </div>
-
-        <div class="space-y-2.5">
-          <!-- Template Menus Selector & Creator -->
-          <div class="bg-[#14100e] border border-[#2b221e] rounded-xl p-2.5 space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-[#b5a89e]">Template Menus</span>
-              <div class="flex items-center bg-[#0c0a09] border border-[#2b221e] focus-within:border-emerald-500 rounded-lg overflow-hidden">
-                <input id="input-new-template-menu" type="text" maxlength="24" placeholder="New menu name..." autocomplete="off"
-                  class="w-36 sm:w-44 bg-transparent px-2.5 py-1 text-xs text-[#f5f0eb] placeholder-[#7d6f66] focus:outline-none">
-                <button type="button" id="btn-add-template-menu" class="px-2.5 py-1 text-[11px] font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white transition cursor-pointer shrink-0">
-                  + Add Menu
+            <div class="p-3.5">
+              <div id="header-auth-bars" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="flex items-center bg-[#0c0a09] border border-[#2b221e] focus-within:border-emerald-500 rounded-xl overflow-hidden">
+                  <input id="input-header-register" type="text" maxlength="32" placeholder="Register new unique username..." autocomplete="off"
+                    class="flex-1 min-w-0 bg-transparent px-3 py-2 text-xs font-mono-num text-[#f5f0eb] placeholder-[#7d6f66] focus:outline-none">
+                  <button type="button" id="btn-header-register-submit" class="px-3 py-2 text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white transition cursor-pointer shrink-0">
+                    Register
+                  </button>
+                </div>
+                <div class="flex items-center bg-[#0c0a09] border border-[#2b221e] focus-within:border-amber-500 rounded-xl overflow-hidden">
+                  <input id="input-header-login" type="text" maxlength="32" placeholder="Login with existing username..." autocomplete="off"
+                    class="flex-1 min-w-0 bg-transparent px-3 py-2 text-xs font-mono-num text-[#f5f0eb] placeholder-[#7d6f66] focus:outline-none">
+                  <button type="button" id="btn-header-login-submit" class="px-3 py-2 text-xs font-extrabold bg-[#221b17] hover:bg-[#2e2520] text-[#f5f0eb] border-l border-[#2b221e] transition cursor-pointer shrink-0">
+                    Login
+                  </button>
+                </div>
+              </div>
+              <div id="header-logged-in-bar" class="hidden flex flex-wrap items-center justify-between gap-3 bg-[#0c0a09] border border-[#2b221e] rounded-xl px-3.5 py-2.5">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.85)] shrink-0"></span>
+                  <span class="text-xs text-[#b5a89e]">Signed in &amp; permanently syncing templates as:</span>
+                  <span id="header-user-label" class="text-xs sm:text-sm font-mono-num font-extrabold text-emerald-400 truncate">User</span>
+                </div>
+                <button type="button" id="btn-header-logout" class="px-3 py-1 rounded-lg text-xs font-bold bg-[#221b17] hover:bg-rose-600/80 text-[#b5a89e] hover:text-white border border-[#3a2f29] transition cursor-pointer shrink-0">
+                  Logout
                 </button>
               </div>
             </div>
-            <!-- Choose Color for New Menu -->
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-              <span class="text-[10px] text-[#7d6f66]">Click a menu's color dot to recolor • Click ✎ or double-click a menu to rename</span>
-              <div class="flex items-center gap-1.5">
-                <span class="text-[11px] font-semibold text-[#b5a89e]">Choose Color:</span>
-                <div id="dashboard-new-menu-colors" class="flex items-center gap-1.5">
+          </section>
+
+          <!-- Set Shift Hours Card -->
+          <section class="bg-[#14100e]/60 border border-[#2b221e] rounded-xl p-4 space-y-3">
+            <div class="pb-2.5 border-b border-[#2b221e]">
+              <h2 class="text-xs sm:text-sm font-bold text-[#f5f0eb] flex items-center gap-2">
+                <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                Set Shift Hours (Cairo Time)
+              </h2>
+              <p class="text-[11px] text-[#b5a89e] mt-0.5">
+                Choose your shift start and end hours to build your hourly ticket breakdown table.
+              </p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="flex items-center gap-2.5 bg-[#0c0a09] px-3 py-2 rounded-xl border border-[#2b221e]">
+                <label for="select-shift-start" class="text-xs font-bold text-amber-400 shrink-0 w-16">Start Shift</label>
+                <select id="select-shift-start" class="w-full bg-[#14100e] border border-[#2b221e] rounded-lg px-2 py-1 text-xs font-mono-num text-[#f5f0eb] focus:outline-none focus:border-amber-500">
+                  <!-- Populated by JS -->
+                </select>
+              </div>
+              <div class="flex items-center gap-2.5 bg-[#0c0a09] px-3 py-2 rounded-xl border border-[#2b221e]">
+                <label for="select-shift-end" class="text-xs font-bold text-emerald-400 shrink-0 w-16">End Shift</label>
+                <select id="select-shift-end" class="w-full bg-[#14100e] border border-[#2b221e] rounded-lg px-2 py-1 text-xs font-mono-num text-[#f5f0eb] focus:outline-none focus:border-amber-500">
+                  <!-- Populated by JS -->
+                </select>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ===============================================================
+             TAB 2: SHOW/HIDE TOOLS + POPUP COLOR MODE
+             =============================================================== -->
+        <div id="tab-panel-tools" class="dash-tab-panel hidden">
+          <section class="space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#2b221e]">
+              <h2 class="text-xs sm:text-sm font-bold text-[#f5f0eb] flex items-center gap-2">
+                <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                Show/Hide Tools
+              </h2>
+
+              <!-- 3-Mode Popup Color Mode Selector -->
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[11px] font-bold text-[#b5a89e] mr-1">Color Mode:</span>
+                <button type="button" id="btn-theme-dark" class="px-2.5 py-1 rounded-lg text-xs font-bold border transition flex items-center gap-1.5 cursor-pointer">
+                  <span>Dark</span>
+                </button>
+                <button type="button" id="btn-theme-blue" class="px-2.5 py-1 rounded-lg text-xs font-bold border transition flex items-center gap-1.5 cursor-pointer">
+                  <span>Blue</span>
+                </button>
+                <button type="button" id="btn-theme-white" class="px-2.5 py-1 rounded-lg text-xs font-bold border transition flex items-center gap-1.5 cursor-pointer">
+                  <span>White</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Tool Toggle Rows -->
+            <div class="space-y-1.5">
+
+              <!-- 1. Time & Date (with Large / Wide / Small toggles on right) -->
+              <div class="grid grid-cols-1 sm:grid-cols-[145px_1fr_145px] items-center gap-2 px-3 py-1.5 rounded-xl bg-[#14100e] hover:bg-[#1a1512] border border-[#2b221e] transition">
+                <label for="chk-mod-clock" class="flex items-center gap-2 cursor-pointer select-none">
+                  <input type="checkbox" id="chk-mod-clock" checked class="w-4 h-4 rounded accent-emerald-500 bg-[#0c0a09] border-[#2b221e] shrink-0 cursor-pointer">
+                  <span class="text-xs font-bold text-[#f5f0eb]">Time &amp; Date</span>
+                </label>
+                <div class="text-[11px] text-[#b5a89e] sm:text-center">
+                  Live Cairo clock &amp; date
+                </div>
+                <div class="flex items-center sm:justify-end gap-1">
+                  <button type="button" id="btn-clock-large" class="px-2 py-0.5 rounded-md text-[10px] font-bold border transition cursor-pointer">
+                    Large
+                  </button>
+                  <button type="button" id="btn-clock-wide" class="px-2 py-0.5 rounded-md text-[10px] font-bold border transition cursor-pointer">
+                    Wide
+                  </button>
+                  <button type="button" id="btn-clock-small" class="px-2 py-0.5 rounded-md text-[10px] font-bold border transition cursor-pointer">
+                    Small
+                  </button>
+                </div>
+              </div>
+
+              <!-- 2. Lunch & M&C -->
+              <label class="grid grid-cols-1 sm:grid-cols-[145px_1fr_145px] items-center gap-2 px-3 py-1.5 rounded-xl bg-[#14100e] hover:bg-[#1a1512] border border-[#2b221e] cursor-pointer transition select-none">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" id="chk-mod-breaks" checked class="w-4 h-4 rounded accent-emerald-500 bg-[#0c0a09] border-[#2b221e] shrink-0 cursor-pointer">
+                  <span class="text-xs font-bold text-[#f5f0eb]">Lunch &amp; M&amp;C</span>
+                </div>
+                <div class="text-[11px] text-[#b5a89e] sm:text-center">
+                  Break timers &amp; remaining lunch minutes
+                </div>
+                <div class="hidden sm:block"></div>
+              </label>
+
+              <!-- 3. Ticket Counter (+ Classic Counter toggle next to it) -->
+              <div class="grid grid-cols-1 sm:grid-cols-[145px_1fr_145px] items-center gap-2 px-3 py-1.5 rounded-xl bg-[#14100e] hover:bg-[#1a1512] border border-[#2b221e] transition select-none">
+                <label for="chk-mod-counter" class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" id="chk-mod-counter" checked class="w-4 h-4 rounded accent-emerald-500 bg-[#0c0a09] border-[#2b221e] shrink-0 cursor-pointer">
+                  <span class="text-xs font-bold text-[#f5f0eb]">Ticket Counter</span>
+                </label>
+                <div class="text-[11px] text-[#b5a89e] sm:text-center">
+                  Hourly &amp; shift counter + last reply
+                </div>
+                <label for="chk-mod-counter-classic" class="flex items-center sm:justify-end gap-1.5 cursor-pointer" title="Swap main counter with the classic counter">
+                  <input type="checkbox" id="chk-mod-counter-classic" class="w-3.5 h-3.5 rounded accent-amber-500 bg-[#0c0a09] border-[#2b221e] shrink-0 cursor-pointer">
+                  <span class="text-[11px] font-bold text-[#b5a89e]">Classic Counter</span>
+                </label>
+              </div>
+
+              <!-- 4. Quick-Copy Templates -->
+              <label class="grid grid-cols-1 sm:grid-cols-[145px_1fr_145px] items-center gap-2 px-3 py-1.5 rounded-xl bg-[#14100e] hover:bg-[#1a1512] border border-[#2b221e] cursor-pointer transition select-none">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" id="chk-mod-templates" checked class="w-4 h-4 rounded accent-emerald-500 bg-[#0c0a09] border-[#2b221e] shrink-0 cursor-pointer">
+                  <span class="text-xs font-bold text-[#f5f0eb]">Templates</span>
+                </div>
+                <div class="text-[11px] text-[#b5a89e] sm:text-center">
+                  Expandable template copy buttons
+                </div>
+                <div class="hidden sm:block"></div>
+              </label>
+
+              <!-- 4b. Quick-Copy Templates 2 (DISABLED BY DEFAULT) -->
+              <label class="grid grid-cols-1 sm:grid-cols-[145px_1fr_145px] items-center gap-2 px-3 py-1.5 rounded-xl bg-[#14100e] hover:bg-[#1a1512] border border-[#2b221e] cursor-pointer transition select-none">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" id="chk-mod-templates2" class="w-4 h-4 rounded accent-emerald-500 bg-[#0c0a09] border-[#2b221e] shrink-0 cursor-pointer">
+                  <span class="text-xs font-bold text-[#f5f0eb]">Templates 2</span>
+                </div>
+                <div class="text-[11px] text-[#b5a89e] sm:text-center">
+                  Second template box below Templates
+                </div>
+                <div class="hidden sm:block"></div>
+              </label>
+
+              <!-- 5. Temporary Notes (ENABLED BY DEFAULT) -->
+              <label class="grid grid-cols-1 sm:grid-cols-[145px_1fr_145px] items-center gap-2 px-3 py-1.5 rounded-xl bg-[#14100e] hover:bg-[#1a1512] border border-[#2b221e] cursor-pointer transition select-none">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" id="chk-mod-notes" checked class="w-4 h-4 rounded accent-emerald-500 bg-[#0c0a09] border-[#2b221e] shrink-0 cursor-pointer">
+                  <span class="text-xs font-bold text-[#f5f0eb]">Temporary Notes</span>
+                </div>
+                <div class="text-[11px] text-[#b5a89e] sm:text-center">
+                  Quick scratchpad notes
+                </div>
+                <div class="hidden sm:block"></div>
+              </label>
+
+              <!-- 6. Say Hello? -->
+              <label class="grid grid-cols-1 sm:grid-cols-[145px_1fr_145px] items-center gap-2 px-3 py-1.5 rounded-xl bg-[#14100e] hover:bg-[#1a1512] border border-[#2b221e] cursor-pointer transition select-none">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" id="chk-mod-hello" checked class="w-4 h-4 rounded accent-emerald-500 bg-[#0c0a09] border-[#2b221e] shrink-0 cursor-pointer">
+                  <span class="text-xs font-bold text-[#f5f0eb]">Say Hello?</span>
+                </div>
+                <div class="text-[11px] text-[#b5a89e] sm:text-center">
+                  New day greeting checker by timezone
+                </div>
+                <div class="hidden sm:block"></div>
+              </label>
+
+              <!-- 7. Stopwatch -->
+              <label class="grid grid-cols-1 sm:grid-cols-[145px_1fr_145px] items-center gap-2 px-3 py-1.5 rounded-xl bg-[#14100e] hover:bg-[#1a1512] border border-[#2b221e] cursor-pointer transition select-none">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" id="chk-mod-stopwatch" checked class="w-4 h-4 rounded accent-emerald-500 bg-[#0c0a09] border-[#2b221e] shrink-0 cursor-pointer">
+                  <span class="text-xs font-bold text-[#f5f0eb]">Stopwatch</span>
+                </div>
+                <div class="text-[11px] text-[#b5a89e] sm:text-center">
+                  Ticket open stopwatch
+                </div>
+                <div class="hidden sm:block"></div>
+              </label>
+
+              <!-- 8. Fidget Spinner (+ customizable duration in seconds) -->
+              <div class="grid grid-cols-1 sm:grid-cols-[145px_1fr_145px] items-center gap-2 px-3 py-1.5 rounded-xl bg-[#14100e] hover:bg-[#1a1512] border border-[#2b221e] transition select-none">
+                <label for="chk-mod-fidget" class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" id="chk-mod-fidget" checked class="w-4 h-4 rounded accent-emerald-500 bg-[#0c0a09] border-[#2b221e] shrink-0 cursor-pointer">
+                  <span class="text-xs font-bold text-[#f5f0eb]">Fidget Spinner</span>
+                </label>
+                <div class="text-[11px] text-[#b5a89e] sm:text-center">
+                  Show/hide fidget button in counter
+                </div>
+                <div class="flex items-center sm:justify-end gap-1.5">
+                  <label for="input-fidget-seconds" class="text-[11px] font-bold text-[#b5a89e]">Sec:</label>
+                  <input id="input-fidget-seconds" type="number" min="1" max="120" value="7"
+                    class="w-14 bg-[#0c0a09] border border-[#2b221e] focus:border-amber-500 rounded-md px-2 py-0.5 text-center text-xs font-mono-num font-bold text-[#f5f0eb] focus:outline-none">
+                </div>
+              </div>
+
+            </div>
+          </section>
+        </div>
+
+        <!-- ===============================================================
+             TAB 3: QUICK-COPY TEMPLATES BUILDER
+             =============================================================== -->
+        <div id="tab-panel-templates" class="dash-tab-panel hidden">
+          <section class="space-y-3.5">
+            <div class="flex flex-wrap items-start justify-between gap-2 pb-2.5 border-b border-[#2b221e]">
+              <div>
+                <h2 class="text-xs sm:text-sm font-bold text-[#f5f0eb] flex items-center gap-2">
+                  <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                  </svg>
+                  Quick-Copy Templates Builder
+                </h2>
+                <p class="text-[11px] text-[#b5a89e] mt-0.5">
+                  Type <code class="text-emerald-300 font-mono-num bg-[#14100e] px-1 py-0.5 rounded border border-[#2b221e]">"Button Title"</code> followed by your reply text.
+                </p>
+              </div>
+
+              <!-- Supabase Username Account Bar (No Password) -->
+              <div class="flex items-center gap-1.5 bg-[#14100e] border border-[#2b221e] rounded-xl px-2 py-1">
+                <span id="tpl-account-status-dot" class="w-2 h-2 rounded-full bg-neutral-500 shrink-0"></span>
+                <span id="tpl-account-label" class="text-[10px] font-bold text-[#b5a89e]">Not signed in</span>
+                <button type="button" id="btn-open-auth-modal" class="ml-1 px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white transition cursor-pointer">
+                  Login / Register
+                </button>
+                <button type="button" id="btn-logout-user" class="hidden ml-1 px-2 py-0.5 rounded-lg text-[10px] font-bold bg-[#221b17] hover:bg-rose-600/80 text-[#b5a89e] hover:text-white border border-[#3a2f29] transition cursor-pointer">
+                  Logout
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <!-- Template Menus Selector & Creator -->
+              <div class="bg-[#14100e] border border-[#2b221e] rounded-xl p-2.5 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-[#b5a89e]">Template Menus</span>
+                  <div class="flex items-center bg-[#0c0a09] border border-[#2b221e] focus-within:border-emerald-500 rounded-lg overflow-hidden">
+                    <input id="input-new-template-menu" type="text" maxlength="24" placeholder="New menu name..." autocomplete="off"
+                      class="w-32 sm:w-40 bg-transparent px-2.5 py-1 text-xs text-[#f5f0eb] placeholder-[#7d6f66] focus:outline-none">
+                    <button type="button" id="btn-add-template-menu" class="px-2.5 py-1 text-[11px] font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white transition cursor-pointer shrink-0">
+                      + Add Menu
+                    </button>
+                  </div>
+                </div>
+                <!-- Choose Color for New Menu -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                  <span class="text-[10px] text-[#7d6f66]">Color dot to recolor • ✎ or double-click to rename</span>
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-[10px] font-semibold text-[#b5a89e]">Color:</span>
+                    <div id="dashboard-new-menu-colors" class="flex items-center gap-1.5">
+                      <!-- Populated dynamically -->
+                    </div>
+                  </div>
+                </div>
+                <div id="dashboard-template-menus-bar" class="flex flex-wrap items-center gap-1.5">
                   <!-- Populated dynamically -->
                 </div>
               </div>
+
+              <textarea id="textarea-bulk-templates" rows="4" placeholder='Example:&#10;"Thank you"&#10;Thank you for reaching out.&#10;We&#39;re here if anything else comes up.' class="w-full bg-[#14100e] border border-[#2b221e] rounded-xl p-3 text-xs text-[#f5f0eb] placeholder-[#7d6f66] font-mono-num focus:outline-none focus:border-amber-500 leading-relaxed"></textarea>
+
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <button type="button" id="btn-save-templates" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-950/40 transition flex items-center gap-1.5 cursor-pointer">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                  </svg>
+                  <span id="btn-save-templates-label">Create / Update in "Main"</span>
+                </button>
+                <span id="template-parse-feedback" class="text-xs font-medium hidden"></span>
+              </div>
             </div>
-            <div id="dashboard-template-menus-bar" class="flex flex-wrap items-center gap-1.5">
+
+            <!-- Compact List of Saved Templates -->
+            <div class="pt-2.5 border-t border-[#2b221e]">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#b5a89e]">
+                  <span id="dashboard-active-menu-label">Main</span> Templates (<span id="dashboard-template-count">0</span>)
+                </span>
+                <span class="text-[10px] text-[#7d6f66]">Total: <span id="dashboard-template-total-count" class="font-mono-num font-bold text-[#b5a89e]">0</span></span>
+              </div>
+              <div id="dashboard-templates-tags" class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto pr-1">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ===============================================================
+             TAB 4: SHIFT HOURLY TICKETS BREAKDOWN + ACTIVITY LOG
+             =============================================================== -->
+        <div id="tab-panel-breakdown" class="dash-tab-panel hidden space-y-4">
+          <!-- Shift Hourly Tickets Breakdown -->
+          <section class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#2b221e]">
+              <div>
+                <h2 class="text-xs sm:text-sm font-bold text-[#f5f0eb] flex items-center gap-2">
+                  <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                  </svg>
+                  Shift Hourly Tickets Breakdown
+                </h2>
+                <p class="text-[11px] text-[#b5a89e] mt-0.5">
+                  Tracks tickets per Cairo hour and auto-resets every new hour.
+                </p>
+              </div>
+              <button type="button" id="btn-copy-excel" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-950/40 transition flex items-center gap-1.5 cursor-pointer shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                </svg>
+                <span id="copy-excel-label">Copy for Excel</span>
+              </button>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-[#2b221e] bg-[#14100e]">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-[#2b221e] bg-[#0c0a09] text-[#b5a89e] uppercase tracking-wider font-bold">
+                    <th class="py-2 px-3">Shift Hour (Cairo)</th>
+                    <th class="py-2 px-3 text-center">Status</th>
+                    <th class="py-2 px-3 text-right">Tickets</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboard-hourly-tbody" class="divide-y divide-[#2b221e]">
+                  <!-- Populated dynamically -->
+                </tbody>
+                <tfoot>
+                  <tr class="border-t-2 border-[#2b221e] bg-[#0c0a09] font-bold text-[#f5f0eb]">
+                    <td class="py-2 px-3" colspan="2">Total Shift Tickets</td>
+                    <td id="dashboard-hourly-total" class="py-2 px-3 text-right font-mono-num text-sm text-emerald-400">0</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </section>
+
+          <!-- Today's Shift Activity Log -->
+          <section class="pt-3 border-t border-[#2b221e] space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-xs sm:text-sm font-bold text-[#f5f0eb]">Today's Shift Activity Log</h2>
+                <p class="text-[11px] text-[#b5a89e]">Cairo-time log for Lunch and M&amp;C events.</p>
+              </div>
+              <button type="button" id="btn-clear-log" class="text-xs text-[#b5a89e] hover:text-[#f5f0eb] underline cursor-pointer">Clear Log</button>
+            </div>
+            <div id="activity-log-list" class="space-y-1.5 max-h-40 overflow-y-auto pr-1 text-xs">
               <!-- Populated dynamically -->
             </div>
-          </div>
-
-          <textarea id="textarea-bulk-templates" rows="4" placeholder='Example:&#10;"Thank you"&#10;Thank you for reaching out.&#10;We&#39;re here if anything else comes up.' class="w-full bg-[#14100e] border border-[#2b221e] rounded-xl p-3 text-xs sm:text-sm text-[#f5f0eb] placeholder-[#7d6f66] font-mono-num focus:outline-none focus:border-amber-500 leading-relaxed"></textarea>
-
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <button type="button" id="btn-save-templates" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-950/40 transition flex items-center gap-1.5 cursor-pointer">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
-              </svg>
-              <span id="btn-save-templates-label">Create / Update in "Main"</span>
-            </button>
-            <span id="template-parse-feedback" class="text-xs font-medium hidden"></span>
-          </div>
+          </section>
         </div>
 
-        <!-- Compact List of Saved Templates -->
-        <div class="pt-3 border-t border-[#2b221e]">
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-[#b5a89e]">
-              <span id="dashboard-active-menu-label">Main</span> Templates (<span id="dashboard-template-count">0</span>)
-              <span class="normal-case font-normal text-[#7d6f66] ml-1.5">• Drag to reorder or drop on a menu</span>
-            </span>
-            <span class="text-[11px] text-[#7d6f66]">Total saved: <span id="dashboard-template-total-count" class="font-mono-num font-bold text-[#b5a89e]">0</span></span>
-          </div>
-          <div id="dashboard-templates-tags" class="flex flex-wrap gap-2 max-h-44 overflow-y-auto pr-1">
-            <!-- Populated dynamically -->
-          </div>
-        </div>
-      </section>
-
-      <!-- CARD 4: SHIFT HOURLY TICKETS BREAKDOWN (EXCEL COPY) -->
-      <section class="bg-[#0c0a09] border border-[#2b221e] rounded-2xl p-4 sm:p-5 shadow-xl shadow-black/40">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3.5">
-          <div>
-            <h2 class="text-sm sm:text-base font-bold text-[#f5f0eb] flex items-center gap-2">
-              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
-              </svg>
-              Shift Hourly Tickets Breakdown
-            </h2>
-            <p class="text-xs text-[#b5a89e] mt-0.5">
-              Tracks tickets per Cairo hour and auto-resets the hourly counter to 0 every new hour.
-            </p>
-          </div>
-          <button type="button" id="btn-copy-excel" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-950/40 transition flex items-center gap-1.5 self-start sm:self-auto cursor-pointer shrink-0">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"></path>
-            </svg>
-            <span id="copy-excel-label">Copy for Excel</span>
-          </button>
-        </div>
-
-        <div class="overflow-x-auto rounded-xl border border-[#2b221e] bg-[#14100e]">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr class="border-b border-[#2b221e] bg-[#0c0a09] text-[#b5a89e] uppercase tracking-wider font-bold">
-                <th class="py-2.5 px-3.5">Shift Hour (Cairo)</th>
-                <th class="py-2.5 px-3.5 text-center">Status</th>
-                <th class="py-2.5 px-3.5 text-right">Tickets</th>
-              </tr>
-            </thead>
-            <tbody id="dashboard-hourly-tbody" class="divide-y divide-[#2b221e]">
-              <!-- Populated dynamically -->
-            </tbody>
-            <tfoot>
-              <tr class="border-t-2 border-[#2b221e] bg-[#0c0a09] font-bold text-[#f5f0eb]">
-                <td class="py-2.5 px-3.5" colspan="2">Total Shift Tickets</td>
-                <td id="dashboard-hourly-total" class="py-2.5 px-3.5 text-right font-mono-num text-sm text-emerald-400">0</td>
-              </tr>
-            </tfoot>
-          </table>
-        </div>
-      </section>
-
-      <!-- CARD 5: TODAY'S SHIFT ACTIVITY LOG -->
-      <section class="bg-[#0c0a09] border border-[#2b221e] rounded-2xl p-4 sm:p-5 shadow-xl shadow-black/40">
-        <div class="flex items-center justify-between mb-3">
-          <div>
-            <h2 class="text-sm sm:text-base font-bold text-[#f5f0eb]">Today's Shift Activity Log</h2>
-            <p class="text-xs text-[#b5a89e]">Timestamped Cairo-time log for Lunch and M&amp;C start/finish events.</p>
-          </div>
-          <button type="button" id="btn-clear-log" class="text-xs text-[#b5a89e] hover:text-[#f5f0eb] underline cursor-pointer">Clear Log</button>
-        </div>
-        <div id="activity-log-list" class="space-y-1.5 max-h-52 overflow-y-auto pr-1 text-xs">
-          <!-- Populated dynamically -->
-        </div>
-      </section>
+      </div>
 
     </div>
 
@@ -1397,7 +1492,7 @@
                       -
                     </button>
                   </div>
-                  <button id="btn-queue-change" type="button" title="Stop Ticket In timer & update HP Saver without counting a ticket" class="w-full py-1 px-1.5 rounded w-btn border border-amber-500/40 text-amber-400 text-[9px] font-extrabold uppercase tracking-wider flex items-center justify-center transition active:scale-95 cursor-pointer">
+                  <button id="btn-queue-change" type="button" title="Deduct Ticket In time from HP Saver without counting a ticket" class="w-full py-1 px-1.5 rounded w-btn border border-amber-500/40 text-amber-400 text-[9px] font-extrabold uppercase tracking-wider flex items-center justify-center transition active:scale-95 cursor-pointer">
                     Queue Change
                   </button>
                   <button id="btn-hourly-drawer" type="button" class="w-full py-1 px-2 rounded w-btn border text-[10px] font-bold uppercase tracking-wider flex items-center justify-center transition cursor-pointer">
@@ -1411,6 +1506,21 @@
                     <span id="display-active-hour-tag" class="text-[9px] font-mono-num font-semibold w-text-muted absolute top-1 left-1.5">
                       00:00
                     </span>
+                    <div id="fidget-controls-wrap" class="absolute top-1 right-1.5 flex items-center gap-1">
+                      <button id="btn-fidget-catch" type="button" title="Catch: stop spinner &amp; keep fidget visible" class="px-1.5 py-0.5 rounded w-btn border text-[9px] font-extrabold uppercase tracking-wider flex items-center justify-center transition active:scale-95 cursor-pointer leading-none">
+                        C
+                      </button>
+                      <button id="btn-fidget-spinner" type="button" title="Spin fidget spinner (7s)" class="px-1.5 py-0.5 rounded w-btn border text-[9px] font-extrabold uppercase tracking-wider flex items-center justify-center transition active:scale-95 cursor-pointer leading-none">
+                        Fidget
+                      </button>
+                    </div>
+                    <svg id="fidget-svg" class="hidden w-12 h-12 text-amber-400 cursor-pointer" title="Click to return to counter" viewBox="0 0 24 24" fill="currentColor" aria-label="Fidget Spinner">
+                      <circle cx="12" cy="5.5" r="3.2"/>
+                      <circle cx="6.37" cy="15.25" r="3.2"/>
+                      <circle cx="17.63" cy="15.25" r="3.2"/>
+                      <path d="M12 5.5L6.37 15.25H17.63Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+                      <circle cx="12" cy="12" r="2.2" fill="#0c0a09" stroke="currentColor" stroke-width="1.4"/>
+                    </svg>
                     <div id="display-ticket-count" title="Double-click to type count manually" class="font-mono-num text-4xl font-extrabold w-text-primary leading-none cursor-pointer select-none">
                       0
                     </div>
@@ -1421,11 +1531,16 @@
                 </div>
               </div>
 
-              <!-- Footer: Bigger Ticket In | Timer over HP Saver | LAST REPLY over timer -->
+              <!-- Footer: Ticket In + Rush (equal size) | Timer over HP Saver | LAST REPLY over timer -->
               <div class="mt-2 pt-1.5 border-t w-border flex items-stretch gap-1.5">
-                <button id="btn-ticket-in" type="button" title="Start Ticket In timer" class="flex-1 min-w-[78px] px-2 py-1.5 rounded-md bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/60 text-amber-400 text-[11px] font-extrabold uppercase tracking-wider transition active:scale-95 cursor-pointer flex items-center justify-center whitespace-nowrap">
-                  Ticket In
-                </button>
+                <div class="flex-1 grid grid-cols-2 gap-1 min-w-[96px]">
+                  <button id="btn-ticket-in" type="button" title="Start Ticket In timer" class="px-1.5 py-1 rounded-md bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/60 text-amber-400 text-[10px] font-extrabold uppercase tracking-wider transition active:scale-95 cursor-pointer flex items-center justify-center whitespace-nowrap">
+                    Ticket In
+                  </button>
+                  <button id="btn-rush" type="button" title="Rush mode: keep Ticket In running non-stop (restarts after + or Queue Change)" class="px-1.5 py-1 rounded-md w-btn border text-[10px] font-extrabold uppercase tracking-wider transition active:scale-95 cursor-pointer flex items-center justify-center whitespace-nowrap">
+                    Rush
+                  </button>
+                </div>
                 <div class="flex flex-col gap-1 shrink-0 min-w-[74px]">
                   <div id="display-ticket-in-timer" title="Active ticket elapsed time (MM:SS)" class="w-sub border rounded px-2 py-0.5 text-center font-mono-num text-[11px] font-bold w-text-primary leading-tight">
                     00:00
@@ -1463,13 +1578,13 @@
                 <span class="text-[10px] w-text-muted">Auto-resets hourly</span>
               </div>
               <div class="grid grid-cols-12 gap-2 items-stretch">
-                <!-- Left: + / - and Shift Hours Toggle -->
+                <!-- Left: + / - (expanded to take Queue Change's height) and Shift Hours Toggle -->
                 <div class="col-span-5 flex flex-col gap-1.5">
                   <div class="grid grid-cols-2 gap-1.5 flex-1">
-                    <button id="classic-btn-ticket-plus" type="button" title="Add Ticket (+1)" class="bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-black font-mono-num text-2xl font-extrabold rounded-md shadow-sm flex items-center justify-center min-h-[48px] transition border border-emerald-400/50 cursor-pointer">
+                    <button id="classic-btn-ticket-plus" type="button" title="Add Ticket (+1)" class="bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-black font-mono-num text-3xl font-extrabold rounded-md shadow-sm flex items-center justify-center min-h-[78px] transition border border-emerald-400/50 cursor-pointer">
                       +
                     </button>
-                    <button id="classic-btn-ticket-minus" type="button" title="Undo / Subtract Ticket (-1)" class="bg-rose-400 hover:bg-rose-300 active:scale-95 text-black font-mono-num text-2xl font-extrabold rounded-md shadow-sm flex items-center justify-center min-h-[48px] transition border border-rose-300/50 cursor-pointer">
+                    <button id="classic-btn-ticket-minus" type="button" title="Undo / Subtract Ticket (-1)" class="bg-rose-400 hover:bg-rose-300 active:scale-95 text-black font-mono-num text-3xl font-extrabold rounded-md shadow-sm flex items-center justify-center min-h-[78px] transition border border-rose-300/50 cursor-pointer">
                       -
                     </button>
                   </div>
@@ -1480,10 +1595,25 @@
 
                 <!-- Right: Current Hour Count + Total Corner Badge -->
                 <div class="col-span-7 flex flex-col">
-                  <div class="w-sub border-2 rounded-md relative flex flex-col items-center justify-center flex-1 min-h-[74px] px-2">
+                  <div class="w-sub border-2 rounded-md relative flex flex-col items-center justify-center flex-1 min-h-[108px] px-2">
                     <span id="classic-display-active-hour-tag" class="text-[9px] font-mono-num font-semibold w-text-muted absolute top-1 left-1.5">
                       00:00
                     </span>
+                    <div id="classic-fidget-controls-wrap" class="absolute top-1 right-1.5 flex items-center gap-1">
+                      <button id="classic-btn-fidget-catch" type="button" title="Catch: stop spinner &amp; keep fidget visible" class="px-1.5 py-0.5 rounded w-btn border text-[9px] font-extrabold uppercase tracking-wider flex items-center justify-center transition active:scale-95 cursor-pointer leading-none">
+                        C
+                      </button>
+                      <button id="classic-btn-fidget-spinner" type="button" title="Spin fidget spinner (7s)" class="px-1.5 py-0.5 rounded w-btn border text-[9px] font-extrabold uppercase tracking-wider flex items-center justify-center transition active:scale-95 cursor-pointer leading-none">
+                        Fidget
+                      </button>
+                    </div>
+                    <svg id="classic-fidget-svg" class="hidden w-12 h-12 text-amber-400 cursor-pointer" title="Click to return to counter" viewBox="0 0 24 24" fill="currentColor" aria-label="Fidget Spinner">
+                      <circle cx="12" cy="5.5" r="3.2"/>
+                      <circle cx="6.37" cy="15.25" r="3.2"/>
+                      <circle cx="17.63" cy="15.25" r="3.2"/>
+                      <path d="M12 5.5L6.37 15.25H17.63Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+                      <circle cx="12" cy="12" r="2.2" fill="#0c0a09" stroke="currentColor" stroke-width="1.4"/>
+                    </svg>
                     <div id="classic-display-ticket-count" title="Double-click to type count manually" class="font-mono-num text-4xl font-extrabold w-text-primary leading-none cursor-pointer select-none">
                       0
                     </div>
@@ -1767,28 +1897,21 @@
 
   <script>
     /********************************************************************
-     * 1. CAIRO TIME (Africa/Cairo) — API SYNC + INTL FALLBACK
+     * 1. CAIRO TIME & API SYNC
      ********************************************************************/
     const CAIRO_TZ = 'Africa/Cairo';
     let serverTimeOffsetMs = 0;
 
     async function syncCairoTimeWithAPI() {
       try {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 4000);
-        const res = await fetch('https://worldtimeapi.org/api/timezone/Africa/Cairo', {
-          signal: controller.signal
-        });
-        clearTimeout(timeoutId);
-        if (res.ok) {
-          const data = await res.json();
-          if (data && data.unixtime) {
-            serverTimeOffsetMs = (data.unixtime * 1000) - Date.now();
-            return;
-          }
+        const res = await fetch('https://worldtimeapi.org/api/timezone/Africa/Cairo');
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.unixtime) {
+          serverTimeOffsetMs = (data.unixtime * 1000) - Date.now();
         }
-      } catch (err) {
-        // Automatic fallback to browser Intl.DateTimeFormat Africa/Cairo
+      } catch (e) {
+        // Fallback silently to local system clock if offline or blocked
       }
     }
 
@@ -1906,10 +2029,13 @@
         templates2: false,
         notes: true,
         hello: true,
-        stopwatch: true
+        stopwatch: true,
+        fidget: true
       },
+      fidgetSeconds: 7,
       clockSize: 'wide',
       popupTheme: 'dark',
+      popupDashboardTab: 'account',
       shiftStartHour: 15,
       shiftEndHour: 24,
       lunch: {
@@ -1935,6 +2061,7 @@
         drawerOpen: false,
         ticketInRunning: false,
         ticketInStartTimestamp: null,
+        rushMode: false,
         hpSaverSeconds: 0
       },
       templatesPanelOpen: false,
@@ -2494,7 +2621,6 @@
       activeDashboardView = view;
       const chooser = document.getElementById('entry-chooser-screen');
       const header = document.getElementById('app-header');
-      const userAccountTable = document.getElementById('user-account-table-section');
       const siteTopBar = document.getElementById('site-top-bar-section');
       const siteView = document.getElementById('site-dashboard-view');
       const main = document.getElementById('dashboard-main');
@@ -2509,7 +2635,6 @@
       if (view === 'chooser') {
         if (chooser) chooser.classList.remove('hidden');
         if (header) header.classList.add('hidden');
-        if (userAccountTable) userAccountTable.classList.add('hidden');
         if (siteTopBar) siteTopBar.classList.add('hidden');
         if (siteView) siteView.classList.add('hidden');
         if (main) main.classList.add('hidden');
@@ -2520,7 +2645,6 @@
       if (header) header.classList.remove('hidden');
 
       if (view === 'site') {
-        if (userAccountTable) userAccountTable.classList.add('hidden');
         if (main) main.classList.add('hidden');
         if (siteTopBar) siteTopBar.classList.remove('hidden');
         if (siteView) siteView.classList.remove('hidden');
@@ -2531,7 +2655,6 @@
       } else {
         if (siteTopBar) siteTopBar.classList.add('hidden');
         if (siteView) siteView.classList.add('hidden');
-        if (userAccountTable) userAccountTable.classList.remove('hidden');
         if (main) main.classList.remove('hidden');
         if (btnLaunch) btnLaunch.classList.remove('hidden');
         if (startHereWrap) startHereWrap.classList.add('hidden');
@@ -2541,6 +2664,25 @@
 
       renderTemplatesModule();
       updatePopupMenuScrollArrows();
+    }
+
+    function switchPopupDashboardTab(tabKey) {
+      const validTabs = ['account', 'tools', 'templates', 'breakdown'];
+      const target = validTabs.includes(tabKey) ? tabKey : 'account';
+      state.popupDashboardTab = target;
+      saveState();
+
+      validTabs.forEach(key => {
+        const panel = document.getElementById(`tab-panel-${key}`);
+        if (panel) panel.classList.toggle('hidden', key !== target);
+
+        const btn = document.getElementById(`btn-tab-${key}`);
+        if (btn) {
+          btn.className = (key === target)
+            ? 'dash-tab-btn w-full text-left px-2.5 py-2 rounded-lg border transition flex items-center gap-2 cursor-pointer bg-emerald-500/15 border-emerald-500/60 text-[#f5f0eb] shadow-sm'
+            : 'dash-tab-btn w-full text-left px-2.5 py-2 rounded-lg border transition flex items-center gap-2 cursor-pointer bg-transparent hover:bg-[#1c1613] border-transparent text-[#b5a89e] hover:text-[#f5f0eb]';
+        }
+      });
     }
 
     function resizePopupToFitContent() {
@@ -2656,7 +2798,7 @@
       if (sMd) sMd.textContent = monthDayTitle;
       if (sDay) sDay.textContent = dayNum;
 
-      // Hourly auto-rollover check for Ticket Counter
+      // Hourly auto-rollover check for Ticket Counter, Ticket In & HP Saver
       if (state.tickets.activeCairoHour === null || state.tickets.activeCairoHour === undefined) {
         state.tickets.activeCairoHour = parts.hour24;
         state.tickets.currentHourCount = state.tickets.hourlyCounts[parts.hour24] || 0;
@@ -2664,6 +2806,10 @@
       } else if (state.tickets.activeCairoHour !== parts.hour24) {
         state.tickets.activeCairoHour = parts.hour24;
         state.tickets.currentHourCount = state.tickets.hourlyCounts[parts.hour24] || 0;
+        state.tickets.ticketInRunning = false;
+        state.tickets.ticketInStartTimestamp = null;
+        state.tickets.rushMode = false;
+        state.tickets.hpSaverSeconds = 0;
         saveState();
         renderCounterModule();
         renderHourlyTables();
@@ -2881,32 +3027,63 @@
     }
 
     function startTicketInTimer() {
-      if (state.tickets.ticketInRunning) return;
-      state.tickets.ticketInRunning = true;
-      state.tickets.ticketInStartTimestamp = getCorrectedNowMs();
+      if (state.tickets.ticketInRunning) {
+        // Clicking Ticket In a 2nd time turns it off & resets the timer to 00:00
+        state.tickets.ticketInRunning = false;
+        state.tickets.ticketInStartTimestamp = null;
+        state.tickets.rushMode = false;
+      } else {
+        state.tickets.ticketInRunning = true;
+        state.tickets.ticketInStartTimestamp = getCorrectedNowMs();
+      }
       saveState();
       renderCounterModule();
     }
 
-    function stopTicketInAndProcessHP() {
+    function toggleRushMode() {
+      state.tickets.rushMode = !state.tickets.rushMode;
+      if (state.tickets.rushMode) {
+        if (!state.tickets.ticketInRunning) {
+          state.tickets.ticketInRunning = true;
+          state.tickets.ticketInStartTimestamp = getCorrectedNowMs();
+        }
+      } else {
+        // Clicking Rush a 2nd time to turn it off stops & resets the timer to 00:00
+        state.tickets.ticketInRunning = false;
+        state.tickets.ticketInStartTimestamp = null;
+      }
+      saveState();
+      renderCounterModule();
+    }
+
+    function stopTicketInAndProcessHP(isQueueChange = false) {
       if (!state.tickets.ticketInRunning || !state.tickets.ticketInStartTimestamp) return;
       const nowMs = getCorrectedNowMs();
       const elapsedSec = Math.floor(Math.max(0, nowMs - state.tickets.ticketInStartTimestamp) / 1000);
-      const deltaSec = SLA_BUDGET_SECONDS - elapsedSec;
+      // Queue Change strictly deducts elapsed time; '+' adds/subtracts against the 5-min SLA budget
+      const deltaSec = isQueueChange ? -elapsedSec : (SLA_BUDGET_SECONDS - elapsedSec);
       state.tickets.hpSaverSeconds = (Number(state.tickets.hpSaverSeconds) || 0) + deltaSec;
-      state.tickets.ticketInRunning = false;
-      state.tickets.ticketInStartTimestamp = null;
+
+      if (state.tickets.rushMode) {
+        // Rush mode: keep timer running non-stop by restarting from 00:00 for the next ticket
+        state.tickets.ticketInRunning = true;
+        state.tickets.ticketInStartTimestamp = nowMs;
+      } else {
+        state.tickets.ticketInRunning = false;
+        state.tickets.ticketInStartTimestamp = null;
+      }
       saveState();
       renderCounterModule();
     }
 
     function handleQueueChange() {
-      if (state.tickets.ticketInRunning) {
-        stopTicketInAndProcessHP();
+      if (state.tickets.ticketInRunning || state.tickets.rushMode) {
+        stopTicketInAndProcessHP(true);
       }
     }
 
     function incrementTicket() {
+      stopFidgetSpinner();
       const nowMs = getCorrectedNowMs();
       const parts = getCairoParts(nowMs);
       const isEditing = editingTicketHour !== null;
@@ -2927,6 +3104,7 @@
     }
 
     function decrementTicket() {
+      stopFidgetSpinner();
       const nowMs = getCorrectedNowMs();
       const parts = getCairoParts(nowMs);
       const isEditing = editingTicketHour !== null;
@@ -2941,6 +3119,144 @@
       syncTicketsToSupabase(false);
       renderCounterModule();
       renderHourlyTables();
+    }
+
+    let fidgetTimer = null;
+    let fidgetRafId = null;
+    let fidgetAngle = 0;
+    let fidgetPeakVelocity = 2400; // degrees per second
+    let fidgetLastFrameTime = 0;
+    let fidgetRemainingSec = 0;
+    let fidgetTotalSec = 7;
+    let fidgetKeepVisible = false;
+
+    function updateFidgetCatchUI() {
+      ['btn-fidget-catch', 'classic-btn-fidget-catch'].forEach(id => {
+        const btnCatch = getWidgetElement(id);
+        if (!btnCatch) return;
+        btnCatch.classList.toggle('border-amber-500/70', fidgetKeepVisible);
+        btnCatch.classList.toggle('text-amber-400', fidgetKeepVisible);
+      });
+    }
+
+    function catchFidgetSpinner() {
+      if (fidgetTimer) {
+        clearTimeout(fidgetTimer);
+        fidgetTimer = null;
+      }
+      if (fidgetRafId) {
+        cancelAnimationFrame(fidgetRafId);
+        fidgetRafId = null;
+      }
+      fidgetRemainingSec = 0;
+      fidgetLastFrameTime = 0;
+      fidgetKeepVisible = true;
+
+      ['', 'classic-'].forEach(prefix => {
+        const countEl = getWidgetElement(`${prefix}display-ticket-count`);
+        const svg = getWidgetElement(`${prefix}fidget-svg`);
+        if (countEl) countEl.classList.add('hidden');
+        if (svg) {
+          svg.classList.remove('hidden', 'fidget-spinning');
+          svg.style.animation = 'none';
+          svg.style.transform = `rotate(${fidgetAngle}deg)`;
+        }
+      });
+      updateFidgetCatchUI();
+    }
+
+    function stopFidgetSpinner() {
+      if (fidgetTimer) {
+        clearTimeout(fidgetTimer);
+        fidgetTimer = null;
+      }
+      if (fidgetRafId) {
+        cancelAnimationFrame(fidgetRafId);
+        fidgetRafId = null;
+      }
+      fidgetRemainingSec = 0;
+      fidgetLastFrameTime = 0;
+      fidgetKeepVisible = false;
+      updateFidgetCatchUI();
+
+      ['', 'classic-'].forEach(prefix => {
+        const countEl = getWidgetElement(`${prefix}display-ticket-count`);
+        const svg = getWidgetElement(`${prefix}fidget-svg`);
+        if (svg) {
+          svg.style.animation = '';
+          svg.classList.add('hidden');
+          svg.classList.remove('fidget-spinning');
+        }
+        if (countEl) {
+          countEl.classList.remove('hidden');
+        }
+      });
+    }
+
+    function stepFidgetSpinner(now) {
+      const svgs = ['fidget-svg', 'classic-fidget-svg']
+        .map(id => getWidgetElement(id))
+        .filter(Boolean);
+      if (svgs.length === 0) {
+        stopFidgetSpinner();
+        return;
+      }
+
+      if (!fidgetLastFrameTime) fidgetLastFrameTime = now;
+      const dt = Math.min(0.05, (now - fidgetLastFrameTime) / 1000);
+      fidgetLastFrameTime = now;
+
+      fidgetRemainingSec -= dt;
+      if (fidgetRemainingSec <= 0) {
+        if (fidgetKeepVisible) {
+          fidgetRafId = null;
+          fidgetRemainingSec = 0;
+          fidgetLastFrameTime = 0;
+          return;
+        }
+        stopFidgetSpinner();
+        return;
+      }
+
+      // Smooth deceleration over the EXACT configured duration
+      const ratio = Math.max(0, Math.min(1, fidgetRemainingSec / fidgetTotalSec));
+      const currentVelocity = fidgetPeakVelocity * Math.pow(ratio, 0.85);
+      fidgetAngle = (fidgetAngle + currentVelocity * dt) % 360;
+
+      svgs.forEach(svg => {
+        svg.style.transform = `rotate(${fidgetAngle}deg)`;
+      });
+      fidgetRafId = requestAnimationFrame(stepFidgetSpinner);
+    }
+
+    function triggerFidgetSpinner() {
+      const baseSeconds = Math.min(120, Math.max(1, parseInt(state.fidgetSeconds, 10) || 7));
+      let hasTarget = false;
+
+      ['', 'classic-'].forEach(prefix => {
+        const countEl = getWidgetElement(`${prefix}display-ticket-count`);
+        const svg = getWidgetElement(`${prefix}fidget-svg`);
+        if (!countEl || !svg) return;
+        hasTarget = true;
+        countEl.classList.add('hidden');
+        svg.classList.remove('hidden', 'fidget-spinning');
+        svg.style.animation = 'none';
+      });
+      if (!hasTarget) return;
+
+      if (fidgetRafId) {
+        // Already spinning: gentle speed boost and small time extension
+        fidgetPeakVelocity = Math.min(3400, fidgetPeakVelocity + 250);
+        fidgetRemainingSec = Math.min(Math.max(baseSeconds, baseSeconds * 1.5), fidgetRemainingSec + 1.2);
+        fidgetTotalSec = Math.max(fidgetTotalSec, fidgetRemainingSec);
+      } else {
+        // Fresh snappy spin lasting the exact configured seconds
+        fidgetPeakVelocity = 2400;
+        fidgetTotalSec = baseSeconds;
+        fidgetRemainingSec = baseSeconds;
+        fidgetLastFrameTime = 0;
+        fidgetRafId = requestAnimationFrame(stepFidgetSpinner);
+      }
     }
 
     function startInlineTicketCountEdit(targetEl) {
@@ -3067,6 +3383,7 @@
         const totEl = getEl(`${prefix}display-ticket-total`);
         const repEl = getEl(`${prefix}display-last-reply`);
         const tinBtn = getEl(`${prefix}btn-ticket-in`);
+        const rushBtn = getEl(`${prefix}btn-rush`);
         const tinEl = getEl(`${prefix}display-ticket-in-timer`);
         const hpEl = getEl(`${prefix}display-hp-saver`);
         if (tagEl) {
@@ -3080,8 +3397,10 @@
         if (totEl) totEl.textContent = String(state.tickets.totalShiftCount || 0);
         if (repEl) repEl.textContent = lastReplyStr;
         if (tinBtn) {
-          tinBtn.classList.toggle('ring-1', Boolean(state.tickets.ticketInRunning));
-          tinBtn.classList.toggle('ring-amber-400/70', Boolean(state.tickets.ticketInRunning));
+          tinBtn.classList.toggle('active-ticket-in-btn', Boolean(state.tickets.ticketInRunning));
+        }
+        if (rushBtn) {
+          rushBtn.classList.toggle('active-rush-btn', Boolean(state.tickets.rushMode));
         }
         if (tinEl) {
           tinEl.textContent = ticketInStr;
@@ -4939,6 +5258,29 @@
       if (mainCounterEl) mainCounterEl.classList.toggle('hidden', !showCounter || useClassic);
       if (classicCounterEl) classicCounterEl.classList.toggle('hidden', !showCounter || !useClassic);
 
+      // Fidget Spinner toggle & duration input
+      const showFidget = state.modules.fidget !== false;
+      const chkFidget = document.getElementById('chk-mod-fidget');
+      const inpFidgetSec = document.getElementById('input-fidget-seconds');
+      const secVal = Math.min(120, Math.max(1, parseInt(state.fidgetSeconds, 10) || 7));
+      if (chkFidget) chkFidget.checked = showFidget;
+      if (inpFidgetSec && document.activeElement !== inpFidgetSec) {
+        inpFidgetSec.value = String(secVal);
+      }
+      ['', 'classic-'].forEach(prefix => {
+        const fidgetWrap = getWidgetElement(`${prefix}fidget-controls-wrap`);
+        const btnFidget = getWidgetElement(`${prefix}btn-fidget-spinner`);
+        if (fidgetWrap) {
+          fidgetWrap.classList.toggle('hidden', !showFidget);
+        }
+        if (btnFidget) {
+          btnFidget.title = `Spin fidget spinner (${secVal}s)`;
+        }
+      });
+      if (!showFidget) {
+        stopFidgetSpinner();
+      }
+
       setTimeout(() => {
         updatePopupMenuScrollArrows();
         resizePopupToFitContent();
@@ -4987,6 +5329,7 @@
         drawerOpen: state.tickets.drawerOpen,
         ticketInRunning: false,
         ticketInStartTimestamp: null,
+        rushMode: false,
         hpSaverSeconds: 0
       };
       state.temporaryNotes = '';
@@ -5110,6 +5453,11 @@
       onClick('btn-header-reset', openResetModal);
       onClick('btn-header-launch', launchWidgetPopup);
 
+      // Popup Dashboard Vertical Tabs
+      ['account', 'tools', 'templates', 'breakdown'].forEach(tabKey => {
+        onClick(`btn-tab-${tabKey}`, () => switchPopupDashboardTab(tabKey));
+      });
+
       // Reset Confirmation Modal
       onClick('btn-modal-cancel', closeResetModal);
       onClick('btn-modal-confirm', performShiftReset);
@@ -5230,6 +5578,35 @@
         });
       }
 
+      const chkFidget = document.getElementById('chk-mod-fidget');
+      if (chkFidget) {
+        chkFidget.addEventListener('change', () => {
+          state.modules.fidget = chkFidget.checked;
+          saveState();
+          applyModuleVisibility();
+        });
+      }
+
+      const inpFidgetSec = document.getElementById('input-fidget-seconds');
+      if (inpFidgetSec) {
+        const updateFidgetDuration = () => {
+          const parsed = parseInt(inpFidgetSec.value, 10);
+          if (!Number.isNaN(parsed)) {
+            state.fidgetSeconds = Math.min(120, Math.max(1, parsed));
+            saveState();
+            ['btn-fidget-spinner', 'classic-btn-fidget-spinner'].forEach(id => {
+              const btnFidget = getWidgetElement(id);
+              if (btnFidget) btnFidget.title = `Spin fidget spinner (${state.fidgetSeconds}s)`;
+            });
+          }
+        };
+        inpFidgetSec.addEventListener('input', updateFidgetDuration);
+        inpFidgetSec.addEventListener('change', () => {
+          updateFidgetDuration();
+          inpFidgetSec.value = String(Math.min(120, Math.max(1, parseInt(state.fidgetSeconds, 10) || 7)));
+        });
+      }
+
       // Shift Hours Selects (sync both Popup Dashboard & Site Dashboard selects)
       const bindShiftSelect = (id, prop) => {
         const sel = document.getElementById(id);
@@ -5283,6 +5660,10 @@
       onClick('btn-ticket-minus', decrementTicket);
       onClick('btn-queue-change', handleQueueChange);
       onClick('btn-ticket-in', startTicketInTimer);
+      onClick('btn-rush', toggleRushMode);
+      onClick('btn-fidget-catch', catchFidgetSpinner);
+      onClick('btn-fidget-spinner', triggerFidgetSpinner);
+      onClick('fidget-svg', stopFidgetSpinner);
       onClick('btn-hourly-drawer', () => toggleHourlyDrawer());
       onClick('btn-hourly-drawer-close', () => toggleHourlyDrawer(false));
       const ticketCountEl = document.getElementById('display-ticket-count');
@@ -5291,6 +5672,9 @@
       // Widget Controls: Classic Ticket Counter
       onClick('classic-btn-ticket-plus', incrementTicket);
       onClick('classic-btn-ticket-minus', decrementTicket);
+      onClick('classic-btn-fidget-catch', catchFidgetSpinner);
+      onClick('classic-btn-fidget-spinner', triggerFidgetSpinner);
+      onClick('classic-fidget-svg', stopFidgetSpinner);
       onClick('classic-btn-hourly-drawer', () => toggleHourlyDrawer());
       onClick('classic-btn-hourly-drawer-close', () => toggleHourlyDrawer(false));
       const classicTicketCountEl = document.getElementById('classic-display-ticket-count');
@@ -5301,6 +5685,7 @@
       onClick('site-btn-ticket-minus', decrementTicket);
       onClick('site-btn-queue-change', handleQueueChange);
       onClick('site-btn-ticket-in', startTicketInTimer);
+      onClick('site-btn-rush', toggleRushMode);
       onClick('site-btn-hourly-drawer', () => toggleSiteHourlyDrawer());
       onClick('site-btn-hourly-drawer-close', () => toggleSiteHourlyDrawer(false));
       onClick('site-btn-copy-excel', copyHourlyBreakdownForExcel);
@@ -5562,7 +5947,6 @@
       if (new URLSearchParams(window.location.search).get('popup') === '1') {
         const chooser = document.getElementById('entry-chooser-screen');
         const header = document.getElementById('app-header');
-        const userTable = document.getElementById('user-account-table-section');
         const siteTop = document.getElementById('site-top-bar-section');
         const siteView = document.getElementById('site-dashboard-view');
         const dashCol = document.getElementById('dashboard-content');
@@ -5572,7 +5956,6 @@
 
         if (chooser) chooser.classList.add('hidden');
         if (header) header.classList.add('hidden');
-        if (userTable) userTable.classList.add('hidden');
         if (siteTop) siteTop.classList.add('hidden');
         if (siteView) siteView.classList.add('hidden');
         if (dashCol) dashCol.classList.add('hidden');
@@ -5588,6 +5971,7 @@
       applyPopupTheme();
       applyClockSize();
       applyModuleVisibility();
+      switchPopupDashboardTab(state.popupDashboardTab || 'account');
       updateClockModule();
       renderBreakModule();
       renderCounterModule();
